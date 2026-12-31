@@ -19,6 +19,15 @@ export const PAGES: Page[] = [
   { id: 'common', title: '공통 규칙', path: 'common/', files: ['docs/guidelines/common.md'] },
   componentPage('button', 'Button'),
   componentPage('icon-button', 'IconButton'),
+  componentPage('label', 'Label'),
+  componentPage('input', 'Input'),
+  componentPage('textarea', 'Textarea'),
+  componentPage('checkbox', 'Checkbox'),
+  componentPage('radio', 'Radio'),
+  componentPage('select', 'Select'),
+  componentPage('accordion', 'Accordion'),
+  componentPage('dialog', 'Dialog'),
+  componentPage('tooltip', 'Tooltip'),
   { id: 'contribute', title: '기여하기', path: 'contribute/', files: ['docs/contributing.md'] },
 ];
 

@@ -50,6 +50,7 @@ cp node_modules/@noah-eunsoo/react-ui/dist/theme.example.css src/theme.css
 ```ts
 import '@noah-eunsoo/react-ui/fonts.css'; // 기본 폰트 (다른 폰트를 쓰면 빼도 됨)
 import '@noah-eunsoo/react-ui/tokens.css';
+import '@noah-eunsoo/react-ui/focus.css'; // 선택: 컴포넌트가 아닌 링크 · 버튼에도 같은 포커스 라인
 import './theme.css'; // 서비스 테마. 반드시 마지막
 ```
 
@@ -70,6 +71,7 @@ import { Button } from '@noah-eunsoo/react-ui';
 
 - **브랜드 색 입히기, 다크 모드:** [테마](theming.md)
 - **버튼 고르기와 사용 예시:** [Button](../components/button/usage.md), 아이콘만 있으면 [IconButton](../components/icon-button/usage.md)
+- **폼 만들기:** 입력칸의 이름은 [Label](../components/label/usage.md)로 붙인다. 입력칸은 [Input](../components/input/usage.md)과 [Textarea](../components/textarea/usage.md)를 쓴다. 고르게 할 때는 [Checkbox](../components/checkbox/usage.md)와 [Radio](../components/radio/usage.md), [Select](../components/select/usage.md)를 쓴다
 - **모든 컴포넌트가 지키는 규칙:** [공통 규칙](guidelines/common.md)
 - **패키지로 해결되지 않는 UI가 있을 때:** [설치형 복사](copy-install.md)
 - **서비스에서 만든 변형을 원본에 넣고 싶을 때:** [기여하기](contributing.md)

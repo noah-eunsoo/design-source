@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/props.schema.json",
+  "$comment": "Checkbox 속성 데이터. 규칙은 docs/vision.md의 \"props.json 규칙\".",
+  "component": "checkbox",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": "약관에 동의합니다",
+      "targets": "both",
+      "description": "보이는 이름(필수). 이름을 눌러도 선택된다"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "targets": "both",
+      "description": "네모와 글자 크기. 네모는 16 · 20 · 24px"
+    },
+    {
+      "name": "checked",
+      "type": "enum",
+      "values": ["unchecked", "checked", "indeterminate"],
+      "default": "unchecked",
+      "targets": "figma",
+      "description": "선택 여부. 코드에서는 HTML 속성(checked · defaultChecked)으로 넣는다"
+    },
+    {
+      "name": "state",
+      "type": "enum",
+      "values": ["default", "hover", "focus", "invalid", "disabled"],
+      "default": "default",
+      "targets": "figma",
+      "description": "보이는 상태. 코드에서는 브라우저와 invalid · disabled로 정해진다"
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "일부만 선택됨. 아래 항목 중 일부만 고른 \"전체 선택\"에 쓴다. 모양만 바꾸고 값은 바꾸지 않는다"
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "꼭 선택해야 하는데 하지 않았는지. 테두리가 빨간색이 되고 스크린리더에 알린다"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "비활성. 포커스를 받지 않고 폼과 함께 보내지 않는다"
+    }
+  ]
+}

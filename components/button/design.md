@@ -125,7 +125,7 @@ status: review # draft | review | stable | deprecated
 | 아이콘     | Lucide ([docs/icons.md](../../docs/icons.md)). 선 두께는 Lucide 기본(2), 크기만 `size.icon.*`로 바꾼다. Figma: 아이콘 컴포넌트 `icon/<lucide 이름>`을 instance swap |
 | 커서       | 기본 `pointer`, disabled · aria-disabled · loading `not-allowed`                                                                                                    |
 
-- 코드의 상태: hover `:hover`, pressed `:active`, focus `:focus-visible`(키보드로 들어왔을 때), disabled `:disabled`, aria-disabled `[aria-disabled="true"]`, loading `[aria-busy="true"]`.
+- 코드의 상태: hover `:hover`, pressed `:active`, focus `:focus-visible`(키보드로 들어왔을 때)과 `focusWithRing`으로 옮겼을 때, disabled `:disabled`, aria-disabled `[aria-disabled="true"]`, loading `[aria-busy="true"]`.
 - pressed는 남색(#304F9F) 배경에 흰 글자다. danger는 위험 동작임을 계속 알 수 있게 진한 빨강을 쓴다. 라이트와 다크가 같은 색이다. 라인은 누르는 동안에도 남는다.
 - disabled · aria-disabled · loading에는 hover · pressed 효과가 없다.
 - loading도 코드에서 `aria-disabled`를 쓰지만 회색이 되지 않고 variant 색을 유지한다.
@@ -134,7 +134,7 @@ status: review # draft | review | stable | deprecated
 
 ### 라인 구조
 
-hover와 focus는 같은 라인을 쓴다. 배경과 글자는 기본 그대로다. 터치 기기에서는 hover를 쓰지 않는다(누른 뒤에도 남기 때문).
+hover와 focus는 같은 라인을 쓴다. 배경과 글자는 기본 그대로다. hover는 마우스를 쓰는 기기에만 적용한다. 터치 기기는 누른 뒤에도 hover가 남기 때문이다.
 
 | 순서 (바깥 → 안쪽) | 두께 | 색                         | 토큰                                                   |
 | ------------------ | ---- | -------------------------- | ------------------------------------------------------ |

@@ -25,7 +25,7 @@ write(
   names.map((name) => `@import './${name}/index.css';`),
 );
 // 토큰 패키지를 그대로 가리킨다. pnpm에서는 서비스가 직접 설치하지 않은 tokens를 불러올 수 없어서 여기로 연다
-for (const file of ['tokens.css', 'fonts.css'])
+for (const file of ['tokens.css', 'fonts.css', 'focus.css'])
   write(file, [`@import '@noah-eunsoo/tokens/${file}';`]);
 cpSync(join(ROOT, 'registry/theme/theme.example.css'), join(PKG, 'dist/theme.example.css'));
 console.log(`✔ 컴포넌트 ${names.length}개: ${names.join(', ')}`);

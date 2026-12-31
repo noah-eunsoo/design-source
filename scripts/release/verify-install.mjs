@@ -14,7 +14,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ROOT, listPackages } from '../packages/list.mjs';
+import { ROOT, listComponents, listPackages } from '../packages/list.mjs';
 
 const local = process.argv.includes('--local');
 const app = mkdtempSync(join(tmpdir(), 'ds-verify-'));
@@ -98,8 +98,10 @@ try {
 import '${scope}/react-ui/fonts.css';
 import '${scope}/react-ui/tokens.css';
 import './theme.css';
-import { Button, IconButton } from '${scope}/react-ui';
+import * as ui from '${scope}/react-ui';
 import { Button as OldButton, type ButtonProps } from '${scope}/react-button'; // 옛 이름도 같은 Button이다
+const { Button, IconButton } = ui;
+console.log(Object.keys(ui)); // 모든 컴포넌트가 빌드에 들어가게 한다
 const props: ButtonProps = { label: '저장', loading: true };
 if (OldButton !== Button) throw new Error('react-button 이 다른 Button입니다');
 createRoot(document.getElementById('root')!).render(
@@ -125,8 +127,7 @@ createRoot(document.getElementById('root')!).render(
     .join('\n');
   for (const text of [
     '--ds-color-primary',
-    '.ds-button-root',
-    '.ds-icon-button-root',
+    ...listComponents().map((name) => `.ds-${name}-root`),
     'data-ds-state',
     'Noto Sans KR Variable',
   ])

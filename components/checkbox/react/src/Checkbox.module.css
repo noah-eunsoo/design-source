@@ -1,0 +1,162 @@
+/*
+ * Checkbox — 명세: components/checkbox/design.md
+ * 색 · 테두리 · 포커스 라인은 Checkbox 와 Radio 를 같게 유지한다.
+ * 의미 토큰 CSS 변수(--ds-*)만 쓴다. --_* 는 크기와 상태를 전달하는 내부 변수다.
+ * 값을 직접 쓰는 예외(CLAUDE.md "스타일"): 전환 시간, 고대비 모드의 시스템 색
+ */
+
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+  /* 누르는 곳의 높이를 24px 이상으로 만든다 */
+  padding-block: var(--ds-spacing-inset-xs);
+  color: var(--ds-color-text-default);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sm {
+  --_box: var(--ds-size-icon-sm);
+  gap: var(--ds-spacing-gap-sm);
+  font-family: var(--ds-font-label-sm-family);
+  font-size: var(--ds-font-label-sm-size);
+  font-weight: var(--ds-font-label-sm-weight);
+}
+
+.md {
+  --_box: var(--ds-size-icon-md);
+  gap: var(--ds-spacing-gap-sm);
+  font-family: var(--ds-font-label-md-family);
+  font-size: var(--ds-font-label-md-size);
+  font-weight: var(--ds-font-label-md-weight);
+}
+
+.lg {
+  --_box: var(--ds-size-icon-lg);
+  gap: var(--ds-spacing-gap-sm);
+  font-family: var(--ds-font-label-lg-family);
+  font-size: var(--ds-font-label-lg-size);
+  font-weight: var(--ds-font-label-lg-weight);
+}
+
+/* 줄 높이를 네모 크기와 같게 둔다. 이름이 여러 줄이어도 첫 줄과 나란하다 */
+.label {
+  min-width: 0;
+  line-height: var(--_box);
+}
+
+.control {
+  position: relative;
+  flex: none;
+  width: var(--_box);
+  height: var(--_box);
+}
+
+/* 진짜 <input> 을 보이는 모양으로 바꾼다. 역할 · 키보드 · 폼 제출은 브라우저가 맡는다 */
+.input {
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: var(--ds-border-width-strong) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-mark);
+  background-color: var(--ds-color-background-default);
+  cursor: inherit;
+  /* 포커스 라인: 바깥으로 띠 → 선 → 띠, 모두 4px. 자리를 차지하지 않는다 */
+  --_line: transparent;
+  --_band: transparent;
+  --_style: none;
+  outline: var(--ds-border-width-focus) solid var(--_line);
+  outline-offset: var(--ds-border-width-focus-offset);
+  box-shadow: 0 0 0
+    calc(
+      var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+        var(--ds-border-width-focus-outer)
+    )
+    var(--_band);
+  /* 예외: 전환 시간. Figma에 시간 변수가 없어 토큰으로 만들지 않는다 */
+  transition:
+    outline-color 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+/* ── 선택 표시 ────────────────────────────────────────────────────────── */
+
+.check,
+.minus {
+  position: absolute;
+  inset: 0;
+  display: none;
+  /* 테두리 안쪽 크기. 아이콘은 자기 크기(24px)가 있어서 직접 정해야 한다 */
+  width: calc(var(--_box) - 2 * var(--ds-border-width-strong));
+  height: calc(var(--_box) - 2 * var(--ds-border-width-strong));
+  margin: auto;
+  color: var(--ds-color-text-default);
+  pointer-events: none;
+}
+.input:checked:not(:indeterminate) ~ .check,
+.input:indeterminate ~ .minus {
+  display: block;
+}
+
+/* ── 상태 ─────────────────────────────────────────────────────────────── */
+
+.root[data-ds-state='invalid'] .input {
+  border-color: var(--ds-color-status-danger);
+}
+
+/* fieldset 의 disabled 로 꺼진 것도 같은 모양이다 */
+.root:has(.input:disabled) {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+.input:disabled {
+  border-color: var(--ds-color-border-disabled);
+  background-color: var(--ds-color-background-disabled);
+}
+.input:disabled ~ .check,
+.input:disabled ~ .minus {
+  color: var(--ds-color-text-disabled);
+}
+
+/* ── hover · focus (같은 라인) ─────────────────────────────────────────── */
+
+/* 두 속성은 focusWithRing 이 붙인다. 코드로 옮긴 포커스에서 라인을 보일지 정한다 */
+.input:focus-visible:not([data-focus-hidden='true']),
+.input[data-focus-visible='true'] {
+  --_line: var(--ds-color-border-focus);
+  --_band: var(--ds-color-border-focus-gap);
+  --_style: solid;
+}
+/* 터치 기기는 누른 뒤에도 :hover 가 남으므로, 마우스를 쓰는 기기에만 적용한다 */
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .input:enabled {
+    --_line: var(--ds-color-border-focus);
+    --_band: var(--ds-color-border-focus-gap);
+    --_style: solid;
+  }
+}
+
+/* 고대비 모드: 배경색이 사라지므로 브라우저가 그리는 원래 모양을 쓴다 */
+@media (forced-colors: active) {
+  .input {
+    appearance: auto;
+    outline-style: var(--_style);
+  }
+  .input ~ .check,
+  .input ~ .minus {
+    display: none;
+  }
+  .root:has(.input:disabled) {
+    color: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}

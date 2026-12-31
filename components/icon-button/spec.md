@@ -67,7 +67,7 @@ status: review # draft | review | stable | deprecated
 
 ### 이번에 넣지 않은 것
 
-- **툴팁:** 뜻을 알기 어려운 아이콘에 설명을 보여 주는 기능은 다음 과제다.
+- **툴팁:** 이 컴포넌트에 넣지 않는다. 설명을 보여 주려면 [Tooltip](../tooltip/usage.md)으로 감싼다.
 
 ## 완료 기준 체크리스트
 

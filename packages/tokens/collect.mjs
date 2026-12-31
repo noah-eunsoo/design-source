@@ -4,5 +4,10 @@ import { basename, join } from 'node:path';
 
 const dist = join(import.meta.dirname, 'dist');
 mkdirSync(dist, { recursive: true });
-for (const file of ['tokens/tokens.css', 'fonts/fonts.css', 'theme/theme.example.css'])
+for (const file of [
+  'tokens/tokens.css',
+  'fonts/fonts.css',
+  'focus/focus.css',
+  'theme/theme.example.css',
+])
   cpSync(join(import.meta.dirname, '../../registry', file), join(dist, basename(file)));

@@ -1,0 +1,22 @@
+/*
+ * design-source 포커스 기본 스타일 (선택). 컴포넌트가 아닌 링크 · 버튼에도 같은 포커스 라인을 쓴다.
+ * 규칙: docs/guidelines/common.md "hover와 포커스". 컴포넌트는 이 파일이 없어도 같은 라인을 그린다.
+ * :where 로 감싸 우선순위가 0이다. 서비스나 컴포넌트의 스타일이 언제나 앞선다.
+ */
+
+/* 마우스 · 터치로 받은 포커스에는 라인이 없다 */
+:where(:focus) {
+  outline: none;
+}
+
+/* 키보드로 받았거나, focusWithRing(요소, { showRing: true }) 으로 옮긴 포커스 */
+:where(:focus-visible:not([data-focus-hidden='true']), [data-focus-visible='true']) {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+  outline-offset: var(--ds-border-width-focus-offset);
+  box-shadow: 0 0 0
+    calc(
+      var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+        var(--ds-border-width-focus-outer)
+    )
+    var(--ds-color-border-focus-gap);
+}

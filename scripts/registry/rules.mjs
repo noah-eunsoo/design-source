@@ -1,20 +1,26 @@
 // 설치형(registry.json) 규칙. 복사본이 빠진 파일 없이 동작하고, 패키지 컴포넌트와 섞이지 않게 한다.
 // - 항목은 컴포넌트뿐이다. 토큰 · 폰트 · 테마 템플릿은 npm 패키지로만 준다
 // - 연결부의 src/ 를 빠짐없이 src/design-system/local/<이름>/ 으로 복사한다
+// - 코어(core/)가 있으면 함께 복사한다. 연결부가 '../../core' 로 불러오므로 react/src/ 와 core/ 를 나란히 둔다
 // - 의존성은 react-ui 와, 소스가 실제로 쓰는 것이다. 토큰은 react-ui 와 함께 설치된다
 import { externalImports } from '../packages/rules.mjs';
 
-/** ui: react-ui 의 package.json, components: 이름 → { 파일 경로(react/src/ 기준): 내용 } */
+/** ui: react-ui 의 package.json, components: 이름 → { 파일 경로(react/src/ 기준, 코어는 core/ 로 시작): 내용 } */
 export function checkRegistry(items, components, ui) {
   return items.flatMap(
     ({ name, files = [], dependencies = [], registryDependencies = [], docs }) => {
       const sources = components[name];
       if (!sources) return [`${name}: 컴포넌트가 아닌 항목입니다. npm 패키지로 줍니다`];
       const problems = [];
-      const expected = Object.keys(sources).map((file) => [
-        `components/${name}/react/src/${file}`,
-        `~/src/design-system/local/${name}/${file}`,
-      ]);
+      const isCore = (file) => file.startsWith('core/');
+      const hasCore = Object.keys(sources).some(isCore);
+      const expected = Object.keys(sources).map((file) => {
+        const path = isCore(file) ? file : `react/src/${file}`;
+        return [
+          `components/${name}/${path}`,
+          `~/src/design-system/local/${name}/${hasCore ? path : file}`,
+        ];
+      });
       const actual = new Map(files.map(({ path, target }) => [path, target]));
       for (const [path, target] of expected) {
         if (!actual.has(path)) problems.push(`${name}: 빠진 파일 ${path}`);

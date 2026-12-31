@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/props.schema.json",
+  "$comment": "Select 속성 데이터. 규칙은 docs/vision.md의 \"props.json 규칙\".",
+  "component": "select",
+  "props": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "targets": "both",
+      "description": "높이와 글자 크기. 32 · 40 · 48px. Input과 같다"
+    },
+    {
+      "name": "state",
+      "type": "enum",
+      "values": ["default", "hover", "focus", "invalid", "disabled"],
+      "default": "default",
+      "targets": "figma",
+      "description": "보이는 상태. 코드에서는 브라우저와 invalid · disabled로 정해진다"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "최신순",
+      "targets": "figma",
+      "description": "고른 항목의 글자. 코드에서는 option 요소와 HTML 속성(value · defaultValue)으로 정한다"
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "오류인지. 테두리가 빨간색 2px이 되고 스크린리더에 알린다"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "비활성. 포커스를 받지 않고 폼과 함께 보내지 않는다"
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "부모의 너비를 채운다"
+    }
+  ]
+}

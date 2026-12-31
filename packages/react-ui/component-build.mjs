@@ -3,7 +3,7 @@
 // CSS Modules를 미리 처리해 index.css 로 만들고, index.js 가 스스로 불러온다. 서비스는 CSS Modules 설정이 필요 없다.
 // 컴포넌트마다 폴더를 나누므로, 서비스가 쓰지 않는 컴포넌트의 CSS는 서비스의 빌드 결과에 들어가지 않는다.
 // 코어(components/<이름>/core/)는 따로 배포하지 않고, 연결부가 쓰는 만큼 함께 묶인다 (docs/vision.md).
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import dts from 'vite-plugin-dts';
 
@@ -31,6 +31,11 @@ export function copySources(repo, pkg, name) {
   cpSync(join(from, 'react/src'), join(pkg, 'src', name), { recursive: true });
   if (existsSync(join(from, 'core')))
     cpSync(join(from, 'core'), join(pkg, 'src', name, 'core'), { recursive: true });
+  // 패키지의 src/<이름>/ 에서는 코어가 바로 아래에 있다. 읽는 사람이 따라갈 수 있게 경로를 맞춘다
+  for (const file of readdirSync(join(pkg, 'src', name)).filter((f) => /\.tsx?$/.test(f))) {
+    const path = join(pkg, 'src', name, file);
+    writeFileSync(path, readFileSync(path, 'utf8').replaceAll("'../../core/", "'./core/"));
+  }
 }
 
 export function componentBuild(repo, pkg, name) {

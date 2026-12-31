@@ -70,6 +70,10 @@
       "disabled": {
         "$value": "{color.gray.200}",
         "$description": "비활성 컨트롤 배경"
+      },
+      "backdrop": {
+        "$value": "{color.midnight.900}",
+        "$description": "대화 상자 뒤를 덮는 막. 컴포넌트가 반투명하게 쓴다"
       }
     },
     "border": {

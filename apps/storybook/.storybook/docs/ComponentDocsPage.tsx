@@ -3,9 +3,10 @@
 // 컴포넌트 스토리 파일에서 이것만 지정하면 된다:
 //   tags: ['autodocs'], parameters: { dsComponent: '<name>' }
 //   첫 번째 스토리 = Playground (Controls 대상)
+//   표로 펼칠 수 없는 컴포넌트는 parameters.dsExamples: 'story'(두 번째 스토리를 보여줌) 또는 'playground'(안내만)
 // 나머지(설치 명령, Figma 링크, 상태, md 문서, 전체 예시)는 components/<name>/ 의 파일에서 읽는다.
 import type { ComponentType } from 'react';
-import { Controls, Markdown, Primary, Source, useOf } from '@storybook/addon-docs/blocks';
+import { Controls, Markdown, Primary, Source, Story, useOf } from '@storybook/addon-docs/blocks';
 import { pascal } from './code';
 import { AllExamples } from './AllExamples';
 import {
@@ -114,12 +115,20 @@ export function ComponentDocsPage() {
 
       {/* ── 전체 예시 ─────────────────────────────────────────────── */}
       <h2 id="all-examples">전체 예시</h2>
-      {component && spec ? (
+      {preparedMeta.parameters.dsExamples === 'playground' ? (
+        <p>눌러서 여는 컴포넌트라 표로 펼치지 않습니다. 위의 Playground에서 확인하세요.</p>
+      ) : preparedMeta.parameters.dsExamples === 'story' ? (
+        <Story of={Object.values(csfFile.stories)[1]?.moduleExport} />
+      ) : component && spec ? (
         <AllExamples
           name={name}
           component={component}
           props={spec.props}
           baseArgs={(csfFile.meta.args ?? {}) as Record<string, unknown>}
+          stateArgs={
+            preparedMeta.parameters.dsStateArgs as
+              Record<string, Record<string, unknown>> | undefined
+          }
         />
       ) : (
         <p className={styles.placeholder}>props.json 또는 meta.component가 없습니다.</p>

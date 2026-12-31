@@ -68,6 +68,7 @@
    * 컴포넌트는 이 의미 토큰만 씁니다. control 은 입력창 등, pill 은 버튼 · 배지입니다.
    */
   /* --ds-radius-control: var(--ds-radius-lg); */
+  /* --ds-radius-mark: var(--ds-radius-sm); */
   /* --ds-radius-pill: var(--ds-radius-md); */
   /* --ds-radius-container: var(--ds-radius-lg); */
   /* --ds-spacing-inset-md: var(--ds-spacing-4); */

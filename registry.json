@@ -72,6 +72,316 @@
         }
       ],
       "docs": "복사한 파일은 아직 IconButton입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "label",
+      "type": "registry:file",
+      "title": "Label (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Label 소스. Label을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/label/react/src/Label.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/label/Label.module.css"
+        },
+        {
+          "path": "components/label/react/src/Label.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/label/Label.tsx"
+        },
+        {
+          "path": "components/label/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/label/index.ts"
+        },
+        {
+          "path": "components/label/react/src/label.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/label/label.props.gen.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Label입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "input",
+      "type": "registry:file",
+      "title": "Input (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Input 소스. Input을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/input/react/src/Input.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/input/Input.module.css"
+        },
+        {
+          "path": "components/input/react/src/Input.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/input/Input.tsx"
+        },
+        {
+          "path": "components/input/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/input/index.ts"
+        },
+        {
+          "path": "components/input/react/src/input.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/input/input.props.gen.ts"
+        },
+        {
+          "path": "components/input/react/src/input.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/input/input.state.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Input입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "textarea",
+      "type": "registry:file",
+      "title": "Textarea (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Textarea 소스. Textarea을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/textarea/react/src/Textarea.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/Textarea.module.css"
+        },
+        {
+          "path": "components/textarea/react/src/Textarea.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/Textarea.tsx"
+        },
+        {
+          "path": "components/textarea/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/index.ts"
+        },
+        {
+          "path": "components/textarea/react/src/textarea.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/textarea.props.gen.ts"
+        },
+        {
+          "path": "components/textarea/react/src/textarea.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/textarea.state.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Textarea입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:file",
+      "title": "Checkbox (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Checkbox 소스. Checkbox을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/checkbox/react/src/Checkbox.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/checkbox/Checkbox.module.css"
+        },
+        {
+          "path": "components/checkbox/react/src/Checkbox.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/checkbox/Checkbox.tsx"
+        },
+        {
+          "path": "components/checkbox/react/src/checkbox.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/checkbox/checkbox.props.gen.ts"
+        },
+        {
+          "path": "components/checkbox/react/src/checkbox.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/checkbox/checkbox.state.ts"
+        },
+        {
+          "path": "components/checkbox/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/checkbox/index.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Checkbox입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "radio",
+      "type": "registry:file",
+      "title": "Radio (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Radio 소스. Radio을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/radio/react/src/Radio.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/Radio.module.css"
+        },
+        {
+          "path": "components/radio/react/src/Radio.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/Radio.tsx"
+        },
+        {
+          "path": "components/radio/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/index.ts"
+        },
+        {
+          "path": "components/radio/react/src/radio.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/radio.props.gen.ts"
+        },
+        {
+          "path": "components/radio/react/src/radio.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/radio.state.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Radio입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "select",
+      "type": "registry:file",
+      "title": "Select (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Select 소스. Select을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/select/react/src/Select.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/Select.module.css"
+        },
+        {
+          "path": "components/select/react/src/Select.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/Select.tsx"
+        },
+        {
+          "path": "components/select/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/index.ts"
+        },
+        {
+          "path": "components/select/react/src/select.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/select.props.gen.ts"
+        },
+        {
+          "path": "components/select/react/src/select.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/select.state.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Select입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "accordion",
+      "type": "registry:file",
+      "title": "Accordion (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Accordion 소스. Accordion을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/accordion/react/src/Accordion.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/accordion/react/src/Accordion.module.css"
+        },
+        {
+          "path": "components/accordion/react/src/Accordion.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/accordion/react/src/Accordion.tsx"
+        },
+        {
+          "path": "components/accordion/react/src/accordion.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/accordion/react/src/accordion.props.gen.ts"
+        },
+        {
+          "path": "components/accordion/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/accordion/react/src/index.ts"
+        },
+        {
+          "path": "components/accordion/core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/accordion/core/index.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Accordion입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "dialog",
+      "type": "registry:file",
+      "title": "Dialog (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Dialog 소스. Dialog을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/dialog/react/src/Dialog.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/dialog/Dialog.module.css"
+        },
+        {
+          "path": "components/dialog/react/src/Dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/dialog/Dialog.tsx"
+        },
+        {
+          "path": "components/dialog/react/src/dialog.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/dialog/dialog.props.gen.ts"
+        },
+        {
+          "path": "components/dialog/react/src/focus-with-ring.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/dialog/focus-with-ring.ts"
+        },
+        {
+          "path": "components/dialog/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/dialog/index.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Dialog입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:file",
+      "title": "Tooltip (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Tooltip 소스. Tooltip을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/tooltip/react/src/Tooltip.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/tooltip/react/src/Tooltip.module.css"
+        },
+        {
+          "path": "components/tooltip/react/src/Tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/tooltip/react/src/Tooltip.tsx"
+        },
+        {
+          "path": "components/tooltip/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/tooltip/react/src/index.ts"
+        },
+        {
+          "path": "components/tooltip/react/src/tooltip.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/tooltip/react/src/tooltip.props.gen.ts"
+        },
+        {
+          "path": "components/tooltip/core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/tooltip/core/index.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Tooltip입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
     }
   ]
 }

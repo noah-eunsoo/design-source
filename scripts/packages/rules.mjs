@@ -71,7 +71,7 @@ export function checkPackage({ name, manifest, files, read, components = [], tok
   if (name === 'react-ui') {
     // 서비스가 react-ui 하나만 설치해도 토큰이 함께 들어와야 한다
     need(manifest.dependencies?.[TOKENS], `${TOKENS} 가 dependencies 에 없습니다`);
-    for (const css of ['tokens.css', 'fonts.css'])
+    for (const css of ['tokens.css', 'fonts.css', 'focus.css'])
       need(
         text(`dist/${css}`).includes(`'${TOKENS}/${css}'`),
         `dist/${css} 가 토큰 패키지의 파일을 불러오지 않습니다`,
@@ -131,6 +131,44 @@ export function checkFrameworkFree(file, code) {
     if (/\.css$/.test(id)) problems.push(`${file}: 코어와 상태 로직이 CSS를 불러옵니다: ${id}`);
     if (core && !posix.join(posix.dirname(file), id).startsWith(`${core}/`))
       problems.push(`${file}: 코어가 코어 폴더 밖을 가져다 씁니다: ${id}`);
+  }
+  return problems;
+}
+
+/**
+ * hover 와 포커스 규칙(docs/guidelines/common.md "hover와 포커스")을 CSS 소스로 검사한다.
+ * file: 저장소 기준 경로, code: 내용
+ */
+export function checkInteraction(file, code) {
+  const problems = [];
+  const css = code.replace(/\/\*[\s\S]*?\*\//g, '');
+  const parents = [];
+  for (const [, head, end, at] of [...css.matchAll(/([^{};]*)([{};])/g)].map((m) => [
+    ...m,
+    m.index + m[0].length,
+  ])) {
+    if (end === '}') parents.pop();
+    if (end !== '{') continue;
+    const selector = head.trim().replace(/\s+/g, ' ');
+    parents.push(selector);
+    if (selector.startsWith('@')) continue;
+    const bad = (why) => problems.push(`${file}: ${why}: ${selector}`);
+    if (
+      /:hover(?![-\w])/.test(selector) &&
+      !parents.some((p) => /^@media .*\(hover: ?hover\) and \(pointer: ?fine\)$/.test(p))
+    )
+      bad(':hover 가 @media (hover: hover) and (pointer: fine) 밖에 있습니다');
+    // 숨기는 용도의 :not(:focus) 와, 라인을 지우기만 하는 규칙은 된다
+    const body = css.slice(at, css.indexOf('}', at)).trim();
+    if (
+      /:focus(?![-\w])/.test(selector.replaceAll(':not(:focus)', '')) &&
+      !/^outline: ?none;?$/.test(body)
+    )
+      bad(':focus 대신 :focus-visible 을 씁니다');
+    if (/:focus-visible(?!:not\(\[data-focus-hidden='true'\]\))/.test(selector))
+      bad(":focus-visible 뒤에 :not([data-focus-hidden='true']) 가 없습니다");
+    if (/:focus-visible/.test(selector) && !selector.includes("[data-focus-visible='true']"))
+      bad("[data-focus-visible='true'] 를 함께 쓰지 않았습니다");
   }
   return problems;
 }

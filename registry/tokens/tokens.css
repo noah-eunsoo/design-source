@@ -100,6 +100,9 @@
   --ds-spacing-10: 40px;
   --ds-spacing-12: 48px;
   --ds-spacing-16: 64px;
+  --ds-spacing-60: 240px;
+  --ds-spacing-100: 400px;
+  --ds-spacing-140: 560px;
   --ds-font-family-base: 'Noto Sans KR', 'Noto Sans KR Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif; /** 첫 번째 이름이 Figma 변수 값이 된다. "Noto Sans KR Variable"은 토큰 패키지의 fonts.css가 불러오는 웹폰트 이름. */
   --ds-font-size-xs: 12px;
   --ds-font-size-sm: 14px;
@@ -138,6 +141,7 @@
   --ds-color-background-hover: var(--ds-color-sky-100); /** 중립 버튼(secondary·ghost) 위에 마우스 */
   --ds-color-background-pressed: var(--ds-color-navy-600); /** 중립 버튼(secondary·ghost)을 누르는 동안 */
   --ds-color-background-disabled: var(--ds-color-gray-200); /** 비활성 컨트롤 배경 */
+  --ds-color-background-backdrop: var(--ds-color-midnight-900); /** 대화 상자 뒤를 덮는 막. 컴포넌트가 반투명하게 쓴다 */
   --ds-color-border-default: var(--ds-color-navy-100);
   --ds-color-border-strong: var(--ds-color-navy-900);
   --ds-color-border-disabled: var(--ds-color-gray-300); /** 비활성 컨트롤 테두리 */
@@ -147,6 +151,7 @@
   --ds-color-status-success: var(--ds-color-green-700);
   --ds-color-status-warning: var(--ds-color-yellow-700);
   --ds-radius-control: var(--ds-radius-md); /** 입력창 등 컨트롤 */
+  --ds-radius-mark: var(--ds-radius-sm); /** 체크박스처럼 작은 표시 */
   --ds-radius-container: var(--ds-radius-lg); /** 카드, 패널 */
   --ds-radius-pill: var(--ds-radius-full); /** 버튼, 배지 (알약 모양) */
   --ds-spacing-inset-xs: var(--ds-spacing-1);
@@ -169,6 +174,9 @@
   --ds-size-icon-sm: var(--ds-spacing-4);
   --ds-size-icon-md: var(--ds-spacing-5);
   --ds-size-icon-lg: var(--ds-spacing-6);
+  --ds-size-dialog-sm: var(--ds-spacing-100);
+  --ds-size-dialog-md: var(--ds-spacing-140);
+  --ds-size-tooltip-max: var(--ds-spacing-60);
   --ds-font-body-sm-size: var(--ds-font-size-sm);
   --ds-font-body-sm-weight: var(--ds-font-weight-regular);
   --ds-font-body-sm-line-height: var(--ds-line-height-normal);
@@ -227,6 +235,7 @@
   --ds-color-background-hover: var(--ds-color-midnight-700);
   --ds-color-background-pressed: var(--ds-color-navy-600);
   --ds-color-background-disabled: var(--ds-color-gray-800);
+  --ds-color-background-backdrop: var(--ds-color-midnight-900); /** 대화 상자 뒤를 덮는 막. 컴포넌트가 반투명하게 쓴다 */
   --ds-color-border-default: var(--ds-color-midnight-600);
   --ds-color-border-strong: var(--ds-color-gray-50);
   --ds-color-border-disabled: var(--ds-color-gray-700);

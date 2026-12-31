@@ -35,14 +35,18 @@ const plural = (s) => (s.endsWith('s') ? s : `${s}s`);
 const lit = (v) => JSON.stringify(v);
 
 /** 접근성 속성(ariaDisabled 등)은 HTML 기본 속성이다 */
-const isAria = (p) => /^aria[A-Z]/.test(p.name);
+const isAria = (p) => /^aria[A-Z]/.test(p.name) || p.name in HTML_NAMES;
+/** React가 다른 이름으로 받는 HTML 속성 */
+const HTML_NAMES = { for: 'htmlFor' };
 /** 중립 이름 → React 이름: click → onClick, disabledClick → onDisabledClick, ariaDisabled → aria-disabled */
 const reactName = (p) =>
   p.type === 'event'
     ? `on${pascal(p.name)}`
-    : isAria(p)
-      ? `aria-${p.name.slice(4).toLowerCase()}`
-      : p.name;
+    : p.name in HTML_NAMES
+      ? HTML_NAMES[p.name]
+      : isAria(p)
+        ? `aria-${p.name.slice(4).toLowerCase()}`
+        : p.name;
 
 function buildTs(name, data) {
   const C = pascal(name);

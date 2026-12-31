@@ -6,11 +6,25 @@ import * as iconButton from './components/icon-button.mjs';
 import { common } from './components/common.mjs';
 import { buttons, compact, screenX, texts } from './components/tree.mjs';
 import { normalize, toSpec } from './components/docs.mjs';
+import { KITS } from './components/kits.mjs';
+import { HELPERS, usageOf } from './components/kit.mjs';
+import { KIT } from './components/kit-runtime.mjs';
 import { COMPONENT, ICONS, SCREENS, SPECS, VERIFY } from './components/runtime.mjs';
 
 const OUT = 'scripts/figma/out';
 // docs/icons.md의 표와 같게 둔다
-const ICON_NAMES = ['loader-circle', 'plus', 'arrow-right', 'check', 'x', 'trash', 'pin'];
+const ICON_NAMES = [
+  'loader-circle',
+  'plus',
+  'arrow-right',
+  'check',
+  'x',
+  'trash',
+  'pin',
+  'minus',
+  'chevron-down',
+  'question-mark',
+];
 const FILLED = ['pin']; // 코드에서 채워서도 쓰는 아이콘 → icon/<이름>-filled
 const LICENSE =
   'Icons: Lucide (ISC), some derived from Feather (MIT)\nhttps://github.com/lucide-icons/lucide/blob/main/LICENSE';
@@ -136,6 +150,58 @@ for (const { id, B, props, trees } of COMPONENTS) {
     VERIFY,
   ];
 }
+// 새 컴포넌트: 컴포넌트 · 화면 · 검사가 파일 하나다 (kit.mjs)
+const pageOf = { Button: 'Button', IconButton: 'IconButton' };
+for (const { page, sets } of KITS) for (const { name } of sets) pageOf[name] = page;
+const job = ({ id, page, sets }) => {
+  const i = KITS.findIndex((k) => k.id === id);
+  const usage = usageOf(id);
+  const names = sets.map(({ name }) => name);
+  const used = [
+    ...new Set(
+      // 예시에 나오는 것과, 컴포넌트가 안에 품는 것(Dialog의 Button)
+      [
+        ...usage.flatMap(([, shown]) => shown),
+        ...sets.map(({ values, draw }) =>
+          draw(Object.fromEntries(values.map(([k, [first]]) => [k, first]))),
+        ),
+      ]
+        .flatMap(buttons)
+        .flatMap(({ ic, m }) => (ic ? [] : [m ?? 'Button'])),
+    ),
+  ];
+  return {
+    PAGE: page,
+    AFTER: i ? KITS[i - 1].page : 'IconButton',
+    NEED: used.filter((n) => !names.includes(n)).map((n) => [n, pageOf[n]]),
+    SETS: sets.map(({ name, values, texts, flags, cell, row }) => ({
+      name,
+      values,
+      texts,
+      flags,
+      cell,
+      row,
+    })),
+    USAGE: usage,
+  };
+};
+const COLORS = Object.keys(COLOR.Light)
+  .filter((n) => n.startsWith('color/'))
+  .map((n) => [n.slice(6), COLOR.Light[n], COLOR.Dark[n]].join())
+  .join(' ');
+/** 파일 하나에 컴포넌트를 여러 개 담을 수 있다: npm run figma:components -- input,textarea */
+const group = (list) => {
+  const draws = list.flatMap((k) => k.sets.map(({ name, draw }) => `${name}: ${draw}`));
+  files[`7-${list.map((k) => k.id).join('+')}.js`] = [
+    { JOBS: list.map(job), COLORS },
+    `${HELPERS()}\nconst DRAW = { ${draws
+      .join(',\n')
+      .replace(/ *\/\/ .*$/gm, '')
+      .replace(/\n\s*/g, ' ')} };\n${KIT}`,
+  ];
+};
+for (const k of KITS) group([k]);
+for (const ids of process.argv.slice(2)) group(KITS.filter((k) => ids.split(',').includes(k.id)));
 // md 원문 → Specs. 문서마다 파일을 나누고, 마지막 파일은 다시 읽어 비교만 한다
 const spec = (file, x) => {
   const content = toSpec(file);
@@ -150,10 +216,22 @@ const SPEC_DOCS = [
       spec(`components/${id}/${d}.md`, screenX(3) + i * 950),
     ),
   ]),
+  ...KITS.map(({ id, page }) => [
+    id,
+    page,
+    ['spec', 'design', 'a11y', 'usage'].map((d, i) =>
+      spec(`components/${id}/${d}.md`, screenX(3) + i * 950),
+    ),
+  ]),
   ['common', GUIDE_PAGE, [spec('docs/guidelines/common.md', screenX(1))]],
 ];
 const specRuntime = `const normalize = ${normalize};\n${SPECS}`;
 for (const [id, PAGE, docs] of SPEC_DOCS) {
+  // 새 컴포넌트의 문서는 짧아서 한 파일에 넣는다
+  if (KITS.some((k) => k.id === id)) {
+    files[`11-spec-${id}.js`] = [{ PAGE, DOCS: docs }, specRuntime];
+    continue;
+  }
   for (const doc of docs) {
     const name = [...new Set([id, doc.name.replace('.md', '')])].join('-');
     files[`11-spec-${name}.js`] = [{ PAGE, DOCS: [doc] }, specRuntime];

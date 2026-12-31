@@ -6,6 +6,7 @@
       "$value": "{radius.md}",
       "$description": "입력창 등 컨트롤"
     },
+    "mark": { "$value": "{radius.sm}", "$description": "체크박스처럼 작은 표시" },
     "container": {
       "$value": "{radius.lg}",
       "$description": "카드, 패널"

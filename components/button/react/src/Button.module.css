@@ -23,6 +23,7 @@
    * hover · focus 라인. 버튼 바깥으로 띠 → 선 → 띠, 모두 4px. 자리를 차지하지 않는다.
    * 평소에는 투명하게 두고 색만 바꿔야 부드럽게 나타난다. 띠(box-shadow) 위에 선(outline)이 그려진다.
    */
+  --_style: none; /* 고대비 모드에서만 쓴다 */
   outline: var(--ds-border-width-focus) solid transparent;
   outline-offset: var(--ds-border-width-focus-offset);
   box-shadow: 0 0 0
@@ -164,7 +165,10 @@
 
 /* ── hover · focus (같은 라인) ─────────────────────────────────────────── */
 
-.root:focus-visible {
+/* 두 속성은 focusWithRing 이 붙인다. 코드로 옮긴 포커스에서 라인을 보일지 정한다 */
+.root:focus-visible:not([data-focus-hidden='true']),
+.root[data-focus-visible='true'] {
+  --_style: solid;
   outline-color: var(--ds-color-border-focus);
   box-shadow: 0 0 0
     calc(
@@ -174,8 +178,9 @@
     var(--ds-color-border-focus-gap);
 }
 /* 터치 기기는 누른 뒤에도 :hover 가 남으므로, 마우스를 쓰는 기기에만 적용한다 */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .root:not(:disabled, [aria-disabled='true']):hover {
+    --_style: solid;
     outline-color: var(--ds-color-border-focus);
     box-shadow: 0 0 0
       calc(
@@ -189,11 +194,7 @@
 /* 고대비 모드는 투명한 outline 도 그리고 띠(box-shadow)는 지운다. 그래서 필요할 때만 선을 켠다 */
 @media (forced-colors: active) {
   .root {
-    outline-style: none;
-  }
-  .root:focus-visible,
-  .root:not(:disabled, [aria-disabled='true']):hover {
-    outline-style: solid;
+    outline-style: var(--_style);
   }
   .root:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
     --_fg: GrayText;

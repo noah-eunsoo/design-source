@@ -41,15 +41,15 @@
 
 의미 토큰 (원색을 참조):
 
-| 분류        | 경로 형식                     | 예                                                  |
-| ----------- | ----------------------------- | --------------------------------------------------- |
-| 테두리 두께 | `border-width.<역할>`         | `border-width.default`, `border-width.focus`        |
-| 안쪽 여백   | `spacing.inset.<크기 xs~xl>`  | `spacing.inset.md` → `--ds-spacing-inset-md`        |
-| 요소 사이   | `spacing.gap.<크기 xs~xl>`    | `spacing.gap.sm`                                    |
-| 레이아웃    | `spacing.layout.<크기 sm~xl>` | `spacing.layout.lg` = 48px                          |
-| 크기        | `size.<대상>.<크기>`          | `size.control.md` = 40px, `size.icon.sm` = 16px     |
-| 모서리      | `radius.<역할>`               | `radius.control`, `radius.container`, `radius.pill` |
-| 타이포 묶음 | `font.<용도>.<크기>.<속성>`   | `font.label.md.size` → `--ds-font-label-md-size`    |
+| 분류        | 경로 형식                     | 예                                                                 |
+| ----------- | ----------------------------- | ------------------------------------------------------------------ |
+| 테두리 두께 | `border-width.<역할>`         | `border-width.default`, `border-width.focus`                       |
+| 안쪽 여백   | `spacing.inset.<크기 xs~xl>`  | `spacing.inset.md` → `--ds-spacing-inset-md`                       |
+| 요소 사이   | `spacing.gap.<크기 xs~xl>`    | `spacing.gap.sm`                                                   |
+| 레이아웃    | `spacing.layout.<크기 sm~xl>` | `spacing.layout.lg` = 48px                                         |
+| 크기        | `size.<대상>.<크기>`          | `size.control.md` = 40px, `size.icon.sm` = 16px                    |
+| 모서리      | `radius.<역할>`               | `radius.control`, `radius.mark`, `radius.container`, `radius.pill` |
+| 타이포 묶음 | `font.<용도>.<크기>.<속성>`   | `font.label.md.size` → `--ds-font-label-md-size`                   |
 
 - 타이포 묶음의 용도는 `body` · `label` · `heading`, 크기는 `sm` · `md` · `lg`, 속성은 `size` · `weight` · `line-height` · `family`입니다.
 - 타이포 묶음은 Figma에서 변수(`font/label/md/size`)와 텍스트 스타일(`font/label/md`)로 나옵니다.

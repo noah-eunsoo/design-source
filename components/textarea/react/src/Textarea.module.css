@@ -1,0 +1,138 @@
+/*
+ * Textarea — 명세: components/textarea/design.md
+ * 색 · 테두리 · 포커스 라인은 Input 과 Textarea 를 같게 유지한다.
+ * 의미 토큰 CSS 변수(--ds-*)만 쓴다. --_* 는 상태를 전달하는 내부 변수다.
+ * 값을 직접 쓰는 예외(CLAUDE.md "스타일"): 전환 시간, 고대비 모드의 시스템 색
+ */
+
+.root {
+  --_border: var(--ds-color-border-strong);
+  --_width: var(--ds-border-width-default);
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-color-background-default);
+  color: var(--ds-color-text-default);
+  /*
+   * 포커스 라인: 바깥으로 띠 → 선 → 띠, 모두 4px. 자리를 차지하지 않는다.
+   * 테두리는 안쪽 그림자로 그린다. 두께가 1px ↔ 2px로 바뀌어도 글자가 밀리지 않는다.
+   */
+  --_line: transparent;
+  --_band: transparent;
+  --_style: none;
+  outline: var(--ds-border-width-focus) solid var(--_line);
+  outline-offset: var(--ds-border-width-focus-offset);
+  box-shadow:
+    inset 0 0 0 var(--_width) var(--_border),
+    0 0 0
+      calc(
+        var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+          var(--ds-border-width-focus-outer)
+      )
+      var(--_band);
+  /* 예외: 전환 시간. Figma에 시간 변수가 없어 토큰으로 만들지 않는다 */
+  transition:
+    outline-color 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+textarea.root {
+  display: block;
+  resize: vertical; /* 가로로 늘리면 화면 밖으로 나갈 수 있다 */
+}
+
+.root::placeholder {
+  color: var(--ds-color-text-subtle);
+  opacity: 1; /* Firefox는 기본으로 흐리게 그린다 */
+}
+
+.sm {
+  padding: var(--ds-spacing-inset-xs) var(--ds-spacing-inset-sm);
+  font-family: var(--ds-font-body-sm-family);
+  font-size: var(--ds-font-body-sm-size);
+  font-weight: var(--ds-font-body-sm-weight);
+  line-height: var(--ds-font-body-sm-line-height);
+}
+
+.md {
+  padding: var(--ds-spacing-inset-sm) var(--ds-spacing-inset-md);
+  font-family: var(--ds-font-body-sm-family);
+  font-size: var(--ds-font-body-sm-size);
+  font-weight: var(--ds-font-body-sm-weight);
+  line-height: var(--ds-font-body-sm-line-height);
+}
+
+.lg {
+  padding: var(--ds-spacing-inset-sm) var(--ds-spacing-inset-lg);
+  font-family: var(--ds-font-body-md-family);
+  font-size: var(--ds-font-body-md-size);
+  font-weight: var(--ds-font-body-md-weight);
+  line-height: var(--ds-font-body-md-line-height);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ── 상태 ─────────────────────────────────────────────────────────────── */
+
+.root[data-ds-state='invalid'] {
+  --_border: var(--ds-color-status-danger);
+  --_width: var(--ds-border-width-strong);
+}
+
+.root[data-ds-state='readOnly'] {
+  --_border: var(--ds-color-border-default);
+  background-color: var(--ds-color-background-subtle);
+}
+
+.root:disabled {
+  --_border: var(--ds-color-border-disabled);
+  background-color: var(--ds-color-background-disabled);
+  color: var(--ds-color-text-disabled);
+  -webkit-text-fill-color: var(--ds-color-text-disabled); /* Safari가 따로 흐리게 하지 않게 */
+  opacity: 1;
+  cursor: not-allowed;
+}
+.root:disabled::placeholder {
+  color: var(--ds-color-text-disabled);
+}
+
+/* ── hover · focus (같은 라인) ─────────────────────────────────────────── */
+
+/* 두 속성은 focusWithRing 이 붙인다. 코드로 옮긴 포커스에서 라인을 보일지 정한다 */
+.root:focus-visible:not([data-focus-hidden='true']),
+.root[data-focus-visible='true'] {
+  --_line: var(--ds-color-border-focus);
+  --_band: var(--ds-color-border-focus-gap);
+  --_style: solid;
+}
+/* 터치 기기는 누른 뒤에도 :hover 가 남으므로, 마우스를 쓰는 기기에만 적용한다 */
+@media (hover: hover) and (pointer: fine) {
+  .root:enabled:read-write:hover {
+    --_line: var(--ds-color-border-focus);
+    --_band: var(--ds-color-border-focus-gap);
+    --_style: solid;
+  }
+}
+
+/* 고대비 모드: 그림자가 사라지므로 진짜 테두리를 켠다. 시스템 색은 사용자가 정한 색이라 토큰을 쓰지 않는다 */
+@media (forced-colors: active) {
+  .root {
+    border: var(--_width) solid;
+    outline-style: var(--_style);
+  }
+  .root:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    -webkit-text-fill-color: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}
