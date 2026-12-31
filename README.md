@@ -38,7 +38,7 @@ design-source/
 │       ├── spec.md · design.md · usage.md · a11y.md · development.md · publishing.md
 │       └── react/         # React 코드 (src/)와 스토리 · 테스트 (stories/)
 │                          # 상태를 기억하는 컴포넌트는 core/ (React를 쓰지 않는 코드)가 더 있다
-├── schemas/               # props.json 형식 (JSON Schema)
+├── schemas/               # props.json 형식 (JSON Schema)과 속성 이름의 뜻
 ├── registry/              # 토큰 패키지에 넣는 파일의 원본 (설치형 항목이 아님)
 │   ├── tokens/tokens.css  # 생성 파일 (npm run tokens, 커밋함)
 │   ├── fonts/fonts.css    # 기본 폰트
@@ -46,7 +46,7 @@ design-source/
 ├── docs/
 │   ├── vision.md          # 프로젝트 방향
 │   ├── status.md          # 진행 상황, 할 일, 결정한 것
-│   ├── guidelines/        # 모든 컴포넌트의 공통 규칙 (common.md · development.md · publishing.md)
+│   ├── guidelines/        # 모든 컴포넌트의 공통 규칙 (common.md · props.md · development.md · publishing.md)
 │   ├── getting-started.md # 서비스에서 설치하고 첫 버튼 띄우기
 │   ├── copy-install.md    # 개별 설치로 다른 이름의 컴포넌트 만들기
 │   ├── contributing.md    # 서비스의 변형을 원본에 넣는 과정 (단계, 담당, 결정 기준)
@@ -60,8 +60,7 @@ design-source/
 ├── scripts/               # 생성 · 빌드 · 검사 스크립트 (props, packages, registry, figma, release, owner)
 ├── packages/
 │   ├── tokens/            # npm 패키지 @noah-eunsoo/tokens (Style Dictionary로 생성)
-│   ├── react-ui/          # npm 패키지 @noah-eunsoo/react-ui: components/ 를 모아 하나로 빌드
-│   └── react-button/      # 더 이상 쓰지 않음. react-ui 의 Button을 그대로 내보낸다
+│   └── react-ui/          # npm 패키지 @noah-eunsoo/react-ui: components/ 를 모아 하나로 빌드
 └── apps/
     ├── docs/              # 가이드 사이트. md 원본을 그대로 보여준다 (npm에 배포 안 함)
     └── storybook/         # Storybook과 컴포넌트 테스트 (배포 안 함)

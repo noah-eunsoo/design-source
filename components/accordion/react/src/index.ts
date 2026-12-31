@@ -5,9 +5,9 @@ export {
   type AccordionItemProps,
 } from './Accordion';
 export {
-  accordionTypes,
+  accordionOpenModes,
   accordionHeadingLevels,
   accordionDefaults,
-  type AccordionType,
+  type AccordionOpenMode,
   type AccordionHeadingLevel,
 } from './accordion.props.gen';

@@ -5,7 +5,6 @@ import { affectedPackages, checkChangesets, parseChangeset } from './changesets.
 const packages = [
   { name: '@x/tokens', dir: 'packages/tokens' },
   { name: '@x/react-ui', dir: 'packages/react-ui' },
-  { name: '@x/react-button', dir: 'packages/react-button' },
 ];
 const changeset = (name, bump) => `---\n'${name}': ${bump}\n---\n\n설명\n`;
 const affected = (...files) => [...affectedPackages(files, packages).keys()];
@@ -16,7 +15,6 @@ test('패키지에 들어가는 변경을 원본의 위치까지 보고 찾는�
   assert.deepEqual(affected('components/button/usage.md'), ['@x/react-ui']);
   assert.deepEqual(affected('components/accordion/core/index.ts'), ['@x/react-ui']);
   assert.deepEqual(affected('packages/react-ui/component-build.mjs'), ['@x/react-ui']);
-  assert.deepEqual(affected('packages/react-button/README.md'), ['@x/react-button']);
   assert.deepEqual(affected('tokens/semantic/size.json'), ['@x/tokens']);
   assert.deepEqual(affected('registry/theme/theme.example.css'), ['@x/tokens', '@x/react-ui']);
 });

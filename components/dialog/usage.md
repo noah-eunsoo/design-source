@@ -14,15 +14,15 @@ status: review # draft | review | stable | deprecated
 
 <!-- props:start (npm run props 로 생성. 직접 고치지 않는다) -->
 
-| prop         | 타입          | 값          | 기본값                         | 대상  | 설명                                                           |
-| ------------ | ------------- | ----------- | ------------------------------ | ----- | -------------------------------------------------------------- |
-| `open`       | boolean       | —           | `false`                        | code  | 열려 있는지. 여닫는 상태는 서비스가 정한다                     |
-| `title`      | string (필수) | —           | —                              | both  | 제목(필수). 스크린리더가 대화 상자의 이름으로 읽는다           |
-| `content`    | string        | —           | `"삭제하면 되돌릴 수 없어요."` | figma | 내용. 코드에서는 안쪽에 넣는다(children)                       |
-| `actions`    | slot          | —           | —                              | both  | 아래쪽 버튼. 오른쪽에 모아 둔다. 주요 동작을 마지막에 넣는다   |
-| `size`       | enum          | `sm` · `md` | `"sm"`                         | both  | 최대 너비. sm 400px 확인용, md 560px 입력할 것이 있을 때       |
-| `closeLabel` | string        | —           | `"닫기"`                       | code  | 닫기 버튼의 이름. 화면에는 보이지 않고 스크린리더가 읽는다     |
-| `onClose`    | event         | —           | —                              | code  | 닫기 버튼이나 Esc로 닫으려 할 때. 여기서 open을 false로 바꾼다 |
+| prop             | 타입          | 값          | 기본값                         | 대상  | 설명                                                           |
+| ---------------- | ------------- | ----------- | ------------------------------ | ----- | -------------------------------------------------------------- |
+| `open`           | boolean       | —           | `false`                        | code  | 열려 있는지. 여닫는 상태는 서비스가 정한다                     |
+| `heading`        | string (필수) | —           | —                              | both  | 제목(필수). 스크린리더가 대화 상자의 이름으로 읽는다           |
+| `content`        | string        | —           | `"삭제하면 되돌릴 수 없어요."` | figma | 내용. 코드에서는 안쪽에 넣는다(children)                       |
+| `actions`        | slot          | —           | —                              | both  | 아래쪽 버튼. 오른쪽에 모아 둔다. 주요 동작을 마지막에 넣는다   |
+| `size`           | enum          | `sm` · `md` | `"sm"`                         | both  | 최대 너비. sm 400px 확인용, md 560px 입력할 것이 있을 때       |
+| `closeLabel`     | string        | —           | `"닫기"`                       | code  | 닫기 버튼의 이름. 화면에는 보이지 않고 스크린리더가 읽는다     |
+| `onCloseRequest` | event         | —           | —                              | code  | 닫기 버튼이나 Esc로 닫으려 할 때. 여기서 open을 false로 바꾼다 |
 
 <!-- props:end -->
 
@@ -38,8 +38,8 @@ npm install @noah-eunsoo/react-ui
 // 삭제 확인
 <Dialog
   open={open}
-  title="메모를 삭제할까요?"
-  onClose={close}
+  heading="메모를 삭제할까요?"
+  onCloseRequest={close}
   aria-describedby="delete-note"
   actions={
     <>
@@ -57,8 +57,8 @@ npm install @noah-eunsoo/react-ui
 <Dialog
   open={open}
   size="md"
-  title="이름 바꾸기"
-  onClose={close}
+  heading="이름 바꾸기"
+  onCloseRequest={close}
   initialFocusRef={nameRef}
   actions={
     <>

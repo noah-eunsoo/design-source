@@ -11,7 +11,7 @@
       "description": "열려 있는지. 여닫는 상태는 서비스가 정한다"
     },
     {
-      "name": "title",
+      "name": "heading",
       "type": "string",
       "required": true,
       "default": "메모를 삭제할까요?",
@@ -48,7 +48,7 @@
       "description": "닫기 버튼의 이름. 화면에는 보이지 않고 스크린리더가 읽는다"
     },
     {
-      "name": "close",
+      "name": "closeRequest",
       "type": "event",
       "targets": "code",
       "description": "닫기 버튼이나 Esc로 닫으려 할 때. 여기서 open을 false로 바꾼다"

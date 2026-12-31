@@ -5,7 +5,7 @@ import { dialogCode, WithButton } from './WithButton';
 
 // 명세: components/dialog/ — 문서 페이지(Docs)는 md · props.json 으로 만든다. 동작 테스트는 Dialog.test.stories.tsx
 
-const TEXT = { title: '메모를 삭제할까요?', children: '삭제하면 되돌릴 수 없어요.' };
+const TEXT = { heading: '메모를 삭제할까요?', children: '삭제하면 되돌릴 수 없어요.' };
 
 const meta = {
   title: 'Components/Dialog',
@@ -21,7 +21,7 @@ const meta = {
         <WithButton
           {...TEXT}
           open={false}
-          onClose={() => {}}
+          onCloseRequest={() => {}}
           size={size}
           openLabel={`열기 (${size})`}
         />
@@ -31,7 +31,7 @@ const meta = {
   },
   args: {
     ...TEXT,
-    onClose: () => {},
+    onCloseRequest: () => {},
   },
   argTypes: {
     size: { control: 'inline-radio', options: dialogSizes },

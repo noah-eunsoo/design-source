@@ -16,7 +16,7 @@ status: review # draft | review | stable | deprecated
 
 - 무엇이 펼쳐졌는지 **스스로 기억한다.** 그래서 상태와 동작이 `core/`에 있다.
 - 컴포넌트가 두 개다. `Accordion`이 상태를 갖고, `AccordionItem`은 그것을 받아 그린다.
-- 서비스가 상태를 직접 정할 수도 있다(`open`).
+- 서비스가 상태를 직접 정할 수도 있다(`openItems`).
 
 ## 파일 구조
 
@@ -26,15 +26,15 @@ status: review # draft | review | stable | deprecated
 
 ### 펼친 목록은 코어가 바꾼다
 
-- **규칙:** 화면 코드에서 목록을 직접 바꾸지 않는다. `core.toggle(value)`만 부른다.
+- **규칙:** 화면 코드에서 목록을 직접 바꾸지 않는다. `core.toggle(itemId)`만 부른다.
 - **이유:** React를 쓰지 않는 곳에 두면 다른 프레임워크에서도 쓰고, 화면 없이 테스트할 수 있다.
 - **구현 방법:** `toggleOpen()`이 다음 목록을 계산한다. `single`이면 하나만 남기고, 펼친 것을 다시 누르면 접는다.
 
-### `open`을 넘기면 코어는 기억하지 않는다
+### `openItems`를 넘기면 코어는 기억하지 않는다
 
 - **규칙:** 서비스가 상태를 정하면 코어는 `onOpenChange`로 알리기만 한다.
 - **이유:** 두 곳에서 기억하면 서로 달라진다.
-- **구현 방법:** `toggle`이 `options.open`이 있으면 자기 목록을 바꾸지 않는다. 화면은 `open ?? own`을 써서 서비스의 값을 먼저 본다.
+- **구현 방법:** `toggle`이 `options.openItems`가 있으면 자기 목록을 바꾸지 않는다. 화면은 `openItems ?? own`을 써서 서비스의 값을 먼저 본다.
 
 ### 코어는 한 번만 만들고 설정은 그릴 때마다 넘긴다
 
@@ -50,17 +50,17 @@ status: review # draft | review | stable | deprecated
 
 ## 속성 처리
 
-### `open` · `defaultOpen` · `onOpenChange`는 코드에서 정의한다
+### `openItems` · `defaultOpenItems` · `onOpenChange`는 코드에서 정의한다
 
 - **규칙:** `props.json`에서 생성하지 않는다.
 - **이유:** `props.json`에 목록 형식이 없다.
 - **구현 방법:** `AccordionProps`에 직접 적는다. 코어의 타입을 그대로 쓰지 않는다. 코어는 따로 배포하지 않아 패키지의 타입 파일이 가리킬 수 없다.
 
-### `value`가 없으면 `useId`로 만든다
+### `itemId`가 없으면 `useId`로 만든다
 
 - **규칙:** 항목마다 구분할 값이 항상 있어야 한다.
 - **이유:** 펼친 목록이 이 값의 목록이다.
-- **구현 방법:** `value ?? id`를 쓴다. `open`이나 `defaultOpen`을 쓰려면 서비스가 `value`를 넣어야 한다.
+- **구현 방법:** `itemId ?? id`를 쓴다. `openItems`나 `defaultOpenItems`를 쓰려면 서비스가 `itemId`를 넣어야 한다.
 
 ### `AccordionItem`은 `Accordion` 안에만 넣는다
 
@@ -98,5 +98,5 @@ status: review # draft | review | stable | deprecated
 
 ## 고칠 때 주의할 점
 
-- [ ] 코어를 고쳤다면 `defaultOpen`과 `open` 두 방법을 모두 확인했다
+- [ ] 코어를 고쳤다면 `defaultOpenItems`와 `openItems` 두 방법을 모두 확인했다
 - [ ] 포커스 라인을 켜고 끄는 `Ring` 테스트가 없다. 라인을 고쳤다면 직접 확인했다

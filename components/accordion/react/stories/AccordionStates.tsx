@@ -10,7 +10,7 @@ export const TITLE = '배송은 얼마나 걸리나요?';
 export const CONTENT = '결제한 다음 날부터 2~3일 걸려요.';
 
 /** 상태마다 하나씩. 예시 화면과 문서의 "전체 예시"가 함께 쓴다 */
-export const accordionRow = (title: string, defaultOpen?: string[]) => (
+export const accordionRow = (title: string, defaultOpenItems?: string[]) => (
   <div
     key={title}
     data-code={title}
@@ -18,8 +18,8 @@ export const accordionRow = (title: string, defaultOpen?: string[]) => (
   >
     {Object.entries(STATES).map(([state, { className, ...props }]) => (
       <div key={state} className={className} style={{ width: 320 }}>
-        <Accordion defaultOpen={defaultOpen}>
-          <AccordionItem {...props} value="a" title={TITLE}>
+        <Accordion defaultOpenItems={defaultOpenItems}>
+          <AccordionItem {...props} itemId="a" heading={TITLE}>
             {CONTENT}
           </AccordionItem>
         </Accordion>

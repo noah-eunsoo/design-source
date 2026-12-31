@@ -122,6 +122,7 @@ shadcn 명령으로도 복사할 수 있습니다. 이름은 직접 바꿔야 �
 - **버튼 고르기와 사용 예시:** [Button](../components/button/usage.md), 아이콘만 있으면 [IconButton](../components/icon-button/usage.md)
 - **폼 만들기:** 입력칸의 이름은 [Label](../components/label/usage.md)로 붙입니다. 입력칸은 [Input](../components/input/usage.md)과 [Textarea](../components/textarea/usage.md)를 씁니다. 고르게 할 때는 [Checkbox](../components/checkbox/usage.md)와 [Radio](../components/radio/usage.md), [Select](../components/select/usage.md)를 씁니다
 - **모든 컴포넌트가 지키는 규칙:** [공통 규칙](guidelines/common.md)
+- **속성의 이름과 뜻:** [속성 규칙](guidelines/props.md)
 - **컴포넌트를 복사해 바꾸는 자세한 방법:** [개별 설치](copy-install.md)
 - **서비스에서 만든 변형을 원본에 넣고 싶을 때:** [기여하기](contributing.md)
 

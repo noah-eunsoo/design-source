@@ -132,7 +132,7 @@ npm run figma:components
 
 - **모든 화면은 같은 틀을 씁니다.** 너비 1812, 옅은 회색 바탕, 화면 제목 32px → 구역 제목 20px → 흰 카드. 틀은 `components/tree.mjs`의 `screen` · `card` · `example` · `groups`에 있고, 새 컴포넌트도 이것으로 만듭니다.
 - **목록의 이름표는 컴포넌트 묶음 밖에 있습니다.** Figma는 묶음 안에 글자를 둘 수 없어서, 이름표를 그린 카드 위에 묶음을 올려 칸을 맞춥니다. 옮길 때는 카드("컴포넌트")와 묶음("Button", "IconButton")을 함께 고릅니다. 기본값(`md`)은 왼쪽 위에 둡니다(Figma가 왼쪽 위를 기본 Variant로 씀).
-- **설명은 md 원문을 Figma Specs로 넣습니다.** 요약하거나 고쳐 쓰지 않습니다. 원본은 `components/<이름>/`의 md 6종과 [docs/guidelines/](../../docs/guidelines/)의 공통 문서 3개이고, Specs에서 고치지 않습니다.
+- **설명은 md 원문을 Figma Specs로 넣습니다.** 요약하거나 고쳐 쓰지 않습니다. 원본은 `components/<이름>/`의 md 6종과 [docs/guidelines/](../../docs/guidelines/)의 공통 문서 4개이고, Specs에서 고치지 않습니다.
   - Specs가 frontmatter를 제목으로 잘못 읽어서, 맨 위 정보만 코드 블록으로 감싸 넣습니다. 글자는 그대로입니다.
   - 비교할 때는 빈 줄, 표의 정렬용 빈칸, Specs가 저장하며 붙이는 이스케이프 기호(`\`)만 맞춥니다.
   - 내용이 같으면 건드리지 않고, 다르면 문서 전체를 저장소 원문으로 바꿉니다. 이때 Specs에 단 댓글이 떨어질 수 있습니다.

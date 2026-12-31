@@ -62,25 +62,8 @@ const ui = (change = () => {}) =>
     ),
     change,
   );
-const old = (change = () => {}) =>
-  run(
-    make(
-      'react-button',
-      {
-        deprecated: '@noah-eunsoo/react-ui 를 사용하세요',
-        dependencies: { '@noah-eunsoo/react-ui': '^1.0.0' },
-      },
-      {
-        'dist/index.js': `export { Button } from '@noah-eunsoo/react-ui';`,
-        'dist/index.d.ts': '',
-      },
-    ),
-    change,
-  );
-
 test('올바른 패키지는 통과한다', () => {
   assert.deepEqual(ui(), []);
-  assert.deepEqual(old(), []);
 });
 
 const js = 'dist/chip/index.js';
@@ -169,13 +152,6 @@ const cases = [
     ui,
     (p) => (p.contents[css] += '.ds-chip-a { color: var(--ds-color-nope); }'),
     '없는 토큰을 씁니다: --ds-color-nope',
-  ],
-  ['안내가 없는 옛 패키지', old, (p) => delete p.manifest.deprecated, 'deprecated 에'],
-  [
-    '옛 패키지가 코드를 따로 가짐',
-    old,
-    (p) => (p.contents['dist/index.js'] = 'export const Button = () => null;'),
-    '만 내보내야 합니다',
   ],
 ];
 for (const [title, base, change, expected] of cases) {

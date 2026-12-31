@@ -1,0 +1,214 @@
+{
+  "$comment": "속성 이름의 뜻. 새 이름을 쓰려면 여기에 먼저 적는다(npm run props:check). meaning: 뜻, only: Figma나 코드 한쪽에만 있는 이유, html: 같은 이름의 HTML 속성과 다른 점. 표는 docs/guidelines/props.md에 생성된다.",
+  "names": [
+    {
+      "name": "size",
+      "group": "모양",
+      "meaning": "크기. 값은 `sm` · `md` · `lg`",
+      "html": "HTML의 `size`는 입력칸의 글자 수나 Select의 줄 수다. 여기서는 정해진 크기 이름만 받는다"
+    },
+    {
+      "name": "variant",
+      "group": "모양",
+      "meaning": "같은 기능의 다른 모양"
+    },
+    {
+      "name": "placement",
+      "group": "모양",
+      "meaning": "어느 쪽에 나타나는지"
+    },
+    {
+      "name": "fullWidth",
+      "group": "모양",
+      "meaning": "부모의 너비를 채울지",
+      "only": "Figma에서는 레이어 너비를 Fill container로 정한다"
+    },
+    {
+      "name": "label",
+      "group": "글자와 내용",
+      "meaning": "누르거나 입력하는 것의 이름"
+    },
+    {
+      "name": "heading",
+      "group": "글자와 내용",
+      "meaning": "묶음이나 창의 보이는 제목"
+    },
+    {
+      "name": "content",
+      "group": "글자와 내용",
+      "meaning": "안쪽 내용",
+      "only": "Figma에는 자식을 넣을 수 없어 글자 속성으로 둔다. 코드에서는 `children`이다. Tooltip은 글자만 받아서 양쪽이 같다"
+    },
+    {
+      "name": "placeholder",
+      "group": "글자와 내용",
+      "meaning": "입력하기 전의 예시 글자",
+      "only": "코드에서는 같은 이름의 HTML 속성을 그대로 쓴다"
+    },
+    {
+      "name": "value",
+      "group": "글자와 내용",
+      "meaning": "입력하거나 고른 값",
+      "only": "코드에서는 같은 이름의 HTML 속성을 그대로 쓴다"
+    },
+    {
+      "name": "icon",
+      "group": "글자와 내용",
+      "meaning": "하나뿐인 아이콘"
+    },
+    {
+      "name": "iconStart",
+      "group": "글자와 내용",
+      "meaning": "글자 앞의 아이콘"
+    },
+    {
+      "name": "iconEnd",
+      "group": "글자와 내용",
+      "meaning": "글자 뒤의 아이콘"
+    },
+    {
+      "name": "actions",
+      "group": "글자와 내용",
+      "meaning": "아래쪽 버튼 자리"
+    },
+    {
+      "name": "state",
+      "group": "상태",
+      "meaning": "보이는 상태",
+      "only": "Figma는 hover와 focus를 스스로 알 수 없어 하나로 고른다. 코드에서는 브라우저와 `disabled` · `loading` · `invalid` · `readOnly`가 정한다"
+    },
+    {
+      "name": "checked",
+      "group": "상태",
+      "meaning": "선택했는지",
+      "only": "코드에서는 같은 이름의 HTML 속성을 그대로 쓴다. Figma에서는 \"일부만 선택\"도 여기서 고른다"
+    },
+    {
+      "name": "expanded",
+      "group": "상태",
+      "meaning": "펼쳤는지",
+      "only": "코드에서는 Accordion의 `openItems` · `defaultOpenItems`가 정한다"
+    },
+    {
+      "name": "open",
+      "group": "상태",
+      "meaning": "창이 열려 있는지",
+      "only": "Figma에는 열린 모습만 둔다"
+    },
+    {
+      "name": "disabled",
+      "group": "상태",
+      "meaning": "쓸 수 없고 포커스도 받지 않음",
+      "only": "Figma의 `state`에서 고른다"
+    },
+    {
+      "name": "ariaDisabled",
+      "group": "상태",
+      "meaning": "쓸 수 없지만 포커스는 받음",
+      "only": "Figma의 `state`에서 고른다"
+    },
+    {
+      "name": "loading",
+      "group": "상태",
+      "meaning": "처리 중",
+      "only": "Figma의 `state`에서 고른다"
+    },
+    {
+      "name": "invalid",
+      "group": "상태",
+      "meaning": "잘못 입력함",
+      "only": "Figma의 `state`에서 고른다"
+    },
+    {
+      "name": "readOnly",
+      "group": "상태",
+      "meaning": "읽기만 할 수 있음",
+      "only": "Figma의 `state`에서 고른다"
+    },
+    {
+      "name": "indeterminate",
+      "group": "상태",
+      "meaning": "일부만 선택함",
+      "only": "Figma의 `checked`에서 고른다"
+    },
+    {
+      "name": "showRequired",
+      "group": "상태",
+      "meaning": "\"(필수)\" 글자를 보일지",
+      "html": "입력칸의 `required`와 다르다. 글자만 붙이므로 입력칸에도 `required`를 넣는다"
+    },
+    {
+      "name": "click",
+      "group": "동작",
+      "meaning": "눌렀을 때",
+      "only": "그림으로 나타낼 수 없다"
+    },
+    {
+      "name": "disabledClick",
+      "group": "동작",
+      "meaning": "쓸 수 없는 버튼을 눌렀을 때",
+      "only": "그림으로 나타낼 수 없다"
+    },
+    {
+      "name": "openChange",
+      "group": "동작",
+      "meaning": "펼친 항목이 바뀔 때",
+      "only": "그림으로 나타낼 수 없다"
+    },
+    {
+      "name": "closeRequest",
+      "group": "동작",
+      "meaning": "닫으려고 할 때",
+      "only": "그림으로 나타낼 수 없다",
+      "html": "HTML의 `onClose`는 닫힌 뒤에 불린다. 이것은 닫기 전에 불리고, 닫을지는 서비스가 정한다"
+    },
+    {
+      "name": "type",
+      "group": "그 밖",
+      "meaning": "버튼의 종류",
+      "only": "모양이 바뀌지 않는다"
+    },
+    {
+      "name": "openMode",
+      "group": "그 밖",
+      "meaning": "여러 항목을 함께 펼칠 수 있는지",
+      "only": "Figma에는 항목 하나만 둔다"
+    },
+    {
+      "name": "itemId",
+      "group": "그 밖",
+      "meaning": "항목을 구분하는 이름",
+      "only": "화면에 보이지 않는다"
+    },
+    {
+      "name": "for",
+      "group": "그 밖",
+      "meaning": "이름을 붙일 입력칸의 id",
+      "only": "화면에 보이지 않는다"
+    },
+    {
+      "name": "headingLevel",
+      "group": "그 밖",
+      "meaning": "제목의 단계(h2~h6)",
+      "only": "모양이 바뀌지 않는다"
+    },
+    {
+      "name": "loadingLabel",
+      "group": "그 밖",
+      "meaning": "처리 중일 때 읽어 주는 글자",
+      "only": "화면에 보이지 않는다"
+    },
+    {
+      "name": "closeLabel",
+      "group": "그 밖",
+      "meaning": "닫기 버튼의 이름",
+      "only": "화면에 보이지 않는다"
+    },
+    {
+      "name": "requiredLabel",
+      "group": "그 밖",
+      "meaning": "\"(필수)\" 대신 쓸 글자",
+      "only": "언어를 바꿀 때만 쓴다"
+    }
+  ]
+}

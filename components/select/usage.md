@@ -44,7 +44,7 @@ npm install @noah-eunsoo/react-ui
 
 ```tsx
 // 꼭 골라야 할 때: 첫 항목을 비워 두고, 오류 문구를 연결한다
-<Label htmlFor="city" label="지역" required />
+<Label htmlFor="city" label="지역" showRequired />
 <Select id="city" required invalid aria-describedby="city-error">
   <option value="">골라 주세요</option>
   <option value="seoul">서울</option>

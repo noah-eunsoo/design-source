@@ -16,6 +16,7 @@ export default kit({
           py: 'xs',
           bg: 'background/default',
           bd: 'border/strong',
+          bl: true,
           r: 'control',
           n: 'bubble',
         },

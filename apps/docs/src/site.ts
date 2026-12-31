@@ -52,6 +52,7 @@ export const PAGES: Page[] = [
   page('theme', '테마', 'guide', ['docs/theming.md']),
   page('contribute', '기여하기', 'guide', ['docs/contributing.md']),
   page('common', '공통 규칙', 'rules', ['docs/guidelines/common.md']),
+  page('props', '속성 규칙', 'rules', ['docs/guidelines/props.md']),
   page('development', '개발 규칙', 'rules', ['docs/guidelines/development.md']),
   page('publishing', '퍼블리싱 규칙', 'rules', ['docs/guidelines/publishing.md']),
   ...FOUNDATIONS.map(({ id, title }) => ({

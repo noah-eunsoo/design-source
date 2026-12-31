@@ -48,7 +48,7 @@ export function ThemePlayground() {
       </div>
       <div className={styles.samples}>
         <div className={styles.field}>
-          <Label htmlFor="play-mail" label="이메일" required />
+          <Label htmlFor="play-mail" label="이메일" showRequired />
           <Input id="play-mail" type="email" placeholder="name@example.com" fullWidth />
         </div>
         <div className={styles.field}>

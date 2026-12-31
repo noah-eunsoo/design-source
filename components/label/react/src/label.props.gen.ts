@@ -10,16 +10,16 @@ export interface LabelBaseProps {
   label: string;
   /** 글자 크기. 함께 쓰는 입력칸의 size와 같게 둔다 */
   size?: LabelSize;
-  /** 꼭 입력해야 하는 칸인지 글자로 알린다. 입력칸에도 required를 넣는다 */
-  required?: boolean;
-  /** required일 때 이름 뒤에 붙는 문구. 언어가 한국어가 아니면 바꾼다 */
+  /** 이름 뒤에 "(필수)"를 글자로 붙인다. 입력칸에도 required를 넣는다 */
+  showRequired?: boolean;
+  /** showRequired일 때 이름 뒤에 붙는 문구. 언어가 한국어가 아니면 바꾼다 */
   requiredLabel?: string;
 }
 
 /** 기본값 */
 export const labelDefaults = {
   size: 'md',
-  required: false,
+  showRequired: false,
   requiredLabel: '(필수)',
 } as const satisfies Partial<LabelBaseProps>;
 

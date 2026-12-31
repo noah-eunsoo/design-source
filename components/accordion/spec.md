@@ -26,11 +26,11 @@ status: review # draft | review | stable | deprecated
 ## 동작
 
 - 제목을 누르면 펼치고, 다시 누르면 접는다.
-- `type`이 `multiple`(기본)이면 여러 개를 함께 펼친다. `single`이면 하나를 펼칠 때 나머지가 접힌다. 모두 접을 수도 있다.
+- `openMode`가 `multiple`(기본)이면 여러 개를 함께 펼친다. `single`이면 하나를 펼칠 때 나머지가 접힌다. 모두 접을 수도 있다.
 - **상태를 정하는 방법은 두 가지다.**
-  - `defaultOpen`: 처음에 펼쳐 둘 항목. 그 뒤로는 컴포넌트가 기억한다.
-  - `open`과 `onOpenChange`: 서비스가 기억한다. `open`에 넣은 대로만 보인다.
-  - 값은 항목의 `value` 목록이다(예: `['shipping']`). props.json에 목록 형식이 없어서 이 두 속성은 코드에서 직접 정의한다.
+  - `defaultOpenItems`: 처음에 펼쳐 둘 항목. 그 뒤로는 컴포넌트가 기억한다.
+  - `openItems`와 `onOpenChange`: 서비스가 기억한다. `openItems`에 넣은 대로만 보인다.
+  - 값은 항목의 `itemId` 목록이다(예: `['shipping']`). props.json에 목록 형식이 없어서 이 두 속성은 코드에서 직접 정의한다.
 - 접힌 내용도 화면에 남아 있고 숨기기만 한다. 입력하던 값이 사라지지 않는다.
 - `className` · `style` · `ref`와 나머지 속성은 `Accordion`과 `AccordionItem` 각각의 바깥 요소에 들어간다.
 

@@ -54,7 +54,8 @@ design-source는 **"테마 적용이 쉬운 디자인 시스템"**이다.
 - **프레임워크에 묶인 이름을 쓰지 않는다.** event는 중립 이름(`click`)으로 적고, 생성기가 React에서 `onClick`으로 바꾼다. event는 `targets: code`다. aria 속성도 `ariaDisabled`로 적으면 `aria-disabled`로 바꾼다.
 - hover · pressed · focus 같은 상호작용 상태는 Figma에서만 Variant(`targets: figma`), 코드에서는 CSS 상태로 처리한다.
 - slot(아이콘 · 내용 영역)은 Figma에서 Instance swap, React에서 ReactNode prop, Vue · Web Component에서 slot으로 변환한다.
-- 코드 타입과 usage.md의 prop 표는 `npm run props`로 생성한다.
+- 이름을 짓는 규칙과 쓰는 속성의 목록은 [속성 규칙](guidelines/props.md)에 있다. 새 이름은 `schemas/props-names.json`에 뜻을 먼저 적는다. 적지 않으면 `props:check`가 실패한다.
+- 코드 타입, usage.md의 prop 표, 전체 속성 목록은 `npm run props`로 생성한다.
 
 ## 5. 배포 구조: npm 패키지 + 설치형 비상구 + 역기여
 
@@ -106,13 +107,13 @@ design-source는 **"테마 적용이 쉬운 디자인 시스템"**이다.
 
 > **결정 (2026-12-29, 2026-12-31 변경):** 소유자는 개인 계정 `@noah-eunsoo`다. 이름에 프레임워크를 표시하고, 무관한 것은 표시하지 않는다.
 
-| 패키지 (`@noah-eunsoo/…`)             | 내용                                                | 상태                                   |
-| ------------------------------------- | --------------------------------------------------- | -------------------------------------- |
-| `react-ui`                            | 모든 React 컴포넌트. 새 컴포넌트도 여기에 추가      | 사용                                   |
-| `tokens`                              | CSS 변수, 폰트, 테마 템플릿. `react-ui`와 함께 설치 | 사용                                   |
-| `react-button`                        | `react-ui`의 Button을 그대로 내보냄                 | **더 이상 쓰지 않음** (1.2.0이 마지막) |
-| `core`                                | React를 쓰지 않는 상태 · 동작 코드                  | Angular를 시작할 때                    |
-| `lint` · `ai-rules` · `design-source` | 린트 규칙 · 서비스용 AI 규칙 · 초기화 명령          | 다음 과제                              |
+| 패키지 (`@noah-eunsoo/…`)             | 내용                                                | 상태                                                    |
+| ------------------------------------- | --------------------------------------------------- | ------------------------------------------------------- |
+| `react-ui`                            | 모든 React 컴포넌트. 새 컴포넌트도 여기에 추가      | 사용                                                    |
+| `tokens`                              | CSS 변수, 폰트, 테마 템플릿. `react-ui`와 함께 설치 | 사용                                                    |
+| `react-button`                        | `react-ui`의 Button을 그대로 내보냄                 | **더 이상 쓰지 않음** (1.2.0이 마지막, 저장소에서 지움) |
+| `core`                                | React를 쓰지 않는 상태 · 동작 코드                  | Angular를 시작할 때                                     |
+| `lint` · `ai-rules` · `design-source` | 린트 규칙 · 서비스용 AI 규칙 · 초기화 명령          | 다음 과제                                               |
 
 ```
 components/<이름>/     원본: props.json, md 6종 (프레임워크 무관)

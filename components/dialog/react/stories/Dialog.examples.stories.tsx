@@ -11,9 +11,9 @@ const meta = {
   tags: ['!autodocs'],
   parameters: { dsComponent: 'dialog', dsCode: dialogCode },
   args: {
-    title: '메모를 삭제할까요?',
+    heading: '메모를 삭제할까요?',
     children: '삭제하면 되돌릴 수 없어요.',
-    onClose: () => {},
+    onCloseRequest: () => {},
     open: true,
   },
   render: (args) => <WithButton {...args} />,

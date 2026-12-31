@@ -25,7 +25,7 @@ let refs = [], rings = [];
 const style = (n, o) => {
   n.layoutMode = o.d === 'v' ? 'VERTICAL' : 'HORIZONTAL';
   n.primaryAxisSizingMode = 'AUTO'; n.counterAxisSizingMode = 'AUTO';
-  n.fills = o.bg ? [paint(o.bg)] : []; n.clipsContent = !!o.clip; n.strokesIncludedInLayout = false;
+  n.fills = o.bg ? [paint(o.bg)] : []; n.clipsContent = !!o.clip; n.strokesIncludedInLayout = !!o.bl;
   if (o.a) n.counterAxisAlignItems = 'CENTER';
   if (o.j) n.primaryAxisAlignItems = { between: 'SPACE_BETWEEN', end: 'MAX' }[o.j] ?? 'CENTER';
   if (o.g) bind(n, { itemSpacing: 'spacing/gap/' + o.g });
@@ -146,7 +146,7 @@ const same = (n, o, w) => {
   if (o.x !== undefined) { eq(w + ' 글자', [n.characters, styles.get('font/' + o.s).id === n.textStyleId, ink(n.fills)], [o.x, true, col(o.c)]); return; }
   if (o.ic) { if (o.up) { eq(w + ' 방향', Math.abs(Math.round(n.children[0].rotation)), 180); n = n.children[0]; } const z = typeof o.z === 'number' ? [null, o.z] : ['size/' + (o.z ?? 'icon/md'), num('size/' + (o.z ?? 'icon/md'))]; eq(w + ' 아이콘', [ink(n.findOne((x) => x.name === 'shape').fills), bound(n, 'width'), n.width], [ col(o.c), ...z]); return; }
   eq(w + ' 색', [ink(n.fills), ink(n.strokes), n.opacity], [col(o.bg), col(o.bd), o.op ?? 1]);
-  if (o.bd) eq(w + ' 테두리', n.strokeTopWeight ?? n.strokeWeight, num('border-width/' + (o.bw ?? 'default')));
+  if (o.bd) eq(w + ' 테두리', n.strokeTopWeight ?? n.strokeWeight, num('border-width/' + (o.bw ?? 'default'))), eq(w + ' 테두리 자리', n.strokesIncludedInLayout, !!o.bl);
   if (o.r) eq(w + ' 모서리', [bound(n, 'topLeftRadius'), n.topLeftRadius], ['radius/' + o.r, num('radius/' + o.r)]);
   if (o.hh) eq(w + ' 높이', [bound(n, 'height'), n.height], ['size/' + o.hh, num('size/' + o.hh)]);
   if (o.ww) eq(w + ' 너비', [bound(n, 'width'), n.width], ['size/' + o.ww, num('size/' + o.ww)]);

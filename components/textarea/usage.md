@@ -43,7 +43,7 @@ npm install @noah-eunsoo/react-ui
 
 ```tsx
 // 오류: 문구를 aria-describedby로 연결한다
-<Label htmlFor="reason" label="사유" required />
+<Label htmlFor="reason" label="사유" showRequired />
 <Textarea id="reason" defaultValue="네" required invalid aria-describedby="reason-error" />
 <p id="reason-error">10자 이상 입력해 주세요</p>
 ```
