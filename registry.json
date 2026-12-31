@@ -8,7 +8,7 @@
       "type": "registry:file",
       "title": "Button (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Button 소스. Button을 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/button/react/src/Button.tsx",
@@ -43,7 +43,7 @@
       "type": "registry:file",
       "title": "IconButton (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 IconButton 소스. IconButton을 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/icon-button/react/src/IconButton.tsx",
@@ -78,7 +78,7 @@
       "type": "registry:file",
       "title": "Label (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Label 소스. Label을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/label/react/src/Label.module.css",
@@ -108,7 +108,7 @@
       "type": "registry:file",
       "title": "Input (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Input 소스. Input을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/input/react/src/Input.module.css",
@@ -143,7 +143,7 @@
       "type": "registry:file",
       "title": "Textarea (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Textarea 소스. Textarea을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/textarea/react/src/Textarea.module.css",
@@ -178,7 +178,7 @@
       "type": "registry:file",
       "title": "Checkbox (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Checkbox 소스. Checkbox을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/checkbox/react/src/Checkbox.module.css",
@@ -213,7 +213,7 @@
       "type": "registry:file",
       "title": "Radio (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Radio 소스. Radio을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/radio/react/src/Radio.module.css",
@@ -248,7 +248,7 @@
       "type": "registry:file",
       "title": "Select (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Select 소스. Select을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/select/react/src/Select.module.css",
@@ -283,7 +283,7 @@
       "type": "registry:file",
       "title": "Accordion (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Accordion 소스. Accordion을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/accordion/react/src/Accordion.module.css",
@@ -318,7 +318,7 @@
       "type": "registry:file",
       "title": "Dialog (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Dialog 소스. Dialog을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/dialog/react/src/Dialog.module.css",
@@ -353,7 +353,7 @@
       "type": "registry:file",
       "title": "Tooltip (복사용)",
       "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Tooltip 소스. Tooltip을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
-      "dependencies": ["@noah-eunsoo/react-ui@^1.2.0"],
+      "dependencies": ["@noah-eunsoo/react-ui@^1.2.1"],
       "files": [
         {
           "path": "components/tooltip/react/src/Tooltip.module.css",
