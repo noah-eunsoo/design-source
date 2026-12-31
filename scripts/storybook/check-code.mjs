@@ -1,14 +1,43 @@
 // Storybook의 Code 탭에 나오는 코드가 복사하면 그대로 쓸 수 있는지 검사한다 (npm run code:check)
-// 스토리마다 코드를 만들어 임시 폴더에 쓰고, 서비스처럼 @noah-eunsoo/react-ui 를 불러와 타입을 검사한다. 먼저 npm run build
+// - 화면에 그린 컴포넌트가 코드에 모두 있는지 비교한다
+// - 스토리마다 코드를 만들어 임시 폴더에 쓰고, 서비스처럼 @noah-eunsoo/react-ui 를 불러와 타입을 검사한다. 먼저 npm run build
 import { execFileSync } from 'node:child_process';
 import { globSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const OUT = path.join(ROOT, 'node_modules/.cache/code-check');
 const errors = [];
 const examples = []; // { id, code }
+
+/**
+ * 화면에 그린 컴포넌트와 코드를 비교한다. dsCode 를 직접 적은 예시는 개수가 같아야 한다.
+ * 화면에서 만든 코드는 같은 줄을 합치므로, 합치기 전에 읽은 개수(readScreen)로 비교한다
+ */
+function compare(id, code, story, readScreen) {
+  const Screen = () => story.originalStoryFn(story.args, story);
+  const html = renderToStaticMarkup(createElement(Screen));
+  const screen = count([...html.matchAll(/data-ds="([^"]+)"/g)].map((m) => m[1]));
+  const source = story.parameters.dsCode
+    ? code
+    : readScreen(Screen())
+        .map((line) => line.code)
+        .join('\n');
+  const written = count([...source.matchAll(/<([A-Z]\w*)/g)].map((m) => kebab(m[1])));
+  for (const [name, total] of Object.entries(screen))
+    if ((written[name] ?? 0) !== total)
+      errors.push(
+        `${id}: 화면에는 ${name}가 ${total}개인데 코드에는 ${written[name] ?? 0}개입니다`,
+      );
+}
+
+/** 이름마다 개수: 화면은 data-ds, 코드는 태그 */
+const count = (names) =>
+  names.reduce((all, name) => ({ ...all, [name]: (all[name] ?? 0) + 1 }), {});
+const kebab = (name) => name.replace(/(?!^)([A-Z])/g, '-$1').toLowerCase();
 
 const vite = await createServer({
   root: path.join(ROOT, 'apps/storybook'),
@@ -19,7 +48,9 @@ const vite = await createServer({
   optimizeDeps: { noDiscovery: true },
 });
 try {
-  const { storyCode } = await vite.ssrLoadModule('/.storybook/docs/code.ts');
+  const { exampleCode, readScreen, storyCode } = await vite.ssrLoadModule(
+    '/.storybook/docs/code.ts',
+  );
   const { propsOf } = await vite.ssrLoadModule('/.storybook/docs/source.ts');
   const files = globSync('components/*/react/stories/*.stories.tsx', { cwd: ROOT })
     .filter((file) => !file.endsWith('.test.stories.tsx'))
@@ -31,9 +62,9 @@ try {
       const base = {
         args: { ...meta.args, ...story.args },
         parameters: { ...meta.parameters, ...story.parameters },
+        globals: { theme: 'light' },
+        originalStoryFn: story.render ?? meta.render,
       };
-      if (meta.title.endsWith('/예시') && !base.parameters.dsCode)
-        errors.push(`${id}: parameters.dsCode 가 없습니다. 복사할 코드를 적으세요`);
       const code = storyCode(base);
       if (!code) {
         errors.push(
@@ -42,6 +73,12 @@ try {
         continue;
       }
       examples.push({ id, code });
+      if (meta.title.endsWith('/예시')) compare(id, code, base, readScreen);
+      for (const example of base.parameters.dsExamples ?? [])
+        examples.push({
+          id: `${id} 전체 예시 ${example.title}`,
+          code: exampleCode(example, base.parameters),
+        });
       // Playground는 Controls로 고르는 값도 하나씩 바꿔 본다
       if (name !== 'Playground') continue;
       for (const prop of propsOf(meta.parameters.dsComponent)?.props ?? []) {

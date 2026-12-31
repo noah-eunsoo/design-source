@@ -3,11 +3,11 @@
 // 컴포넌트 스토리 파일에서 이것만 지정하면 된다:
 //   tags: ['autodocs'], parameters: { dsComponent: '<name>' }
 //   첫 번째 스토리 = Playground (Controls 대상)
-//   표로 펼칠 수 없는 컴포넌트는 parameters.dsExamples: 대신 보여 줄 컴포넌트 또는 'playground'(안내만)
+//   표로 펼칠 수 없는 컴포넌트는 parameters.dsExamples 에 대신 보여 줄 예시 목록을 적는다 (code.ts 의 DocsExample)
 // 나머지(설치 명령, Figma 링크, 상태, md 문서, 전체 예시)는 components/<name>/ 의 파일에서 읽는다.
 import type { ComponentType } from 'react';
 import { Controls, Markdown, Primary, useOf } from '@storybook/addon-docs/blocks';
-import { pascal } from './code';
+import { exampleCode, pascal, type DocsExample } from './code';
 import { AllExamples } from './AllExamples';
 import { Code } from './DocsContainer';
 import {
@@ -54,10 +54,7 @@ export function ComponentDocsPage() {
   // 첫 번째 스토리(Playground)가 Controls · 코드 예시의 대상
   const playground = Object.values(csfFile.stories)[0]?.moduleExport;
   const component = preparedMeta.component as ComponentType<Record<string, unknown>> | undefined;
-  const Examples =
-    typeof preparedMeta.parameters.dsExamples === 'function'
-      ? (preparedMeta.parameters.dsExamples as ComponentType)
-      : undefined;
+  const examples = preparedMeta.parameters.dsExamples as DocsExample[] | undefined;
 
   return (
     <div className={styles.page}>
@@ -104,26 +101,18 @@ export function ComponentDocsPage() {
       <Controls of={playground} />
       <Code of={playground} />
 
-      {/* ── md 문서 (components/<name>/*.md 를 그대로) ───────────────── */}
-      {DOC_KINDS.map((kind) =>
-        docs[kind] ? (
-          <section key={kind} id={kind} className={styles.mdSection} data-doc={kind}>
-            <p className={styles.mdSource}>
-              {DOC_TITLES[kind]} · components/{name}/{kind}.md
-            </p>
-            <Markdown options={{ slugify: (text) => slug(kind, text) }}>
-              {prepareMarkdown(docs[kind], name)}
-            </Markdown>
-          </section>
-        ) : null,
-      )}
-
       {/* ── 전체 예시 ─────────────────────────────────────────────── */}
       <h2 id="all-examples">전체 예시</h2>
-      {preparedMeta.parameters.dsExamples === 'playground' ? (
-        <p>눌러서 여는 컴포넌트라 표로 펼치지 않습니다. 위의 Playground에서 확인하세요.</p>
-      ) : Examples ? (
-        <Examples />
+      {examples ? (
+        <div className={styles.examples}>
+          {examples.map((example) => (
+            <section key={example.title}>
+              <h3 id={slug('examples', example.title)}>{example.title}</h3>
+              {example.render()}
+              <Code code={exampleCode(example, preparedMeta.parameters) ?? ''} language="tsx" />
+            </section>
+          ))}
+        </div>
       ) : component && spec ? (
         <AllExamples
           name={name}
@@ -137,6 +126,20 @@ export function ComponentDocsPage() {
         />
       ) : (
         <p className={styles.placeholder}>props.json 또는 meta.component가 없습니다.</p>
+      )}
+
+      {/* ── md 문서 (components/<name>/*.md 를 그대로) ───────────────── */}
+      {DOC_KINDS.map((kind) =>
+        docs[kind] ? (
+          <section key={kind} id={kind} className={styles.mdSection} data-doc={kind}>
+            <p className={styles.mdSource}>
+              {DOC_TITLES[kind]} · components/{name}/{kind}.md
+            </p>
+            <Markdown options={{ slugify: (text) => slug(kind, text) }}>
+              {prepareMarkdown(docs[kind], name)}
+            </Markdown>
+          </section>
+        ) : null,
       )}
     </div>
   );

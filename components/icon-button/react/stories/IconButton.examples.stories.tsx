@@ -5,13 +5,14 @@ import { fn } from 'storybook/test';
 import { IconButton } from '../src/IconButton';
 import { iconButtonSizes, iconButtonVariants } from '../src/icon-button.props.gen';
 
-// 보여 주기만 하는 화면. 탭은 Code 하나만 보인다. Code 탭에는 parameters.dsCode 가 나온다
-// (.storybook/docs/code.ts 가 import 줄을 붙이고, npm run code:check 가 타입을 검사한다)
+// 보여 주기만 하는 화면. 탭은 Code 하나만 보인다. 코드는 화면에 그린 컴포넌트에서 만든다(parameters.dsScreen).
+// 묶음 제목은 data-code 에 적는다. 만드는 방법은 .storybook/docs/code.ts, 검사는 npm run code:check
 
 const meta = {
   title: 'Components/IconButton/예시',
   component: IconButton,
   tags: ['!autodocs'],
+  parameters: { dsScreen: true },
   args: {
     icon: <Plus />,
     label: '추가',
@@ -36,14 +37,6 @@ const caption: CSSProperties = {
 
 /** size 3종: 지름 32 · 40 · 48px */
 export const Sizes: Story = {
-  parameters: {
-    dsCode: iconButtonSizes
-      .flatMap((size) => [
-        `<IconButton size="${size}" icon={<Plus />} label="추가" />`,
-        `<IconButton size="${size}" variant="secondary" icon={<X />} label="닫기" />`,
-      ])
-      .join('\n'),
-  },
   render: (args) => (
     <div style={row}>
       {iconButtonSizes.map((size) => (
@@ -79,15 +72,6 @@ const STATES = [
  */
 export const States: Story = {
   parameters: {
-    dsCode: [
-      '{/* hover · pressed · focus는 CSS가 처리해서 코드가 같다 */}',
-      ...iconButtonVariants.map(
-        (variant) => `<IconButton variant="${variant}" icon={<Plus />} label="추가" />`,
-      ),
-      '<IconButton icon={<Plus />} label="추가" disabled />',
-      '<IconButton icon={<Plus />} label="추가" aria-disabled />',
-      '<IconButton icon={<Plus />} label="추가" loading />',
-    ].join('\n'),
     pseudo: {
       hover: ['.state-hover'],
       active: ['.state-pressed'],
@@ -109,7 +93,7 @@ export const States: Story = {
       <tbody>
         {iconButtonVariants.flatMap((variant) =>
           iconButtonSizes.map((size) => (
-            <tr key={`${variant}-${size}`}>
+            <tr key={`${variant}-${size}`} data-code={`${variant} · ${size}`}>
               <th style={caption}>
                 {variant} · {size}
               </th>
@@ -176,6 +160,15 @@ export const InList: Story = {
   icon={<Trash />}
   label="삭제"
   aria-describedby="memo-0"
+/>
+
+<span id="memo-1">주말에 읽을 책 찾아보기</span>
+<IconButton
+  variant="ghost"
+  size="sm"
+  icon={<Trash />}
+  label="삭제"
+  aria-describedby="memo-1"
 />`,
   },
   render: (args) => (

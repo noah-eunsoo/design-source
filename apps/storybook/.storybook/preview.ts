@@ -67,7 +67,11 @@ const preview: Preview = {
       page: ComponentDocsPage,
       container: DocsContainer,
       codePanel: true, // Code 탭
-      toc: { headingSelector: 'h2, h3', title: '목차' },
+      toc: {
+        headingSelector: 'h2, h3',
+        ignoreSelector: '.docs-story *, [data-ds] *', // 예시로 보여 주는 컴포넌트 안의 제목은 뺀다
+        title: '목차',
+      },
       source: {
         // Controls 에서 바꾼 값이 코드 예시에 바로 반영된다
         type: 'dynamic',

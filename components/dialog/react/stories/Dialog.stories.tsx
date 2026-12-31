@@ -5,14 +5,32 @@ import { dialogCode, WithButton } from './WithButton';
 
 // 명세: components/dialog/ — 문서 페이지(Docs)는 md · props.json 으로 만든다. 동작 테스트는 Dialog.test.stories.tsx
 
+const TEXT = { title: '메모를 삭제할까요?', children: '삭제하면 되돌릴 수 없어요.' };
+
 const meta = {
   title: 'Components/Dialog',
   component: Dialog,
   tags: ['autodocs'],
-  parameters: { dsComponent: 'dialog', dsExamples: 'playground', dsCode: dialogCode },
+  parameters: {
+    dsComponent: 'dialog',
+    dsCode: dialogCode,
+    // 화면을 덮는 컴포넌트라 표로 펼치지 않고, 버튼을 눌러 크기마다 연다
+    dsExamples: dialogSizes.map((size) => ({
+      title: `size: ${size}`,
+      render: () => (
+        <WithButton
+          {...TEXT}
+          open={false}
+          onClose={() => {}}
+          size={size}
+          openLabel={`열기 (${size})`}
+        />
+      ),
+      args: { ...TEXT, size },
+    })),
+  },
   args: {
-    title: '메모를 삭제할까요?',
-    children: '삭제하면 되돌릴 수 없어요.',
+    ...TEXT,
     onClose: () => {},
   },
   argTypes: {

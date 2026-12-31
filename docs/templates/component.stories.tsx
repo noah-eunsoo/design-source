@@ -4,8 +4,8 @@
 // 이 파일만 있으면 Docs 페이지가 자동으로 만들어진다 (.storybook/docs/ComponentDocsPage.tsx):
 // - 머리말: 이름, 상태(md frontmatter status), spec.md "목적", Figma 링크(frontmatter figma), 설치 명령(react/package.json)
 // - Playground: 이 파일의 첫 번째 스토리 + Controls + 코드(Controls 값에 따라 바뀜)
-// - 사용법 · 디자인 · 접근성 · 명세: components/__name__/*.md 를 그대로 표시
 // - 전체 예시: props.json 의 양쪽(both) enum × Figma 전용 state 로 표를 만들고 칸마다 코드를 보여 준다
+// - 사용법 · 디자인 · 접근성 · 명세: components/__name__/*.md 를 그대로 표시
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { __Name__ } from '../src/__Name__';
@@ -28,7 +28,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 // 보여 주기만 하는 스토리(Variants · Sizes · States)는 <Name>.examples.stories.tsx 에 둔다:
-//   title: 'Components/__Name__/예시', tags: ['!autodocs']
-//   스토리마다 parameters: { dsCode: '<__Name__ … />' } 에 복사할 코드를 적는다 (npm run code:check 가 검사)
+//   title: 'Components/__Name__/예시', tags: ['!autodocs'], parameters: { dsScreen: true }
+//   복사할 코드는 화면에 그린 컴포넌트에서 만든다. 묶음 제목은 data-code="제목" 으로 붙인다 (npm run code:check 가 검사)
 // 동작 테스트는 <Name>.test.stories.tsx 에 둔다:
 //   title: 'Components/__Name__/Tests', tags: ['!autodocs', 'tests'], 스토리마다 play 함수

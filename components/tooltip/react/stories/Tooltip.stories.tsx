@@ -10,7 +10,18 @@ const meta = {
   title: 'Components/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
-  parameters: { dsComponent: 'tooltip', dsExamples: 'playground' },
+  parameters: {
+    dsComponent: 'tooltip',
+    // 마우스를 올리거나 포커스해야 나타나서 표로 펼치지 않는다
+    dsExamples: tooltipPlacements.map((placement) => ({
+      title: `placement: ${placement}`,
+      render: () => (
+        <Tooltip placement={placement} content="메모는 이 브라우저에만 저장돼요">
+          <IconButton icon={<QuestionMark />} label="저장 안내" variant="secondary" />
+        </Tooltip>
+      ),
+    })),
+  },
   args: {
     content: '메모는 이 브라우저에만 저장돼요',
     children: <IconButton icon={<QuestionMark />} label="저장 안내" variant="secondary" />,

@@ -1,6 +1,6 @@
 import { Accordion, AccordionItem } from '../src/Accordion';
 
-const STATES = {
+const STATES: Record<string, { className?: string; disabled?: boolean }> = {
   default: {},
   hover: { className: 'pseudo-hover-all' },
   focus: { className: 'pseudo-focus-visible-all' },
@@ -9,21 +9,26 @@ const STATES = {
 export const TITLE = '배송은 얼마나 걸리나요?';
 export const CONTENT = '결제한 다음 날부터 2~3일 걸려요.';
 
-/** 펼침 여부 × 상태. 예시 화면과 문서의 "전체 예시"가 함께 쓴다 */
-export function AccordionStates() {
-  return (
-    <div style={{ display: 'grid', gap: 'var(--ds-spacing-gap-xl)' }}>
-      {[[], ['a']].map((open) => (
-        <div key={open.length} style={{ display: 'flex', gap: 'var(--ds-spacing-gap-xl)' }}>
-          {Object.entries(STATES).map(([state, props]) => (
-            <Accordion key={state} defaultOpen={open} style={{ width: 320 }}>
-              <AccordionItem {...props} value="a" title={TITLE}>
-                {CONTENT}
-              </AccordionItem>
-            </Accordion>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
+/** 상태마다 하나씩. 예시 화면과 문서의 "전체 예시"가 함께 쓴다 */
+export const accordionRow = (title: string, defaultOpen?: string[]) => (
+  <div
+    key={title}
+    data-code={title}
+    style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ds-spacing-gap-xl)' }}
+  >
+    {Object.entries(STATES).map(([state, { className, ...props }]) => (
+      <div key={state} className={className} style={{ width: 320 }}>
+        <Accordion defaultOpen={defaultOpen}>
+          <AccordionItem {...props} value="a" title={TITLE}>
+            {CONTENT}
+          </AccordionItem>
+        </Accordion>
+      </div>
+    ))}
+  </div>
+);
+
+export const ACCORDION_EXAMPLES = [
+  { title: '접힘', render: () => accordionRow('접힘') },
+  { title: '펼침', render: () => accordionRow('펼침', ['a']) },
+];

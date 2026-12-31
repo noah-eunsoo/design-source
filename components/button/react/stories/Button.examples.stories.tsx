@@ -5,13 +5,14 @@ import { fn } from 'storybook/test';
 import { Button } from '../src/Button';
 import { buttonSizes, buttonVariants } from '../src/button.props.gen';
 
-// 보여 주기만 하는 화면. 탭은 Code 하나만 보인다. Code 탭에는 parameters.dsCode 가 나온다
-// (.storybook/docs/code.ts 가 import 줄을 붙이고, npm run code:check 가 타입을 검사한다)
+// 보여 주기만 하는 화면. 탭은 Code 하나만 보인다. 코드는 화면에 그린 컴포넌트에서 만든다(parameters.dsScreen).
+// 묶음 제목은 data-code 에 적는다. 만드는 방법은 .storybook/docs/code.ts, 검사는 npm run code:check
 
 const meta = {
   title: 'Components/Button/예시',
   component: Button,
   tags: ['!autodocs'],
+  parameters: { dsScreen: true },
   args: {
     label: '저장',
     onClick: fn(),
@@ -40,19 +41,10 @@ const caption: CSSProperties = {
 
 /** variant 4종 × 아이콘 없음 · 앞 아이콘 · 뒤 아이콘 */
 export const Variants: Story = {
-  parameters: {
-    dsCode: buttonVariants
-      .flatMap((variant) => [
-        `<Button variant="${variant}" label="${variant}" />`,
-        `<Button variant="${variant}" label="추가" iconStart={<Plus />} />`,
-        `<Button variant="${variant}" label="다음" iconEnd={<ArrowRight />} />`,
-      ])
-      .join('\n'),
-  },
   render: (args) => (
     <div style={column}>
       {buttonVariants.map((variant) => (
-        <div key={variant} style={row}>
+        <div key={variant} data-code={variant} style={row}>
           <Button {...args} variant={variant} label={variant} />
           <Button {...args} variant={variant} label="추가" iconStart={<Plus />} />
           <Button {...args} variant={variant} label="다음" iconEnd={<ArrowRight />} />
@@ -64,19 +56,10 @@ export const Variants: Story = {
 
 /** size 3종: 높이 32 · 40 · 48px */
 export const Sizes: Story = {
-  parameters: {
-    dsCode: buttonSizes
-      .flatMap((size) => [
-        `<Button size="${size}" label="크기 ${size}" />`,
-        `<Button size="${size}" label="추가" iconStart={<Plus />} />`,
-        `<Button size="${size}" variant="secondary" label="다음" iconEnd={<ArrowRight />} />`,
-      ])
-      .join('\n'),
-  },
   render: (args) => (
     <div style={column}>
       {buttonSizes.map((size) => (
-        <div key={size} style={row}>
+        <div key={size} data-code={size} style={row}>
           <Button {...args} size={size} label={`크기 ${size}`} />
           <Button {...args} size={size} label="추가" iconStart={<Plus />} />
           <Button {...args} size={size} variant="secondary" label="다음" iconEnd={<ArrowRight />} />
@@ -109,13 +92,6 @@ const pseudo = {
 export const States: Story = {
   parameters: {
     pseudo,
-    dsCode: [
-      '{/* hover · pressed · focus는 CSS가 처리해서 코드가 같다 */}',
-      '<Button label="저장" />',
-      '<Button label="저장" disabled />',
-      '<Button label="저장" aria-disabled />',
-      '<Button label="저장" loading />',
-    ].join('\n'),
   },
   render: (args) => (
     <table style={{ borderSpacing: 'var(--ds-spacing-gap-md)' }}>
@@ -132,7 +108,7 @@ export const States: Story = {
       <tbody>
         {buttonVariants.flatMap((variant) =>
           buttonSizes.map((size) => (
-            <tr key={`${variant}-${size}`}>
+            <tr key={`${variant}-${size}`} data-code={`${variant} · ${size}`}>
               <th style={caption}>
                 {variant} · {size}
               </th>
@@ -163,16 +139,6 @@ export const States: Story = {
  * Tab 키로 이동하면 disabled 는 건너뛰고, aria-disabled 와 loading 은 라인이 보인다.
  */
 export const Unavailable: Story = {
-  parameters: {
-    dsCode: buttonVariants
-      .flatMap((variant) => [
-        `<Button variant="${variant}" label="저장" />`,
-        `<Button variant="${variant}" label="저장" disabled />`,
-        `<Button variant="${variant}" label="저장" aria-disabled />`,
-        `<Button variant="${variant}" label="저장" loading />`,
-      ])
-      .join('\n'),
-  },
   render: (args) => (
     <table style={{ borderSpacing: 'var(--ds-spacing-gap-lg)' }}>
       <thead>
@@ -187,7 +153,7 @@ export const Unavailable: Story = {
       </thead>
       <tbody>
         {buttonVariants.map((variant) => (
-          <tr key={variant}>
+          <tr key={variant} data-code={variant}>
             <th style={caption}>{variant}</th>
             <td>
               <Button {...args} variant={variant} />
@@ -221,18 +187,13 @@ export const DisabledCompare: Story = {
   globals: { theme: 'light' }, // 두 모드를 함께 보여 주므로 전환 버튼과 상관없이 고정한다
   parameters: {
     pseudo,
-    dsCode: buttonVariants
-      .flatMap((variant) => [
-        `<Button variant="${variant}" label="저장" disabled />`,
-        `<Button variant="${variant}" label="저장" aria-disabled />`,
-      ])
-      .join('\n'),
   },
   render: (args) => (
     <div style={{ ...row, alignItems: 'stretch' }}>
       {THEMES.map(({ theme, name }) => (
         <div
           key={theme}
+          data-code={name}
           data-theme={theme}
           style={{
             padding: 'var(--ds-spacing-inset-xl)',
@@ -284,7 +245,7 @@ export const DisabledReason: Story = {
         aria-disabled
         onDisabledClick={() => setMessage('약관에 동의하면 결제할 수 있습니다.')}
       />
-      <div role="status">{message}</div>
+      <div role="status">{message || '버튼을 눌러 보세요.'}</div>
     </>
   );
 }`,
@@ -323,16 +284,11 @@ const LINE_BACKGROUNDS = [
 export const Focus: Story = {
   parameters: {
     pseudo,
-    dsCode: [
-      '{/* 포커스 라인은 Button에 들어 있어서 따로 넣을 코드가 없다 */}',
-      ...buttonVariants.map((variant) => `<Button variant="${variant}" label="${variant}" />`),
-      '<Button label="aria-disabled" aria-disabled />',
-    ].join('\n'),
   },
   render: (args, { globals }) => (
     <div style={column}>
       {LINE_BACKGROUNDS.map(({ name, color, dark }) => (
-        <div key={name}>
+        <div key={name} data-code={name}>
           <div style={caption}>{name}</div>
           <div
             style={{
@@ -380,8 +336,14 @@ const clipBox: CSSProperties = {
 export const FocusClipping: Story = {
   parameters: {
     pseudo,
-    dsCode: `{/* overflow: hidden 영역에는 안쪽 여백을 4px 이상 둔다 */}
+    dsCode: `{/* 좋은 예: padding 4px. 라인이 모두 보인다 */}
 <div style={{ overflow: 'hidden', padding: 'var(--ds-spacing-inset-xs)' }}>
+  <Button label="저장" />
+  <Button variant="secondary" label="취소" />
+</div>
+
+{/* 나쁜 예: 여유가 없음. 라인이 잘려 보이지 않는다 */}
+<div style={{ overflow: 'hidden' }}>
   <Button label="저장" />
   <Button variant="secondary" label="취소" />
 </div>`,

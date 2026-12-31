@@ -3,13 +3,14 @@ import { Select } from '../src/Select';
 import { selectSizes } from '../src/select.props.gen';
 import { STATES } from './states';
 
-// 보여 주기만 하는 화면. 탭은 Code 하나만 보인다. Code 탭에는 parameters.dsCode 가 나온다
-// (.storybook/docs/code.ts 가 import 줄을 붙이고, npm run code:check 가 타입을 검사한다)
+// 보여 주기만 하는 화면. 탭은 Code 하나만 보인다. 코드는 화면에 그린 컴포넌트에서 만든다(parameters.dsScreen).
+// 묶음 제목은 data-code 에 적는다. 만드는 방법은 .storybook/docs/code.ts, 검사는 npm run code:check
 
 const meta = {
   title: 'Components/Select/예시',
   component: Select,
   tags: ['!autodocs'],
+  parameters: { dsScreen: true },
   args: {
     'aria-label': '정렬',
     children: [
@@ -28,23 +29,16 @@ type Story = StoryObj<typeof meta>;
 
 /** size × 상태. Figma와 나란히 볼 화면 */
 export const States: Story = {
-  parameters: {
-    dsCode: [
-      '{/* hover · focus는 CSS가 처리해서 코드가 같다 */}',
-      ...[...selectSizes.map((size) => `size="${size}"`), 'invalid', 'disabled'].map(
-        (prop) => `<Select aria-label="정렬" ${prop}>
-  <option value="new">최신순</option>
-  <option value="name">이름순</option>
-</Select>`,
-      ),
-    ].join('\n'),
-  },
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--ds-spacing-gap-xl)' }}>
       {selectSizes.map((size) => (
-        <div key={size} style={{ display: 'flex', gap: 'var(--ds-spacing-gap-xl)' }}>
+        <div
+          key={size}
+          data-code={size}
+          style={{ display: 'flex', gap: 'var(--ds-spacing-gap-xl)' }}
+        >
           {Object.entries(STATES).map(([state, props]) => (
-            <Select key={state} {...args} {...props} size={size} aria-label={`${size} ${state}`} />
+            <Select key={state} {...args} {...props} size={size} />
           ))}
         </div>
       ))}

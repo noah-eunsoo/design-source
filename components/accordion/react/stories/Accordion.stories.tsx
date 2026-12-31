@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Accordion, AccordionItem } from '../src/Accordion';
-import { AccordionStates, CONTENT, TITLE } from './AccordionStates';
+import { ACCORDION_EXAMPLES, CONTENT, TITLE } from './AccordionStates';
 
 // 명세: components/accordion/ — 문서 페이지(Docs)는 md · props.json 으로 만든다. 동작 테스트는 Accordion.test.stories.tsx
 
@@ -9,7 +9,7 @@ const meta = {
   component: Accordion,
   subcomponents: { AccordionItem },
   tags: ['autodocs'],
-  parameters: { dsComponent: 'accordion', dsExamples: AccordionStates },
+  parameters: { dsComponent: 'accordion', dsExamples: ACCORDION_EXAMPLES },
   args: {
     children: [
       <AccordionItem key="1" title={TITLE}>

@@ -3,12 +3,12 @@ import { Button } from '../../../button/react/src/index';
 import { Dialog, type DialogProps } from '../src/Dialog';
 
 /** 버튼을 눌러 여는 예시 */
-export function WithButton(props: DialogProps) {
+export function WithButton({ openLabel = '열기', ...props }: DialogProps & { openLabel?: string }) {
   const [open, setOpen] = useState(props.open);
   const close = () => setOpen(false);
   return (
     <>
-      <Button label="열기" onClick={() => setOpen(true)} />
+      <Button label={openLabel} onClick={() => setOpen(true)} />
       <Dialog
         {...props}
         open={open}

@@ -118,7 +118,7 @@ npm install
    - `components/<name>/react/src/index.ts`가 있으면 `@noah-eunsoo/react-ui`에 자동으로 들어간다. 패키지를 따로 만들지 않는다. 새 npm 의존성은 `packages/react-ui/package.json`에 적는다.
    - 코드는 `components/<name>/react/src/`, 스토리와 테스트는 `components/<name>/react/stories/`에 둔다.
    - 스토리는 [docs/templates/component.stories.tsx](docs/templates/component.stories.tsx)로 시작한다. `tags: ['autodocs']`와 `parameters.dsComponent`만 있으면 **Docs 페이지**(머리말 · Playground와 실시간 코드 · md 문서 6종 · 전체 예시)가 자동으로 만들어진다.
-   - 보여 주는 예시는 `<Name>.examples.stories.tsx`에 두고, 복사할 코드를 `parameters.dsCode`에 적는다.
+   - 보여 주는 예시는 `<Name>.examples.stories.tsx`에 둔다. 복사할 코드는 화면에 그린 컴포넌트에서 만든다.
    - 동작 테스트는 `<Name>.test.stories.tsx`(`Components/<Name>/Tests`, 메뉴에서는 숨김)에 play 함수로 쓴다.
 4. Figma: 같은 `props.json`과 `design.md`로 Figma 컴포넌트를 만든다.
 5. 비교: Storybook과 Figma를 나란히 놓고 차이를 고친다. 접근성 확인(a11y.md 체크리스트)까지 마치면 md 6종의 frontmatter `status`를 `stable`로 바꾼다. NVDA처럼 지금 환경에서 할 수 없는 항목은 "확인 전"으로 적어 두고 넘어갈 수 있다(Docs 머리말 배지).
