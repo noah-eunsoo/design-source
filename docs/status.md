@@ -2,7 +2,7 @@
 
 > 2026-12-31 기준. 2026-11-19에 멈췄던 작업을 다시 시작했다.
 
-**다음 차례:** 1.1.0 배포와 GitHub Pages 배포.
+**다음 차례:** pilot 저장소에서 패키지 설치.
 
 ## 전체 일정 (2026-12-30 결정)
 
@@ -12,7 +12,7 @@
 - [x] 문서 정리 (디자인 수정 4단계)
 - [x] 가이드 사이트 (`apps/docs`)
 - [x] 새 공개 저장소로 이전. `main` 브랜치 보호를 켰다 ([moving.md](moving.md))
-- [ ] 1.1.0 배포와 GitHub Pages 배포: 가이드 사이트는 루트, Storybook은 `/storybook`
+- [x] 1.1.0 배포와 GitHub Pages 배포: 가이드 사이트는 루트, Storybook은 `/storybook`
 - [ ] pilot 저장소에서 패키지 설치
 - [ ] 설치형 전환과 IconButton 제작
 - [ ] 역기여: 이슈 → 검토 → 원본에 IconButton 반영 → 버전 올려 배포
@@ -29,17 +29,17 @@ design-source는 여러 서비스가 설치해서 브랜드 색만 입혀 쓰는
 
 ## 어디까지 했나
 
-첫 배포(1.0.0)를 마쳤다. 2026-12-31에 커밋 하나로 새로 시작한 저장소다. 그 전의 커밋과 PR 기록은 비공개 보관 저장소(`design-source-archive`)에 있다.
+1.1.0까지 배포했다. 2026-12-31에 커밋 하나로 새로 시작한 저장소다. 그 전의 커밋과 PR 기록은 비공개 보관 저장소(`design-source-archive`)에 있다.
 
-| 영역          | 상태                                                                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 토큰          | 원색 109개, 의미 90개(색 26개는 라이트 · 다크 값). Figma 변수와 같음                                                                 |
-| Figma         | 변수(Light · Dark), 텍스트 스타일 9개, Button 84개, 같은 틀로 정리한 화면(목록 · 비교 · 사용 예시 · 공통), 문서(Specs) 5개           |
-| Button        | 4단계(명세 → 코드 → Figma → 비교)와 디자인 수정을 마침. 문서는 `review`이고 VoiceOver 확인이 남음                                    |
-| Storybook     | md 문서, 실시간 코드, 전체 예시를 보여주는 공용 Docs 페이지 완료                                                                     |
-| 가이드 사이트 | 시작하기 · 테마 · 공통 규칙 · Button. md 원본을 그대로 보여주고 실제 Button을 넣음. 아직 배포 전                                     |
-| 자동 검사     | PR마다 9가지 검사 실행                                                                                                               |
-| 배포          | `@noah-eunsoo/tokens`, `@noah-eunsoo/react-button` 1.0.0을 GitHub Packages에 비공개로 배포. 배포 CI가 새 앱에 설치해서 빌드까지 확인 |
+| 영역          | 상태                                                                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 토큰          | 원색 109개, 의미 90개(색 26개는 라이트 · 다크 값). Figma 변수와 같음                                                                     |
+| Figma         | 변수(Light · Dark), 텍스트 스타일 9개, Button 84개, 같은 틀로 정리한 화면(목록 · 비교 · 사용 예시 · 공통), 문서(Specs) 5개               |
+| Button        | 4단계(명세 → 코드 → Figma → 비교)와 디자인 수정을 마침. 문서는 `review`. 스크린리더 확인은 "다음 과제"로 미룸                            |
+| Storybook     | md 문서, 실시간 코드, 전체 예시를 보여주는 공용 Docs 페이지 완료                                                                         |
+| 가이드 사이트 | 시작하기 · 테마 · 공통 규칙 · Button. md 원본을 그대로 보여주고 실제 Button을 넣음. https://noah-eunsoo.github.io/design-source/ 에 공개 |
+| 자동 검사     | PR마다 9가지 검사 실행                                                                                                                   |
+| 배포          | `@noah-eunsoo/tokens`, `@noah-eunsoo/react-button` 1.1.0을 GitHub Packages에 비공개로 배포. 배포 CI가 새 앱에 설치해서 빌드까지 확인     |
 
 ## 배포 방향 (2026-12-29 결정)
 
@@ -68,7 +68,7 @@ design-source는 여러 서비스가 설치해서 브랜드 색만 입혀 쓰는
 - [x] 1단계. Button 색 · 모양 · 포커스: 하늘색(#57BBEB) 배경과 남색(#051766) 글자, 알약 모양, 바깥 4px 라인(hover · focus), 누르는 동안 남색(#304F9F) 배경에 흰 글자(두 모드 같음), 전환(누를 때 0.2초 · 뗄 때 즉시 · 라인 0.1초), 회색 비활성, `aria-disabled`와 `onDisabledClick`, secondary 테두리 2px
 - [x] 2단계. 다크 모드 토큰(`color.dark.json`): 짙은 남색(#0B1020) 배경, 라이트를 뒤집은 라인, primary는 라이트와 같음. `data-theme="dark"`일 때만 켜짐
 - [x] 3단계. Figma 반영: 변수에 Light · Dark 모드, Button 84개(aria-disabled 추가), 라이트와 다크를 나란히 둔 비교 화면, md 원문 문서. 버튼은 하나이고 변수 모드로 라이트와 다크를 바꾼다
-- [x] 4단계. 문서 정리. 1.1.0 배포는 위 "전체 일정"의 순서대로 저장소를 옮긴 뒤에 한다. `react-button`이 새 토큰(`color.border.focus-gap`, `color.text.on-pressed`, `border-width.strong` 등)을 쓰므로 `peerDependencies`의 `@noah-eunsoo/tokens`가 `^1.1.0`이어야 한다. 미리 올리면 아직 없는 버전을 찾다가 설치가 실패하므로, 버전 PR을 만들 때 스크립트가 함께 올린다. 버전 PR은 저장소를 옮기면 새로 만들어진다
+- [x] 4단계. 문서 정리. 1.1.0은 저장소를 옮긴 뒤 2026-12-31에 배포했다. `react-button`이 새 토큰(`color.border.focus-gap`, `color.text.on-pressed`, `border-width.strong` 등)을 쓰므로 `peerDependencies`의 `@noah-eunsoo/tokens`가 `^1.1.0`이어야 한다. 미리 올리면 아직 없는 버전을 찾다가 설치가 실패하므로, 버전 PR을 만들 때 스크립트가 함께 올린다. 버전 PR은 저장소를 옮기면 새로 만들어진다
 
 ## 앞으로 할 일
 
@@ -84,7 +84,6 @@ design-source는 여러 서비스가 설치해서 브랜드 색만 입혀 쓰는
 - [x] 5. Button Figma 제작과 비교 (2)
   - [x] 문서에서 만드는 화면: 공통 "사용 방법", Button "사용 예시"
   - [x] md 원문을 Figma Specs로 넣기 (Button 4종, 공통 규칙)
-  - [ ] VoiceOver 확인을 마치면 Button 문서 상태를 `stable`로 바꾸기 (NVDA와 실제 Windows 고대비는 "확인 전"으로 남긴다)
 - [ ] 7. pilot 저장소를 만들고 패키지 설치 · 사용, AI에게 화면을 만들게 해서 규칙을 지키는지 확인 (3)
 - [ ] 8. shadcn 레지스트리를 비공통용 설치형으로 전환하고, pilot에서 IconButton 제작 (4, 머지 전 확인)
   - 설치 위치 `src/design-system/local/`
@@ -103,6 +102,7 @@ design-source는 여러 서비스가 설치해서 브랜드 색만 입혀 쓰는
 - [ ] 초기화 명령: 테마 템플릿 복사, 린트와 AI 규칙 연결을 한 번에
 - [ ] 서비스용 린트 패키지: HTML `<button>` 직접 사용, 값 하드코딩 막기
 - [ ] 버전 태그 자동화: 설치형의 메이저별 태그(`react-button-v1`)를 배포할 때 옮기기
+- [ ] 스크린리더로 Button 확인: VoiceOver(macOS)와 NVDA(Windows). 아직 둘 다 하지 않았다. VoiceOver까지 확인하면 Button 문서를 `review`에서 `stable`로 바꾼다
 
 ## 결정한 것
 
@@ -144,7 +144,6 @@ design-source는 여러 서비스가 설치해서 브랜드 색만 입혀 쓰는
 
 - [x] **4번 전:** design-source 설정 → Actions → General에서 "Allow GitHub Actions to create and approve pull requests" 켜기
 - [x] **5번 전:** Claude에서 Figma 다시 로그인
-- [ ] **1.1.0 배포 전:** VoiceOver로 Button 읽기 확인
 - [ ] **7번 전:** GitHub **classic** 토큰을 `read:packages` 권한만으로 만들어 Mac의 `~/.npmrc`에 넣기
 - [ ] **첫 배포 뒤:** 패키지마다 설정의 "Manage Actions access"에 pilot 저장소를 읽기로 추가. 그러면 pilot의 CI는 별도 토큰 없이 설치한다
 
