@@ -152,9 +152,9 @@ npm run figma:components
 - **문서가 많으면 SVG로 옮깁니다.** `use_figma`는 인터넷을 읽지 못해 본문을 모두 코드에 적어야 합니다. 한 줄을 `<rect id="|줄 내용">` 하나로 담은 SVG를 `upload_assets`로 올리면, 레이어 이름에서 원문을 그대로 읽을 수 있습니다. 해시가 원문과 같은지 확인한 뒤 쓰고, 올린 임시 레이어는 지웁니다.
 - 변수와 텍스트 스타일은 읽기만 합니다. 문서에서 없앤 Variant는 자동으로 지우지 않고 10번 결과에 나옵니다.
 
-# Figma 기초(Foundations) 페이지
+# Figma 파운데이션(Foundations) 페이지
 
-토큰을 눈으로 확인하는 페이지입니다. Storybook의 `Foundations/Tokens`, 가이드 사이트의 "기초"와 같은 순서 · 이름 · 묶음을 씁니다(원본: `apps/storybook/src/foundations/pages.ts`).
+토큰을 눈으로 확인하는 페이지입니다. Storybook의 `Foundations/Tokens`, 가이드 사이트의 "파운데이션"와 같은 순서 · 이름 · 묶음을 씁니다(원본: `apps/storybook/src/foundations/pages.ts`).
 
 ```bash
 npm run figma:foundations

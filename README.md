@@ -15,7 +15,7 @@ npm install @noah-eunsoo/react-ui
 - **브랜드 색 입히기:** [docs/theming.md](docs/theming.md)
 - **컴포넌트 사용법:** [Button](components/button/usage.md), [IconButton](components/icon-button/usage.md), [Label](components/label/usage.md), [Input](components/input/usage.md), [Textarea](components/textarea/usage.md), [Checkbox](components/checkbox/usage.md), [Radio](components/radio/usage.md), [Select](components/select/usage.md), [Accordion](components/accordion/usage.md), [Dialog](components/dialog/usage.md), [Tooltip](components/tooltip/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-ui/docs/`에도 있습니다.
 - **가이드 사이트로 보기:** https://noah-eunsoo.github.io/design-source/ (Storybook: https://noah-eunsoo.github.io/design-source/storybook/)
-- **패키지로 해결되지 않는 UI가 있을 때:** [설치형 복사](docs/copy-install.md)
+- **컴포넌트를 복사해 서비스에 맞게 바꾸거나 새로 만들 때:** [개별 설치](docs/copy-install.md)
 - **서비스에서 만든 변형을 원본에 넣자고 제안할 때:** [기여하기](docs/contributing.md)
 
 ## 폴더 구조
@@ -48,7 +48,7 @@ design-source/
 │   ├── status.md          # 진행 상황, 할 일, 결정한 것
 │   ├── guidelines/        # 모든 컴포넌트의 공통 규칙 (common.md · development.md · publishing.md)
 │   ├── getting-started.md # 서비스에서 설치하고 첫 버튼 띄우기
-│   ├── copy-install.md    # 설치형 복사로 새 컴포넌트 만들기
+│   ├── copy-install.md    # 개별 설치로 다른 이름의 컴포넌트 만들기
 │   ├── contributing.md    # 서비스의 변형을 원본에 넣는 과정 (단계, 담당, 결정 기준)
 │   ├── theming.md         # 테마 API (서비스 색 입히기)
 │   ├── naming.md          # 토큰 이름 규칙 (토큰 경로 · CSS 변수 · Figma 변수)

@@ -25,6 +25,7 @@ import styles from './docs.module.css';
 const sources = import.meta.glob<string>(
   [
     '../../../docs/getting-started.md',
+    '../../../docs/copy-install.md',
     '../../../docs/theming.md',
     '../../../docs/contributing.md',
     '../../../docs/guidelines/*.md',
@@ -99,6 +100,17 @@ function ColorNote({ root }: { root: string }) {
   );
 }
 
+/** 토큰으로 만들지 않은 규칙은 값 대신 문서로 안내한다 */
+function ShapeNote({ root }: { root: string }) {
+  const rules = `${root}common/`;
+  return (
+    <p>
+      <a href={`${rules}#그림자`}>그림자</a>, <a href={`${rules}#쌓임-순서`}>쌓임 순서(z-index)</a>,{' '}
+      <a href={`${rules}#모션`}>모션</a>은 토큰 없이 공통 규칙으로 정합니다.
+    </p>
+  );
+}
+
 export function App({ page }: { page: Page }) {
   const root = page.path ? '../' : './';
   const hash = useHash();
@@ -151,6 +163,7 @@ export function App({ page }: { page: Page }) {
                 overrides={brandOverrides(currentBrand())}
               >
                 {page.foundation === 'colors' ? <ColorNote root={root} /> : null}
+                {page.foundation === 'shape' ? <ShapeNote root={root} /> : null}
               </FoundationPage>
             ) : null}
             {page.id === 'components' ? (

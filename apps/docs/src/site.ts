@@ -18,7 +18,7 @@ export type Page = {
   files: string[];
   section: 'home' | 'guide' | 'foundations' | 'rules' | 'components';
   component?: string;
-  /** 기초(색, 글자 등) 페이지면 그 이름 */
+  /** 파운데이션(색, 글자 등) 페이지면 그 이름 */
   foundation?: FoundationId;
   group?: Group;
 };
@@ -47,6 +47,7 @@ const page = (id: string, title: string, section: Page['section'], files: string
 export const PAGES: Page[] = [
   { ...page('home', '소개', 'home', []), path: '' },
   page('start', '시작하기', 'guide', ['docs/getting-started.md']),
+  page('copy-install', '개별 설치', 'guide', ['docs/copy-install.md']),
   page('theme', '테마', 'guide', ['docs/theming.md']),
   page('contribute', '기여하기', 'guide', ['docs/contributing.md']),
   page('common', '공통 규칙', 'rules', ['docs/guidelines/common.md']),

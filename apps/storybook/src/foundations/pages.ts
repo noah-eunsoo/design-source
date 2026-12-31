@@ -1,4 +1,4 @@
-// 기초(Foundations)의 순서, 이름, 묶음. 가이드 사이트의 메뉴, Storybook, Figma 화면이 모두 이 목록을 쓴다.
+// 파운데이션(Foundations)의 순서, 이름, 묶음. 가이드 사이트의 메뉴, Storybook, Figma 화면이 모두 이 목록을 쓴다.
 // 가이드 사이트의 vite 설정과 Figma 스크립트도 읽으므로 React를 가져오지 않는다
 export const FOUNDATIONS = [
   {
@@ -22,7 +22,7 @@ export const FOUNDATIONS = [
   {
     id: 'shape',
     title: '모서리와 테두리',
-    lead: '모서리는 요소의 종류로, 테두리 두께는 역할로 고릅니다.',
+    lead: '모서리는 요소의 종류로, 테두리 두께는 역할로 고릅니다. 그림자는 쓰지 않습니다.',
     sections: ['용도별 모서리', '용도별 테두리 두께', '원래 값'],
   },
   {

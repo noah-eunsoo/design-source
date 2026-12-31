@@ -3,7 +3,7 @@ import { expect } from 'storybook/test';
 import { FoundationPage } from './Foundations';
 import styles from './Foundations.module.css';
 
-// 디자인 토큰을 눈으로 확인하는 화면. 가이드 사이트의 "기초"와 같은 코드다 (Foundations.tsx)
+// 디자인 토큰을 눈으로 확인하는 화면. 가이드 사이트의 "파운데이션"와 같은 코드다 (Foundations.tsx)
 const meta = {
   title: 'Foundations/Tokens',
   component: FoundationPage,

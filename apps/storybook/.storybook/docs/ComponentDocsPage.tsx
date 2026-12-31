@@ -87,7 +87,7 @@ export function ComponentDocsPage() {
         <p className={styles.note}>
           패키지를 그대로 쓰거나 감싸서 해결되지 않을 때만{' '}
           <a href={githubBlob('docs/copy-install.md')} target="_blank" rel="noreferrer">
-            설치형 복사 안내
+            개별 설치 안내
           </a>
           를 보세요.
         </p>

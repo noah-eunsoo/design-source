@@ -36,7 +36,7 @@ design-source의 아이콘은 **[Lucide](https://lucide.dev)**를 씁니다. 코
 | Lucide 이름       | 쓰는 곳                   | 라이선스                 | React (`lucide-react`) |
 | ----------------- | ------------------------- | ------------------------ | ---------------------- |
 | `rocket`          | 위쪽 메뉴의 시작하기      | ISC                      | `Rocket`               |
-| `swatch-book`     | 위쪽 메뉴의 기초          | ISC                      | `SwatchBook`           |
+| `swatch-book`     | 위쪽 메뉴의 파운데이션    | ISC                      | `SwatchBook`           |
 | `component`       | 위쪽 메뉴의 컴포넌트      | ISC                      | `Component`            |
 | `palette`         | 위쪽 메뉴의 테마, 첫 화면 | ISC                      | `Palette`              |
 | `book-open`       | 위쪽 메뉴의 규칙, 첫 화면 | ISC                      | `BookOpen`             |
