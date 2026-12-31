@@ -21,6 +21,11 @@ export function Home({ root }: { root: string }) {
   const count = PAGES.filter(({ component }) => component).length;
   return (
     <main id="content" className={styles.home} tabIndex={-1}>
+      <div className={styles.glow} aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <div className={styles.hero}>
         <Logo size={72} />
         <h1>사람과 AI가 함께 만드는 하나의 디자인</h1>
