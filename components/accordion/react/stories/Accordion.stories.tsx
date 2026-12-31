@@ -17,7 +17,7 @@ const meta = {
   component: Accordion,
   subcomponents: { AccordionItem },
   tags: ['autodocs'],
-  parameters: { dsComponent: 'accordion' },
+  parameters: { dsComponent: 'accordion', dsExamples: 'story' },
   argTypes: { children: { control: false } },
 } satisfies Meta<typeof Accordion>;
 
