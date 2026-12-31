@@ -1,6 +1,6 @@
 // variant 표가 없는 컴포넌트의 미리보기. 컴포넌트 페이지 맨 위에 실제 컴포넌트를 보여준다
 import type { ReactNode } from 'react';
-import { Input, Label } from '@noah-eunsoo/react-ui';
+import { Input, Label, Textarea } from '@noah-eunsoo/react-ui';
 
 export const DEMOS: Record<string, () => ReactNode> = {
   label: () => (
@@ -20,6 +20,21 @@ export const DEMOS: Record<string, () => ReactNode> = {
       <Input id="demo-id" defaultValue="A-1024" readOnly />
       <Label htmlFor="demo-code" label="초대 코드 (비활성)" />
       <Input id="demo-code" defaultValue="가입 후에 쓸 수 있어요" disabled />
+    </>
+  ),
+  textarea: () => (
+    <>
+      <Label htmlFor="demo-memo" label="메모" />
+      <Textarea id="demo-memo" placeholder="메모를 입력하세요" />
+      <Label htmlFor="demo-reason" label="사유" required />
+      <Textarea
+        id="demo-reason"
+        defaultValue="네"
+        required
+        invalid
+        aria-describedby="demo-reason-error"
+      />
+      <p id="demo-reason-error">10자 이상 입력해 주세요</p>
     </>
   ),
 };

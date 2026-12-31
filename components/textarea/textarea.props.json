@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schemas/props.schema.json",
+  "$comment": "Textarea 속성 데이터. 규칙은 docs/vision.md의 \"props.json 규칙\".",
+  "component": "textarea",
+  "props": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "targets": "both",
+      "description": "글자 크기와 안쪽 여백"
+    },
+    {
+      "name": "state",
+      "type": "enum",
+      "values": ["default", "hover", "focus", "filled", "invalid", "readOnly", "disabled"],
+      "default": "default",
+      "targets": "figma",
+      "description": "보이는 상태. 코드에서는 브라우저와 disabled · readOnly · invalid로 정해진다"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "메모를 입력하세요",
+      "targets": "figma",
+      "description": "비어 있을 때 보이는 예시. 코드에서는 HTML 속성(placeholder)으로 넣는다. 이름을 대신하지 않는다"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "오늘 할 일",
+      "targets": "figma",
+      "description": "입력한 내용. 코드에서는 HTML 속성(value · defaultValue)으로 넣는다"
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "값이 잘못됐는지. 테두리가 빨간색이 되고 스크린리더에 알린다. 이유는 안내 문구로 따로 적는다"
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "읽기 전용. 고칠 수 없지만 포커스와 복사는 된다"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "비활성. 포커스를 받지 않고 폼과 함께 보내지 않는다"
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "부모 너비를 채운다"
+    }
+  ]
+}

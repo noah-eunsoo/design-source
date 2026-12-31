@@ -137,6 +137,41 @@
         }
       ],
       "docs": "복사한 파일은 아직 Input입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "textarea",
+      "type": "registry:file",
+      "title": "Textarea (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Textarea 소스. Textarea을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/textarea/react/src/Textarea.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/Textarea.module.css"
+        },
+        {
+          "path": "components/textarea/react/src/Textarea.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/Textarea.tsx"
+        },
+        {
+          "path": "components/textarea/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/index.ts"
+        },
+        {
+          "path": "components/textarea/react/src/textarea.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/textarea.props.gen.ts"
+        },
+        {
+          "path": "components/textarea/react/src/textarea.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/textarea/textarea.state.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Textarea입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
     }
   ]
 }
