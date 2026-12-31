@@ -1,0 +1,130 @@
+/*
+ * 사이트에서 고를 수 있는 브랜드 색. 서비스의 theme.css 와 같은 방법으로 --ds-* 만 바꾼다.
+ * 첫 화면의 theme.css 예시도 이 파일에서 읽는다(ThemePlayground.tsx). 하늘색은 패키지의 기본값이라 바꿀 것이 없다.
+ *
+ * --site-* 는 이 사이트에만 쓰는 값이다: 배경의 번짐(glow), 강조 글자(accent), 로고(logo).
+ * 그라데이션은 사이트의 배경과 로고에만 쓴다. 컴포넌트는 단색이다.
+ */
+:root {
+  --site-glow-1: #c6e9fa;
+  --site-glow-2: #d5dcfa;
+  --site-glow-3: #d8f3f8;
+  --site-accent: var(--ds-color-navy-600);
+  --site-logo-1: #a5ddf7;
+  --site-logo-2: var(--ds-color-sky-400);
+  --site-logo-3: var(--ds-color-navy-600);
+}
+:root[data-theme='dark'] {
+  --site-glow-1: #143f66;
+  --site-glow-2: #262f6b;
+  --site-glow-3: #124652;
+  --site-accent: #8fd3f4;
+}
+
+:root[data-brand='emerald'] {
+  --ds-color-primary: #4adba6;
+  --ds-color-primary-pressed: #0b7a5c;
+  --ds-color-text-default: #123a2e;
+  --ds-color-text-subtle: #4d675e;
+  --ds-color-text-on-primary: #07392a;
+  --ds-color-background-subtle: #f4fbf8;
+  --ds-color-background-hover: #ddf7ec;
+  --ds-color-background-pressed: #0b7a5c;
+  --ds-color-border-default: #d6ebe2;
+  --ds-color-border-strong: #14694f;
+  --ds-color-border-focus: #14694f;
+  --site-glow-1: #bdf3dc;
+  --site-glow-2: #c9f1f2;
+  --site-glow-3: #d3f7e3;
+  --site-accent: #0b6b50;
+  --site-logo-1: #7cebc1;
+  --site-logo-2: #22c08a;
+  --site-logo-3: #0b8f72;
+}
+:root[data-brand='emerald'][data-theme='dark'] {
+  --ds-color-text-default: #eefaf5;
+  --ds-color-text-subtle: #b1cbc1;
+  --ds-color-background-default: #0b1613;
+  --ds-color-background-subtle: #11211c;
+  --ds-color-background-hover: #18352b;
+  --ds-color-border-default: #24433a;
+  --ds-color-border-strong: #d9f5ea;
+  --ds-color-border-focus: #ffffff;
+  --ds-color-border-focus-gap: #0b1613;
+  --site-glow-1: #0f5a44;
+  --site-glow-2: #0f4a55;
+  --site-glow-3: #0e4a3a;
+  --site-accent: #7cebc1;
+}
+
+:root[data-brand='violet'] {
+  --ds-color-primary: #b9a5f5;
+  --ds-color-primary-pressed: #5b3fb0;
+  --ds-color-text-default: #2b1f57;
+  --ds-color-text-subtle: #5e567a;
+  --ds-color-text-on-primary: #24174f;
+  --ds-color-background-subtle: #f9f7fe;
+  --ds-color-background-hover: #eee8fd;
+  --ds-color-background-pressed: #5b3fb0;
+  --ds-color-border-default: #e3dcf6;
+  --ds-color-border-strong: #4b3796;
+  --ds-color-border-focus: #4b3796;
+  --site-glow-1: #ddd1fc;
+  --site-glow-2: #f6d6ee;
+  --site-glow-3: #d9e2fc;
+  --site-accent: #5539a8;
+  --site-logo-1: #d9ccff;
+  --site-logo-2: #a78bf0;
+  --site-logo-3: #6b4bc8;
+}
+:root[data-brand='violet'][data-theme='dark'] {
+  --ds-color-text-default: #f5f2fe;
+  --ds-color-text-subtle: #c5bbdf;
+  --ds-color-background-default: #110e1d;
+  --ds-color-background-subtle: #1a1530;
+  --ds-color-background-hover: #261f45;
+  --ds-color-border-default: #352c5c;
+  --ds-color-border-strong: #e6deff;
+  --ds-color-border-focus: #ffffff;
+  --ds-color-border-focus-gap: #110e1d;
+  --site-glow-1: #3a2a78;
+  --site-glow-2: #5a2658;
+  --site-glow-3: #23356e;
+  --site-accent: #cbbcff;
+}
+
+:root[data-brand='pink'] {
+  --ds-color-primary: #f7a8b8;
+  --ds-color-primary-pressed: #9e3352;
+  --ds-color-text-default: #4a1728;
+  --ds-color-text-subtle: #76545f;
+  --ds-color-text-on-primary: #4a1022;
+  --ds-color-background-subtle: #fef7f8;
+  --ds-color-background-hover: #fde6eb;
+  --ds-color-background-pressed: #9e3352;
+  --ds-color-border-default: #f5dce2;
+  --ds-color-border-strong: #8c2f4b;
+  --ds-color-border-focus: #8c2f4b;
+  --site-glow-1: #fcd3db;
+  --site-glow-2: #fce3cc;
+  --site-glow-3: #f6d9f2;
+  --site-accent: #97304f;
+  --site-logo-1: #ffd0d9;
+  --site-logo-2: #f48ca2;
+  --site-logo-3: #c24a6a;
+}
+:root[data-brand='pink'][data-theme='dark'] {
+  --ds-color-text-default: #fdf2f5;
+  --ds-color-text-subtle: #ddbfc8;
+  --ds-color-background-default: #1a0f13;
+  --ds-color-background-subtle: #26161c;
+  --ds-color-background-hover: #3a202a;
+  --ds-color-border-default: #4f2d39;
+  --ds-color-border-strong: #fcdde5;
+  --ds-color-border-focus: #ffffff;
+  --ds-color-border-focus-gap: #1a0f13;
+  --site-glow-1: #6b2438;
+  --site-glow-2: #5c3a22;
+  --site-glow-3: #55264f;
+  --site-accent: #ffb9c7;
+}

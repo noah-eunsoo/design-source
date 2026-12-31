@@ -1,6 +1,7 @@
-// 서비스와 같은 방법으로 불러온다: 폰트 → 토큰 → (서비스 테마)
+// 서비스와 같은 방법으로 불러온다: 폰트 → 토큰 → 서비스 테마
 import '@noah-eunsoo/react-ui/fonts.css';
 import '@noah-eunsoo/react-ui/tokens.css';
+import './brands.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';

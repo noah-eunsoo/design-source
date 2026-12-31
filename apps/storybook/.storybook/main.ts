@@ -5,6 +5,7 @@ const config: StorybookConfig = {
     '../src/**/*.stories.@(ts|tsx)',
     '../../../components/*/react/stories/*.stories.@(ts|tsx)',
   ],
+  staticDirs: ['../../docs/public'], // 로고(favicon.svg)를 가이드 사이트와 함께 쓴다
   addons: [
     '@storybook/addon-docs', // 문서 페이지 (.storybook/docs/ComponentDocsPage.tsx)
     '@storybook/addon-vitest', // 스토리를 테스트로 실행 (npm run test)

@@ -1,9 +1,22 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@noah-eunsoo/react-ui';
-import { REPO_URL, docsOf, frontmatter } from '../../storybook/.storybook/docs/source';
+import { Code, PanelsTopLeft, PenTool } from 'lucide-react';
+import {
+  DOC_TITLES,
+  UI_PACKAGE,
+  docsOf,
+  frontmatter,
+  githubTree,
+  purposeOf,
+  type DocKind,
+} from '../../storybook/.storybook/docs/source';
 import { ComponentDemo } from './ComponentDemo';
+import { ComponentList } from './ComponentList';
 import { Doc } from './Doc';
-import { PAGES, headingsOf, prefixOf, storybookUrl, visible, type Page } from './site';
+import { Header } from './Header';
+import { Home } from './Home';
+import { Logo } from './Logo';
+import { SideNav } from './SideNav';
+import { headingsOf, plain, prefixOf, storybookUrl, visible, type Page } from './site';
 import styles from './docs.module.css';
 
 const sources = import.meta.glob<string>(
@@ -25,94 +38,125 @@ const sourceOf = (file: string) => {
 const figmaOf = (name: string) => frontmatter(docsOf(name).usage ?? '').figma;
 const libraryFigma = figmaOf('button')?.split('?')[0];
 
-function ThemeToggle() {
-  const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark');
+const readHash = () => decodeURIComponent(location.hash.slice(1));
+/** 주소의 #제목. 내용은 React가 나중에 그리므로, 그린 뒤에 그 제목으로 옮긴다 */
+function useHash(): string {
+  const [hash, setHash] = useState(readHash);
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    localStorage.setItem('ds-docs-theme', dark ? 'dark' : 'light');
-  }, [dark]);
+    const update = () => setHash(readHash());
+    addEventListener('hashchange', update);
+    return () => removeEventListener('hashchange', update);
+  }, []);
+  useEffect(() => {
+    if (hash) document.getElementById(hash)?.scrollIntoView();
+  }, [hash]);
+  return hash;
+}
+
+/** 컴포넌트 페이지의 맨 위: 이름, 하는 일, 불러오기, 링크, 실제 컴포넌트 */
+function ComponentIntro({ page, name, root }: { page: Page; name: string; root: string }) {
   return (
-    <Button
-      variant="secondary"
-      size="sm"
-      label={dark ? '라이트로 보기' : '다크로 보기'}
-      onClick={() => setDark(!dark)}
-    />
+    <>
+      <h1>{page.title}</h1>
+      <p className={styles.lead}>{plain(purposeOf(docsOf(name).spec)?.split('\n')[0] ?? '')}</p>
+      <dl className={styles.meta}>
+        <dt>불러오기</dt>
+        <dd>
+          <code>{`import { ${page.title} } from '${UI_PACKAGE.name}';`}</code>
+        </dd>
+        <dt>보기</dt>
+        <dd>
+          <a href={figmaOf(name)}>
+            <PenTool aria-hidden="true" />
+            Figma
+          </a>
+          <a href={`${storybookUrl(root)}?path=/docs/components-${page.title.toLowerCase()}--docs`}>
+            <PanelsTopLeft aria-hidden="true" />
+            Storybook
+          </a>
+          <a href={githubTree(name)}>
+            <Code aria-hidden="true" />
+            GitHub
+          </a>
+        </dd>
+      </dl>
+      <ComponentDemo name={name} />
+    </>
   );
 }
 
 export function App({ page }: { page: Page }) {
   const root = page.path ? '../' : './';
+  const hash = useHash();
   const docs = page.files.map((file) => ({ file, md: sourceOf(file), prefix: prefixOf(file) }));
-  const toc = docs.flatMap(({ md, prefix }) =>
-    headingsOf(md)
-      .filter(({ level }) => (prefix ? level <= 2 : level === 2))
-      .map(({ level, text, id }) => ({
-        text: level === 1 ? (text.split(' — ')[1] ?? text) : text,
-        id: prefix ? [prefix, level === 1 ? '' : id].filter(Boolean).join('-') : id,
-        strong: Boolean(prefix) && level === 1,
-      })),
-  );
-
-  // 내용은 React가 나중에 그리므로, 주소에 #제목 이 있으면 그린 뒤에 옮긴다
-  useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (id) document.getElementById(id)?.scrollIntoView();
-  }, []);
+  // 문서가 여러 개면 탭으로 하나씩 보여준다. 탭은 주소(#usage-…)로 고르므로 링크로 바로 열 수 있다
+  const doc = docs.find(({ prefix }) => prefix && hash.split('-')[0] === prefix) ?? docs[0];
+  const toc = doc
+    ? headingsOf(doc.md)
+        .filter(({ level }) => level === 2)
+        .map(({ text, id }) => ({ text, id: [doc.prefix, id].filter(Boolean).join('-') }))
+    : [];
 
   return (
-    <>
+    <div className={styles.page}>
       <a className={styles.skip} href="#content">
         본문으로 건너뛰기
       </a>
-      <header className={styles.header}>
-        <a className={styles.brand} href={root}>
-          design-source
-        </a>
-        <div className={styles.links}>
-          <a href={storybookUrl(root)}>Storybook</a>
-          {libraryFigma ? <a href={libraryFigma}>Figma</a> : null}
-          <a href={REPO_URL}>GitHub</a>
-          <ThemeToggle />
-        </div>
-      </header>
-      <div className={styles.layout}>
-        <nav className={styles.nav} aria-label="문서">
-          {PAGES.map(({ id, title, path }) => (
-            <a key={id} href={`${root}${path}`} aria-current={id === page.id ? 'page' : undefined}>
-              {title}
-            </a>
-          ))}
-        </nav>
-        <main id="content" className={styles.content} tabIndex={-1}>
-          {page.component ? (
-            <>
-              <h1>{page.title}</h1>
-              <p>
-                <a href={figmaOf(page.component)}>Figma에서 보기</a> ·{' '}
-                <a
-                  href={`${storybookUrl(root)}?path=/docs/components-${page.title.toLowerCase()}--docs`}
-                >
-                  Storybook에서 보기
+      <Header page={page} root={root} figma={libraryFigma} />
+      {page.section === 'home' ? (
+        <Home root={root} />
+      ) : (
+        <div className={styles.layout}>
+          <div className={styles.side}>
+            <SideNav page={page} root={root} />
+          </div>
+          <main id="content" className={styles.content} tabIndex={-1}>
+            {page.component ? (
+              <>
+                <ComponentIntro page={page} name={page.component} root={root} />
+                <nav className={styles.tabs} aria-label={`${page.title} 문서`}>
+                  {docs.map(({ prefix }) => (
+                    <a
+                      key={prefix}
+                      href={`#${prefix}`}
+                      aria-current={prefix === doc?.prefix ? 'true' : undefined}
+                    >
+                      {DOC_TITLES[prefix as DocKind]}
+                    </a>
+                  ))}
+                </nav>
+              </>
+            ) : null}
+            {page.id === 'components' ? (
+              <>
+                <h1>{page.title}</h1>
+                <ComponentList root={root} level={2} />
+              </>
+            ) : null}
+            {doc ? (
+              <article key={doc.file}>
+                <Doc file={doc.file} md={doc.md} root={root} />
+              </article>
+            ) : null}
+          </main>
+          {toc.length ? (
+            <nav className={styles.toc} aria-label="이 페이지의 목차">
+              {toc.map(({ id, text }) => (
+                <a key={id} href={`#${id}`}>
+                  {text}
                 </a>
-              </p>
-              <ComponentDemo name={page.component} />
-            </>
+              ))}
+            </nav>
           ) : null}
-          {docs.map(({ file, md }) => (
-            <article key={file}>
-              <Doc file={file} md={md} root={root} />
-            </article>
-          ))}
-        </main>
-        <nav className={styles.toc} aria-label="이 페이지의 목차">
-          {toc.map(({ id, text, strong }) => (
-            <a key={id} href={`#${id}`} className={strong ? styles.tocGroup : undefined}>
-              {text}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </>
+        </div>
+      )}
+      <footer className={styles.footer}>
+        <Logo size={20} />
+        design-source
+        <span>
+          {UI_PACKAGE.name} {UI_PACKAGE.version}
+        </span>
+      </footer>
+    </div>
   );
 }

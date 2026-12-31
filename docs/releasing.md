@@ -44,6 +44,7 @@ Button: `size="xl"`을 추가했습니다.
 
 - **처음 한 번:** 저장소 Settings → Pages → Source에서 **GitHub Actions**를 고릅니다. 고르지 않으면 `Pages` 작업이 실패합니다. 패키지 배포에는 영향이 없습니다.
 - **문서만 고쳐서 다시 올릴 때:** Actions → Pages → "Run workflow"를 `main`에서 실행합니다. 배포를 기다리는 버전 PR이 있으면, 사이트가 그 변경을 먼저 설명하게 되니 확인하고 실행합니다.
+- **사이트의 색과 로고:** 고를 수 있는 브랜드 색은 `apps/docs/src/brands.css`, 로고는 `apps/docs/src/Logo.tsx`와 `apps/docs/public/favicon.svg`에 있습니다. Storybook은 같은 `favicon.svg`를 쓰고, 색은 `apps/storybook/.storybook/brand.ts`에서 토큰 원본을 읽습니다.
 - **올리기 전에 내 컴퓨터에서 보기:** `npm run pages:build`를 실행하고 `npx vite preview apps/docs`로 엽니다.
 
 ## 서비스에서 설치하기

@@ -70,8 +70,9 @@ export function ComponentDemo({ name }: { name: string }) {
   if (Simple)
     return (
       <section aria-labelledby="demo">
-        <h2 id="demo">직접 써 보기</h2>
-        <p>실제 컴포넌트입니다. 마우스와 키보드로 써 보세요.</p>
+        <h2 id="demo" className={styles.srOnly}>
+          직접 써 보기
+        </h2>
         <div className={styles.preview}>
           <Simple />
         </div>
@@ -82,9 +83,10 @@ export function ComponentDemo({ name }: { name: string }) {
   const valuesOf = (prop: string) =>
     propsOf(name)?.props.find((item) => item.name === prop)?.values ?? [];
   return (
-    <section aria-labelledby="demo">
-      <h2 id="demo">직접 눌러 보기</h2>
-      <p>실제 컴포넌트입니다. 마우스를 올리거나, 누르거나, Tab 키로 이동해 보세요.</p>
+    <section aria-labelledby="demo" className={styles.demoBox}>
+      <h2 id="demo" className={styles.srOnly}>
+        직접 눌러 보기
+      </h2>
       <div className={styles.scroll} role="region" aria-label="종류와 상태" tabIndex={0}>
         <table className={styles.demo}>
           <thead>

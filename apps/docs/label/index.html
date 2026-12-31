@@ -3,12 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Label · design-source</title>
     <script>
-      // 화면이 밝게 깜빡이지 않도록, 고른 모드를 CSS보다 먼저 붙인다
-      if (localStorage.getItem('ds-docs-theme') === 'dark')
-        document.documentElement.dataset.theme = 'dark';
+      // 화면이 깜빡이지 않도록, 고른 모드와 브랜드 색을 CSS보다 먼저 붙인다. 고르지 않았으면 다크다
+      document.documentElement.dataset.theme =
+        localStorage.getItem('ds-docs-mode') === 'light' ? 'light' : 'dark';
+      const brand = localStorage.getItem('ds-docs-brand');
+      if (brand && brand !== 'sky') document.documentElement.dataset.brand = brand;
     </script>
   </head>
   <body data-page="label">
