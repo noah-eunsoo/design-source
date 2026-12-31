@@ -1,5 +1,16 @@
 # @noah-eunsoo/tokens
 
+## 1.2.0
+
+### Minor Changes
+
+- b63e05b: Checkbox: 켜고 끄는 선택을 추가했습니다. 일부 선택(`indeterminate`)과 오류 · 비활성 상태가 있습니다. 토큰에 작은 표시의 모서리 `--ds-radius-mark`(4px)를 추가했습니다.
+- 022e9a4: Dialog: 화면 위에 띄워 먼저 답하게 하는 창을 추가했습니다. HTML `<dialog>`를 쓰고, 여닫는 상태는 서비스가 `open`과 `onClose`로 정합니다. 토큰에 `--ds-size-dialog-sm`(400px) · `--ds-size-dialog-md`(560px) · `--ds-color-background-backdrop`을 추가했습니다.
+- b5fec6a: Tooltip: 마우스를 올리거나 키보드로 포커스하면 나오는 짧은 설명을 추가했습니다. IconButton을 감싸서 씁니다. 토큰에 `--ds-size-tooltip-max`(240px)를 추가했습니다.
+- 9336dc3: 공통: 코드로 포커스를 옮길 때 라인을 보일지 정하는 `focusWithRing`과, 컴포넌트가 아닌 요소에도 같은 포커스 라인을 쓰는 `focus.css`(선택)를 추가했습니다.
+
+  Button · IconButton: hover 라인을 마우스를 쓰는 기기에만 보이고, `focusWithRing`이 붙이는 속성을 따릅니다. 모양은 같습니다.
+
 ## 1.1.1
 
 ### Patch Changes

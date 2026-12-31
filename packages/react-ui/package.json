@@ -1,6 +1,6 @@
 {
   "name": "@noah-eunsoo/react-ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "design-source의 모든 React 컴포넌트와 테마 (React 18 · 19)",
   "license": "UNLICENSED",
   "type": "module",
@@ -40,7 +40,7 @@
     "build": "tsc --noEmit && node build.mjs"
   },
   "dependencies": {
-    "@noah-eunsoo/tokens": "^1.1.1",
+    "@noah-eunsoo/tokens": "^1.2.0",
     "lucide-react": "^1.74.0"
   },
   "peerDependencies": {
