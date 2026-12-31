@@ -1,0 +1,48 @@
+/*
+ * Tooltip — 명세: components/tooltip/design.md
+ * 의미 토큰 CSS 변수(--ds-*)만 쓴다.
+ */
+
+.root {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+/* 위치(left · top)는 화면 기준이고 Tooltip.tsx 가 넣는다 */
+.tip {
+  position: fixed;
+  inset: auto;
+  display: none;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--ds-size-tooltip-max), 100%);
+  margin: 0;
+  /*
+   * 버튼과의 사이. 여백을 투명한 안쪽 여백으로 두어, 마우스가 버튼에서 툴팁으로 끊기지 않고 넘어간다.
+   * 양옆은 화면 끝에 붙지 않게 한다. 포커스 라인(바깥 4px)과도 겹치지 않는다
+   */
+  padding: var(--ds-spacing-inset-sm);
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text-default);
+}
+.open {
+  display: block;
+}
+
+.bubble {
+  display: block;
+  padding: var(--ds-spacing-inset-xs) var(--ds-spacing-inset-sm);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-color-background-default);
+  font-family: var(--ds-font-body-sm-family);
+  font-size: var(--ds-font-body-sm-size);
+  font-weight: var(--ds-font-body-sm-weight);
+  line-height: var(--ds-font-body-sm-line-height);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

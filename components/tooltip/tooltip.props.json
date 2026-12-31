@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/props.schema.json",
+  "$comment": "Tooltip 속성 데이터. 규칙은 docs/vision.md의 \"props.json 규칙\".",
+  "component": "tooltip",
+  "props": [
+    {
+      "name": "content",
+      "type": "string",
+      "required": true,
+      "default": "메모를 위에 고정해요",
+      "targets": "both",
+      "description": "보여줄 설명(필수). 짧은 글자만 넣는다"
+    },
+    {
+      "name": "placement",
+      "type": "enum",
+      "values": ["top", "bottom"],
+      "default": "top",
+      "targets": "both",
+      "description": "나타나는 쪽. 자리가 없으면 반대쪽에 나타난다"
+    }
+  ]
+}

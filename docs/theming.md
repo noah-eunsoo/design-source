@@ -126,16 +126,17 @@ npm update @noah-eunsoo/react-ui
 
 #### 크기
 
-| 변수                   | 기본값 (참조)                 | 용도                     |
-| ---------------------- | ----------------------------- | ------------------------ |
-| `--ds-size-control-sm` | `var(--ds-spacing-8)` 32px    | 컨트롤 높이: 작게        |
-| `--ds-size-control-md` | `var(--ds-spacing-10)` 40px   | 컨트롤 높이: 기본        |
-| `--ds-size-control-lg` | `var(--ds-spacing-12)` 48px   | 컨트롤 높이: 크게        |
-| `--ds-size-icon-sm`    | `var(--ds-spacing-4)` 16px    | 아이콘 · 스피너          |
-| `--ds-size-icon-md`    | `var(--ds-spacing-5)` 20px    | 아이콘 · 스피너          |
-| `--ds-size-icon-lg`    | `var(--ds-spacing-6)` 24px    | 아이콘 · 스피너          |
-| `--ds-size-dialog-sm`  | `var(--ds-spacing-100)` 400px | Dialog 최대 너비: 확인용 |
-| `--ds-size-dialog-md`  | `var(--ds-spacing-140)` 560px | Dialog 최대 너비: 입력용 |
+| 변수                    | 기본값 (참조)                 | 용도                     |
+| ----------------------- | ----------------------------- | ------------------------ |
+| `--ds-size-control-sm`  | `var(--ds-spacing-8)` 32px    | 컨트롤 높이: 작게        |
+| `--ds-size-control-md`  | `var(--ds-spacing-10)` 40px   | 컨트롤 높이: 기본        |
+| `--ds-size-control-lg`  | `var(--ds-spacing-12)` 48px   | 컨트롤 높이: 크게        |
+| `--ds-size-icon-sm`     | `var(--ds-spacing-4)` 16px    | 아이콘 · 스피너          |
+| `--ds-size-icon-md`     | `var(--ds-spacing-5)` 20px    | 아이콘 · 스피너          |
+| `--ds-size-icon-lg`     | `var(--ds-spacing-6)` 24px    | 아이콘 · 스피너          |
+| `--ds-size-dialog-sm`   | `var(--ds-spacing-100)` 400px | Dialog 최대 너비: 확인용 |
+| `--ds-size-dialog-md`   | `var(--ds-spacing-140)` 560px | Dialog 최대 너비: 입력용 |
+| `--ds-size-tooltip-max` | `var(--ds-spacing-60)` 240px  | Tooltip 최대 너비        |
 
 #### 모서리
 

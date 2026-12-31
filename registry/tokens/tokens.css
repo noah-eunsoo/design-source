@@ -176,6 +176,7 @@
   --ds-size-icon-lg: var(--ds-spacing-6);
   --ds-size-dialog-sm: var(--ds-spacing-100);
   --ds-size-dialog-md: var(--ds-spacing-140);
+  --ds-size-tooltip-max: var(--ds-spacing-60);
   --ds-font-body-sm-size: var(--ds-font-size-sm);
   --ds-font-body-sm-weight: var(--ds-font-weight-regular);
   --ds-font-body-sm-line-height: var(--ds-line-height-normal);

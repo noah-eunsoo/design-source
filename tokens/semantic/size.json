@@ -34,6 +34,12 @@
       "md": {
         "$value": "{spacing.140}"
       }
+    },
+    "tooltip": {
+      "$description": "툴팁의 최대 너비",
+      "max": {
+        "$value": "{spacing.60}"
+      }
     }
   }
 }
