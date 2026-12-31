@@ -711,3 +711,33 @@ export const StateLogic: Story = {
     await expect(of(true, true, true)).toBe('disabled false');
   },
 };
+
+/** 포커스 라인은 배경을 바꾸지 않는다. focusWithRing 이 붙이는 두 속성으로 켜고 끈다 */
+export const Ring: Story = {
+  // 테스트를 돌리는 곳에 따라 마우스 커서가 버튼 위에 있을 수 있다. hover 라인이 섞이지 않게 막는다
+  render: (args) => (
+    <div style={{ pointerEvents: 'none' }}>
+      <Button {...args} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button');
+    const look = () => {
+      const { outlineColor, boxShadow, backgroundColor } = getComputedStyle(button);
+      return { outlineColor, boxShadow, backgroundColor };
+    };
+    const base = look();
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await waitFor(() => expect(look().outlineColor).not.toBe(base.outlineColor));
+    await new Promise((done) => setTimeout(done, 150)); // 전환 0.1초
+    const focused = look();
+    await expect(focused.backgroundColor).toBe(base.backgroundColor);
+    button.setAttribute('data-focus-hidden', 'true');
+    await waitFor(() => expect(look()).toEqual(base));
+    button.removeAttribute('data-focus-hidden');
+    button.blur();
+    button.setAttribute('data-focus-visible', 'true');
+    await waitFor(() => expect(look()).toEqual(focused));
+  },
+};

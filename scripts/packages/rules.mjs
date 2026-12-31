@@ -134,3 +134,41 @@ export function checkFrameworkFree(file, code) {
   }
   return problems;
 }
+
+/**
+ * hover 와 포커스 규칙(docs/guidelines/common.md "hover와 포커스")을 CSS 소스로 검사한다.
+ * file: 저장소 기준 경로, code: 내용
+ */
+export function checkInteraction(file, code) {
+  const problems = [];
+  const css = code.replace(/\/\*[\s\S]*?\*\//g, '');
+  const parents = [];
+  for (const [, head, end, at] of [...css.matchAll(/([^{};]*)([{};])/g)].map((m) => [
+    ...m,
+    m.index + m[0].length,
+  ])) {
+    if (end === '}') parents.pop();
+    if (end !== '{') continue;
+    const selector = head.trim().replace(/\s+/g, ' ');
+    parents.push(selector);
+    if (selector.startsWith('@')) continue;
+    const bad = (why) => problems.push(`${file}: ${why}: ${selector}`);
+    if (
+      /:hover(?![-\w])/.test(selector) &&
+      !parents.some((p) => /^@media .*\(hover: ?hover\) and \(pointer: ?fine\)$/.test(p))
+    )
+      bad(':hover 가 @media (hover: hover) and (pointer: fine) 밖에 있습니다');
+    // 숨기는 용도의 :not(:focus) 와, 라인을 지우기만 하는 규칙은 된다
+    const body = css.slice(at, css.indexOf('}', at)).trim();
+    if (
+      /:focus(?![-\w])/.test(selector.replaceAll(':not(:focus)', '')) &&
+      !/^outline: ?none;?$/.test(body)
+    )
+      bad(':focus 대신 :focus-visible 을 씁니다');
+    if (/:focus-visible(?!:not\(\[data-focus-hidden='true'\]\))/.test(selector))
+      bad(":focus-visible 뒤에 :not([data-focus-hidden='true']) 가 없습니다");
+    if (/:focus-visible/.test(selector) && !selector.includes("[data-focus-visible='true']"))
+      bad("[data-focus-visible='true'] 를 함께 쓰지 않았습니다");
+  }
+  return problems;
+}

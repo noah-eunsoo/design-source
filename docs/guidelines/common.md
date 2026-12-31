@@ -14,6 +14,7 @@
   - 글자를 입력하는 칸은 마우스로 눌러도 라인이 보인다. 어디에 입력하는지 알아야 해서 브라우저가 `:focus-visible`로 판단한다.
 - **hover는 포커스와 같은 라인을 쓴다.** 배경색을 바꾸지 않는다.
 - **hover 스타일은 `@media (hover: hover) and (pointer: fine)` 안에만 쓴다.** 터치 기기는 누른 뒤에도 `:hover`가 남기 때문이다.
+- 이 규칙을 어긴 CSS는 `npm run packages:check`가 찾는다.
 - 컴포넌트 **바깥 4px**에 그린다. 바깥부터 띠 → 선 → 띠 → 컴포넌트. 띠가 있어 배경이 달라도 라인이 보인다. 자리를 차지하지 않아 주변이 밀리지 않는다.
 - **라인이 잘리지 않으려면 컴포넌트 둘레에 4px 여유가 필요하다.** `overflow: hidden` 영역에는 padding을 4px 이상, 컴포넌트 사이에는 간격을 최소 4px 둔다.
 - 모든 컴포넌트가 같은 토큰을 쓴다.
@@ -44,7 +45,7 @@ focusWithRing(element, { showRing: true });
 | 화살표 키로 항목을 옮길 때            | `true`                            |
 | 대화 상자를 여닫을 때 (Dialog가 한다) | 키보드면 `true`, 마우스면 `false` |
 
-- 요소에 `data-focus-visible="true"` 또는 `data-focus-hidden="true"`를 붙이고, 포커스가 떠나면(`blur`) 지운다. Button과 IconButton을 뺀 컴포넌트가 이 두 속성을 따른다. 두 컴포넌트는 다음에 맞춘다.
+- 요소에 `data-focus-visible="true"` 또는 `data-focus-hidden="true"`를 붙이고, 포커스가 떠나면(`blur`) 지운다. 모든 컴포넌트가 이 두 속성을 따른다.
 - 라인을 숨긴 채로 키보드를 누르면 라인이 다시 보인다.
 - 제목처럼 포커스를 받지 못하는 요소에는 `tabindex="-1"`을 붙였다가 함께 지운다. Tab 순서에는 들어가지 않는다.
 - 컴포넌트가 아닌 링크와 버튼에도 같은 라인을 쓰려면 앱 진입점에서 `@noah-eunsoo/react-ui/focus.css`를 불러온다(선택). 우선순위가 0이라 서비스의 스타일을 덮지 않는다.

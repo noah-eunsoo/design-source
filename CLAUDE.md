@@ -161,7 +161,7 @@
 - `npm run dev:docs`: 가이드 사이트 실행 (http://localhost:5180). 문서는 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다
 - `npm run build`: 토큰 생성 + 패키지 빌드(`react-ui` → `react-button`) + Storybook과 가이드 사이트 타입 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
 - `npm run pages:build`: GitHub Pages에 올릴 가이드 사이트(루트)와 Storybook(`/storybook`) 빌드. 결과는 `apps/docs/dist/`
-- `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 빠진 컴포넌트, 문서, 의존성, 토큰 이름)와 코어의 React 금지 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
+- `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 빠진 컴포넌트, 문서, 의존성, 토큰 이름), 코어의 React 금지, hover와 포커스 CSS 규칙 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
 - `npm run figma:variables`: Figma 변수 동기화 코드 생성
 - `npm run figma:components`: 컴포넌트 문서와 props.json → Figma 컴포넌트 · 비교 화면 · "사용 예시" 화면 · Specs(md 원문)를 만드는 코드 생성. 문서를 바꾸면 다시 실행한다([scripts/figma/README.md](scripts/figma/README.md))
 - `npm run changeset:check`: 패키지에 들어가는 내용을 바꿨는데 변경 기록이 없으면 실패. 토큰 이름을 지웠는데 major가 아니어도 실패

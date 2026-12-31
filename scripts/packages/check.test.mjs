@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ESLint } from 'eslint';
 import { ROOT } from './list.mjs';
-import { checkFrameworkFree, checkPackage, externalImports } from './rules.mjs';
+import { checkFrameworkFree, checkInteraction, checkPackage, externalImports } from './rules.mjs';
 
 const docs = Object.fromEntries(
   ['spec.md', 'design.md', 'a11y.md', 'usage.md', 'props.json'].map((f) => [`docs/chip/${f}`, '']),
@@ -193,6 +193,32 @@ test('실패해야 함: 코어와 상태 로직이 React · CSS · 연결부를 
     assert.deepEqual(checkFrameworkFree(file, `import { b } from './reactive';`), []);
   }
   assert.equal(checkFrameworkFree(core, `import { x } from '../react/src/x';`).length, 1);
+});
+
+test('hover와 포커스 규칙을 어긴 CSS를 찾는다', () => {
+  const mouse = '@media (hover: hover) and (pointer: fine)';
+  const ring = ".a:focus-visible:not([data-focus-hidden='true']), .a[data-focus-visible='true']";
+  for (const good of [
+    `${mouse} { .a { color: red; } .a:hover { color: red; } }`,
+    `${ring} { outline-color: red; }`,
+    '.skip:not(:focus) { top: 0; }',
+    ':where(:focus) { outline: none; }',
+    '.a:focus-within { color: red; }',
+    '/* .a:hover {} */ .b { color: red; }',
+  ])
+    assert.deepEqual(checkInteraction('a.css', good), [], good);
+  for (const [bad, why] of [
+    ['.a:hover { color: red; }', ':hover 가'],
+    ['@media (hover: hover) { .a:hover { color: red; } }', ':hover 가'],
+    [`${mouse} { .b { color: red; } } .a:is(:hover, .c) { color: red; }`, ':hover 가'],
+    ['.a:focus { outline: 1px solid; }', ':focus 대신'],
+    [".a:focus-visible, .a[data-focus-visible='true'] { color: red; }", ':focus-visible 뒤에'],
+    [".a:focus-visible:not([data-focus-hidden='true']) { color: red; }", '함께 쓰지'],
+  ]) {
+    const problems = checkInteraction('a.css', bad);
+    assert.equal(problems.length, 1, `${bad}\n${problems.join('\n')}`);
+    assert.ok(problems[0].includes(why), problems[0]);
+  }
 });
 
 test('여러 방식의 import를 찾는다', () => {
