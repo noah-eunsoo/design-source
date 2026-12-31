@@ -1,5 +1,5 @@
 // 토큰 결과물의 내용을 만든다. build.mjs 는 파일로 쓰고, check.mjs 는 커밋된 파일과 비교한다.
-// - registry/tokens/tokens.css : 레지스트리로 배포하는 CSS 변수 (git에 커밋, npm run tokens:check 로 일치 확인).
+// - registry/tokens/tokens.css : CSS 변수의 원본 (git에 커밋, npm run tokens:check 로 일치 확인).
 //   npm 패키지에는 collect.mjs 가 dist/ 로 복사해 넣는다
 // - packages/tokens/dist/tokens.json : 토큰 목록 (npm 패키지와 Storybook이 쓴다, git 제외).
 //   다크에서 값이 정해진 토큰에는 dark: { value, ref } 가 있다

@@ -3,7 +3,7 @@ import { ComponentDocsPage } from './docs/ComponentDocsPage';
 import { withImport } from './docs/code';
 import { propsOf } from './docs/source';
 import { withTheme } from './theme';
-// 레지스트리로 배포하는 파일을 그대로 불러온다: 기본 폰트, 토큰 CSS 변수 (npm run tokens)
+// 토큰 패키지에 들어가는 파일을 그대로 불러온다: 기본 폰트, 토큰 CSS 변수 (npm run tokens)
 import '../../../registry/fonts/fonts.css';
 import '../../../registry/tokens/tokens.css';
 

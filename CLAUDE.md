@@ -33,7 +33,7 @@
 - 이름 규칙은 [docs/naming.md](docs/naming.md)를 따른다. (`color.text.default` → `--ds-color-text-default` → Figma `color/text/default`)
 - **토큰 이름은 약속이다.** CSS 변수 이름(`--ds-*`)은 서비스 테마의 입구다. 이름을 바꾸거나 지우면 **major 버전**이고, 머지 전에 사람에게 확인받는다. 이름은 추가만 자유롭게 한다.
 - 텍스트·배경 조합은 WCAG AA(텍스트 4.5:1, UI 요소 3:1)를 지킨다. Storybook `Foundations/Tokens`에서 확인한다.
-- **`registry/tokens/tokens.css`는 생성 파일이지만 커밋한다.** (레지스트리가 저장소의 파일을 그대로 배포하기 때문. npm 패키지 전환 후에는 CI가 빌드하므로 이 예외를 없앤다) `tokens/`를 바꾸면 `npm run tokens`로 다시 생성해 함께 커밋하고, `npm run tokens:check`로 일치를 확인한다.
+- **`registry/tokens/tokens.css`는 생성 파일이지만 커밋한다.** (PR에서 바뀐 값을 보고, 토큰 이름이 지워졌는지 이전 버전과 비교하기 위해서다. 패키지에는 빌드할 때 복사해 넣는다) `tokens/`를 바꾸면 `npm run tokens`로 다시 생성해 함께 커밋하고, `npm run tokens:check`로 일치를 확인한다.
 - 테마 API(덮어쓸 수 있는 변수)가 바뀌면 [docs/theming.md](docs/theming.md)와 `registry/theme/theme.example.css`를 함께 고친다.
 
 ## 컴포넌트
@@ -69,7 +69,7 @@
 ### 작업 순서
 
 1. **명세:** `props.json` + `spec.md` + `design.md` + `a11y.md` (`usage.md`는 코드 완성 후)
-2. **코드:** React 컴포넌트 + Storybook 스토리 + 동작 테스트 + 배포 설정(전환 전: `registry.json` 항목, 전환 후: 컴포넌트 패키지 + 설치형 항목)
+2. **코드:** React 컴포넌트 + Storybook 스토리 + 동작 테스트 + 배포 설정(컴포넌트 패키지 + `registry.json`의 설치형 항목)
 3. **Figma:** 같은 `props.json`과 `design.md`로 Figma 컴포넌트 생성
 4. **비교:** Storybook과 Figma를 나란히 비교하고 차이를 고친다. 접근성 확인(a11y.md 체크리스트)까지 마치면 md 4종의 frontmatter `status`를 `stable`로 바꾼다. NVDA처럼 지금 환경에서 할 수 없는 항목은 "확인 전"으로 적어 두고 넘어갈 수 있다
 
@@ -82,7 +82,7 @@
 
 - 모양이 정해지지 않은 새 컴포넌트는 디자이너가 Figma에서 먼저 탐색한 뒤 명세로 옮긴다. 이 경우 AI가 먼저 모양을 정하지 않는다.
 
-## 배포 (npm 패키지 + 설치형, 전환 중)
+## 배포 (npm 패키지 + 설치형)
 
 - 저장소는 하나이고, **같은 원본을 두 가지로 포장해** 내보낸다. 구조와 이유는 [docs/vision.md](docs/vision.md) "5. 배포 구조".
 - **기본은 npm 패키지(GitHub Packages, 비공개)다.** 서비스는 그대로 쓰거나 감싸서 쓴다.
@@ -94,7 +94,7 @@
   - **버전 PR을 머지하면 실제로 배포된다.** 배포한 버전은 되돌릴 수 없다고 본다.
   - 빌드와 배포는 CI가 같은 커밋에서 한다. 사람이 패키지 결과물에 손대지 않는다.
 - **비상구는 설치형(shadcn 레지스트리)이다.** 패키지로 해결되지 않는 **비공통 UI**에만 쓴다. 레지스트리는 제거하지 않고 이 역할로 바꾼다.
-  - 메이저 버전별로 고정해서 제공한다. 태그(예: `react-button-v1`)는 그 메이저의 마지막 배포를 가리킨다.
+  - 메이저 버전별로 고정해서 제공한다. 태그(예: `react-button-v1`)는 그 메이저의 마지막 배포를 가리킨다. (태그는 다음 과제. 지금은 `main`의 소스를 복사한다)
   - 연결부 소스는 **빠짐없이** 복사한다(화면 코드, CSS, `*.state.ts`, `*.props.gen.ts`). 코어는 복사하지 않고 npm 패키지를 쓴다.
   - 복사본은 서비스의 `src/design-system/local/`에 두고, 패키지 컴포넌트와 다른 이름을 쓴다(예: `IconButton`).
   - 복사본 파일 머리에 원본 패키지와 버전, 복사한 이유, 관련 이슈를 남긴다.
@@ -104,10 +104,8 @@
   - 기존 컴포넌트에 추가 / 새 컴포넌트로 추가 / 서비스 전용으로 유지 중 무엇으로 할지는 **사람(디자인 시스템 팀)이 결정한다.**
   - 받기로 하면 **복사본을 붙여 넣지 않는다.** 명세 → 코드 → Figma → 비교 순서로 다시 만들고 패키지 버전을 올린다.
   - 서비스는 `npm update`로 새 버전을 받은 뒤 복사본을 지운다. 새 컴포넌트로 추가했다면 `npm install`로 받는다.
-- **설치형으로 전환하는 PR 전까지** 지금의 shadcn 레지스트리 규칙을 유지한다.
-  - 배포 항목은 `registry.json`, 배포 파일은 `registry/`. 설치 위치는 `src/design-system/`.
-  - 서비스가 고치는 파일(테마)은 `*.example.*` 템플릿으로 배포한다. 업데이트는 `update` 항목.
-  - 항목을 추가 · 변경하면 `npm run registry:check`로 확인한다.
+- 설치형 항목은 `registry.json`에 **컴포넌트만** 둔다. 토큰 · 폰트 · 테마 템플릿(`theme.example.css`)은 `@noah-eunsoo/tokens` 패키지로만 준다. 복사하고 이름을 바꾸는 방법은 [docs/copy-install.md](docs/copy-install.md).
+  - 컴포넌트의 소스 파일이나 의존성을 바꾸면 항목도 함께 고친다. 빠지면 `npm run registry:check`가 실패한다.
 - **저장소는 공개, 패키지는 비공개다.** 커밋 · PR · 이슈 · Actions 기록이 모두 공개되므로 토큰, 개인 정보, 내부 주소를 적지 않는다.
 - 가이드 사이트와 Storybook은 패키지를 배포한 뒤 GitHub Pages에 올린다(`pages.yml`). 배포하지 않은 버전을 설명하는 사이트를 먼저 공개하지 않는다.
 
@@ -162,7 +160,7 @@
 - `npm run figma:components`: 컴포넌트 문서와 props.json → Figma 컴포넌트 · 비교 화면 · "사용 예시" 화면 · Specs(md 원문)를 만드는 코드 생성. 문서를 바꾸면 다시 실행한다([scripts/figma/README.md](scripts/figma/README.md))
 - `npm run changeset:check`: 패키지에 들어가는 내용을 바꿨는데 변경 기록이 없으면 실패. 토큰 이름을 지웠는데 major가 아니어도 실패
 - `npm run lint` / `npm run format` / `npm run format:check`: ESLint 검사 / Prettier 포맷 / 포맷 검사
-- `npm run registry:check`: `registry.json` 검사(`shadcn build`, 결과는 `node_modules/.cache/`에 버림)
+- `npm run registry:check`: 설치형 항목 검사(빠진 파일, 설치 위치, 의존성, 일부러 틀린 예시)와 `shadcn build`(결과는 `node_modules/.cache/`에 버림)
 - `npm run check`: 검사 9가지(tokens:check · props:check · build · packages:check · changeset:check · lint · format:check · registry:check · test)를 CI와 같은 순서로 실행
 
 작업을 마치기 전에 `npm run check`가 통과하는지 확인한다. 같은 검사가 PR마다 GitHub Actions(`.github/workflows/ci.yml`)에서 돈다.
