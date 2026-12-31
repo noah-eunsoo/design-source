@@ -81,6 +81,53 @@ export function comparisonOf({ name, values, cell }) {
   const about = '같은 컴포넌트를 라이트와 다크로 둡니다. Storybook의 States와 대조하는 곳입니다.';
   return screen('비교', screenX(1), `${name} 비교`, about, [{ both: grid, stack: true }]);
 }
+/** 입력칸의 상태 표(input · textarea · select의 design.md): [배경, 글자, 테두리, 두께] */
+export const FIELD = {
+  default: ['default', 'subtle', 'border/strong'],
+  hover: ['hover', 'subtle', 'border/strong'],
+  focus: ['default', 'subtle', 'border/strong'],
+  filled: ['default', 'default', 'border/strong'],
+  invalid: ['default', 'default', 'status/danger', 'strong'],
+  readOnly: ['subtle', 'default', 'border/default'],
+  disabled: ['disabled', 'disabled', 'border/disabled'],
+};
+/** 사용 예시: 카드 높이가 많이 달라서 줄을 맞추지 않고 세 열에 번갈아 쌓는다 */
+export function usageScreenOf(name, examples) {
+  const cards = examples.map(([title, shown, code]) =>
+    card(
+      title,
+      [
+        text(title, { s: 'label/lg', c: 'text/default' }),
+        box(
+          {
+            d: 'v',
+            g: 'sm',
+            p: 'lg',
+            w: 'fill',
+            bd: 'border/default',
+            r: 'control',
+            n: '미리보기',
+          },
+          shown,
+        ),
+        text(code, { s: 'body/sm', c: 'text/default', w: 'fill' }),
+      ],
+      { g: 'md' },
+    ),
+  );
+  const about = 'usage.md의 코드 예시를 그린 화면입니다. 설명은 오른쪽의 usage.md 문서에 있습니다.';
+  return screen('사용 예시', screenX(2), `${name} 사용 예시`, about, [
+    box(
+      { d: 'h', g: 'lg', w: 'fill', n: '예시' },
+      [0, 1, 2].map((c) =>
+        box(
+          { d: 'v', g: 'lg', w: 'fill', n: `열 ${c + 1}` },
+          cards.filter((_, i) => i % 3 === c),
+        ),
+      ),
+    ),
+  ]);
+}
 /** Figma에서 실행할 코드에 함께 넣는 함수들. draw는 이것과 자기 인자만 쓴다 */
 export const HELPERS = () =>
   Object.entries({
@@ -98,7 +145,12 @@ export const HELPERS = () =>
     rowKey,
   })
     .map(([n, f]) => `const ${n} = ${f};`)
-    .concat(`const WIDTH = ${WIDTH};`, `${listOf}`, `${comparisonOf}`)
+    .concat(
+      `const WIDTH = ${WIDTH};`,
+      `const FIELD = ${JSON.stringify(FIELD)};`,
+      `${listOf}`,
+      `${comparisonOf}`,
+    )
     .join('\n')
     // 줄바꿈과 들여쓰기만 줄인다(한 번에 보낼 수 있는 글자 수가 정해져 있다)
     .replace(/\n\s*/g, ' ');
@@ -199,54 +251,15 @@ function preview(code) {
   if (file.parseDiagnostics.length) throw usageError('읽을 수 없는 코드', code);
   return file.statements[0].expression.children.flatMap((n) => convert(n, code));
 }
-export function usageOf(id, name) {
-  const cards = codeBlocks(`components/${id}/usage.md`).map(([lang, code, above]) => {
-    const title = code.match(/^(?:\/\/|\/\*) ([^(:*\n]+)/)?.[1].trim() ?? above;
-    const shown =
-      lang === 'tsx'
-        ? preview(code)
-        : [
-            caption(
-              lang === 'bash' ? '터미널 명령이라 화면이 없습니다.' : 'CSS 예시라 화면이 없습니다.',
-            ),
-          ];
-    return card(
-      title,
-      [
-        text(title, { s: 'label/lg', c: 'text/default' }),
-        box(
-          {
-            d: 'v',
-            g: 'sm',
-            p: 'lg',
-            w: 'fill',
-            bg: 'background/default',
-            bd: 'border/default',
-            r: 'control',
-            n: '미리보기',
-          },
-          shown,
-        ),
-        text(code, { s: 'body/sm', c: 'text/default', w: 'fill' }),
-      ],
-      { g: 'md' },
-    );
-  });
-  // 카드 높이가 많이 달라서 줄을 맞추지 않고 세 열에 번갈아 쌓는다
-  const columns = [0, 1, 2].map((c) =>
-    box(
-      { d: 'v', g: 'lg', w: 'fill', n: `열 ${c + 1}` },
-      cards.filter((_, i) => i % 3 === c),
-    ),
-  );
-  return screen(
-    '사용 예시',
-    screenX(2),
-    `${name} 사용 예시`,
-    'usage.md의 코드 예시를 그린 화면입니다. 설명은 오른쪽의 usage.md 문서에 있습니다.',
-    [box({ d: 'h', g: 'lg', w: 'fill', n: '예시' }, columns)],
-  );
-}
+/** 예시마다 [제목, 미리보기, 코드]. 화면은 usageScreenOf가 만든다 */
+export const usageOf = (id) =>
+  codeBlocks(`components/${id}/usage.md`).map(([lang, code, above]) => [
+    code.match(/^(?:\/\/|\/\*) ([^(:*\n]+)/)?.[1].trim() ?? above,
+    lang === 'tsx'
+      ? preview(code)
+      : [caption(`${lang === 'bash' ? '터미널 명령' : 'CSS 예시'}이라 화면이 없습니다.`)],
+    code,
+  ]);
 
 /** 라인: 바깥 띠 → 선 → 안쪽 띠. r은 두르는 것의 모서리 */
 export const ring = (r) => ({ ring: r });

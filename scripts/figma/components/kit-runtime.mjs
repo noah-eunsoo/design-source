@@ -92,7 +92,7 @@ const out = { sets: [], screens: [] }, at = (n) => n.absoluteBoundingBox;
 const make = async ({ PAGE, AFTER, NEED, SETS, SCREENS }) => {
 let pg = figma.root.children.find((p) => p.name === PAGE);
 if (!pg) { pg = figma.createPage(); pg.name = PAGE; const g = figma.root.children.findIndex((p) => p.name === AFTER); if (g >= 0) figma.root.insertChild(g + 1, pg); }
-await pg.loadAsync();
+await figma.setCurrentPageAsync(pg); // 새로 만드는 것은 지금 페이지에 생긴다
 for (const [name, page] of NEED) if (!sets[name]) { const p = figma.root.children.find((x) => x.name === page); await p.loadAsync(); sets[name] = p.children.find((n) => n.name === name && /^COMPONENT/.test(n.type)); }
 for (const S of SETS) {
   refs = [];
@@ -179,7 +179,7 @@ for (const s of SCREENS) {
 for (const J of JOBS) {
   for (const S of J.SETS) S.variants = product(S.values).map((v) => ({ v, tree: DRAW[S.name](v) }));
   // 컴포넌트가 둘이면 목록과 비교를 아래로 이어 놓는다
-  J.SCREENS = [...J.SETS.flatMap((S, i) => [listOf(S), comparisonOf(S)].map((s) => (i ? { ...s, n: s.n + ' · ' + S.name, Y: 1600 * i } : s))), J.USAGE];
+  J.SCREENS = [...J.SETS.flatMap((S, i) => [listOf(S), comparisonOf(S)].map((s) => (i ? { ...s, n: s.n + ' · ' + S.name, Y: 1600 * i } : s))), usageScreenOf(J.PAGE, J.USAGE)];
   await make(J); await check(J);
 }
 return { ...out, ok, bad: bad.length, first: bad.slice(0, 8) };

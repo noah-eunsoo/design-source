@@ -144,9 +144,15 @@ const pageOf = { Button: 'Button', IconButton: 'IconButton' };
 for (const { page, sets } of KITS) for (const { name } of sets) pageOf[name] = page;
 const job = ({ id, page, sets }) => {
   const i = KITS.findIndex((k) => k.id === id);
-  const usage = usageOf(id, page);
+  const usage = usageOf(id);
   const names = sets.map(({ name }) => name);
-  const used = [...new Set(buttons(usage).flatMap(({ ic, m }) => (ic ? [] : [m ?? 'Button'])))];
+  const used = [
+    ...new Set(
+      usage
+        .flatMap(([, shown]) => shown.flatMap(buttons))
+        .flatMap(({ ic, m }) => (ic ? [] : [m ?? 'Button'])),
+    ),
+  ];
   return {
     PAGE: page,
     AFTER: i ? KITS[i - 1].page : 'IconButton',
@@ -159,7 +165,7 @@ const job = ({ id, page, sets }) => {
       cell,
       row,
     })),
-    USAGE: compact(usage),
+    USAGE: usage,
   };
 };
 const COLORS = Object.keys(COLOR.Light)
@@ -171,7 +177,10 @@ const group = (list) => {
   const draws = list.flatMap((k) => k.sets.map(({ name, draw }) => `${name}: ${draw}`));
   files[`7-${list.map((k) => k.id).join('+')}.js`] = [
     { JOBS: list.map(job), COLORS },
-    `${HELPERS()}\nconst DRAW = { ${draws.join(',\n').replace(/\n\s*/g, ' ')} };\n${KIT}`,
+    `${HELPERS()}\nconst DRAW = { ${draws
+      .join(',\n')
+      .replace(/ *\/\/ .*$/gm, '')
+      .replace(/\n\s*/g, ' ')} };\n${KIT}`,
   ];
 };
 for (const k of KITS) group([k]);

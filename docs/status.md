@@ -2,7 +2,7 @@
 
 > 2026-12-31 기준. 2026-11-19에 멈췄던 작업을 다시 시작했다.
 
-**첫 한 바퀴를 마쳤다.** 패키지 배포부터 pilot에서 써 보기, 역기여, 새 버전 배포, 복사본 삭제까지 이어졌다. **다음 차례:** 발표(2027-01-04). 그다음은 아래 "다음 과제"와 아코디언이다.
+**첫 한 바퀴를 마쳤다.** 패키지 배포부터 pilot에서 써 보기, 역기여, 새 버전 배포, 복사본 삭제까지 이어졌다. **지금:** 컴포넌트를 더하고 있다. 이어서 1.2.0 배포, pilot에서 써 보기, 사이트 디자인 정리를 한다. 발표는 2027-01-04다.
 
 ## 전체 일정 (2026-12-30 결정)
 
@@ -17,6 +17,9 @@
 - [x] 설치형 전환과 IconButton 제작
 - [x] 역기여: 이슈 → 검토 → 원본에 IconButton 반영 → 버전 올려 배포
 - [x] pilot을 새 버전으로 바꾸고 복사본 삭제
+- [ ] 컴포넌트 추가: Label → Input → Textarea → Checkbox → Radio → Select → Accordion → Dialog → Tooltip
+- [ ] 1.2.0 배포, pilot에서 패키지와 개별 설치로 써 보기
+- [ ] 가이드 사이트와 Storybook 디자인 정리
 - [ ] 발표 (Figma)
 
 **지킬 것:** 컴포넌트 md는 Figma, Storybook, 가이드 사이트가 함께 쓰는 원본이다. 한 곳만을 위한 사본을 만들지 않는다. 저장소 이름, 계정명, Figma 파일 주소는 스크립트에 새로 고정해 넣지 않는다. 꼭 필요하면 설정 한 곳에 모으고 [moving.md](moving.md)에 적는다.
@@ -37,6 +40,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 | Figma         | 변수(Light · Dark), 텍스트 스타일 9개, Button 84개, IconButton 84개, 같은 틀로 정리한 화면(목록 · 비교 · 사용 예시 · 공통), 문서(Specs) 9개                        |
 | Button        | 4단계(명세 → 코드 → Figma → 비교)와 디자인 수정을 마침. 문서는 `review`. 스크린리더 확인은 "다음 과제"로 미룸                                                      |
 | IconButton    | 4단계를 마침. Button과 색 · 라인이 같은지 테스트로 비교. 문서는 `review`(스크린리더 확인 전)                                                                       |
+| Label         | 4단계를 마침. 문서는 `review`(스크린리더 확인 전)                                                                                                                  |
 | Storybook     | md 문서, 실시간 코드, 전체 예시를 보여주는 공용 Docs 페이지 완료. 설치 안내는 패키지가 기본                                                                        |
 | 가이드 사이트 | 시작하기 · 테마 · 공통 규칙 · Button · IconButton · 기여하기. md 원본을 그대로 보여주고 실제 컴포넌트를 넣음. https://noah-eunsoo.github.io/design-source/ 에 공개 |
 | pilot         | 패키지의 Button과 IconButton만 사용. 복사본 없음                                                                                                                   |
@@ -154,6 +158,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 | 비활성 두 가지             | `disabled`는 포커스를 받지 않는다. `aria-disabled`는 포커스를 받고, 클릭을 막고, `onDisabledClick`으로 이유를 안내한다                                                        |
 | 다크 모드                  | `data-theme="dark"`를 붙였을 때만 켠다. 기기 설정은 서비스가 원할 때 따르게 한다([theming.md](theming.md#다크-모드)). 배경은 회색 대신 짙은 남색                              |
 | Figma의 다크 모드          | 버튼은 하나만 두고 프레임의 변수 모드(Light · Dark)로 바꾼다. 다크용 컴포넌트를 따로 만들지 않는다                                                                            |
+| Label과 입력칸             | 따로 만든다. 묶은 TextField는 만들지 않는다                                                                                                                                   |
 | IconButton                 | Button에 넣지 않고 새 컴포넌트로 추가. 이름 속성은 `label`(필수). 상태가 바뀌면 아이콘과 이름을 함께 바꾼다([이슈 #7](https://github.com/noah-eunsoo/design-source/issues/7)) |
 | Button과 IconButton의 코드 | 두 벌로 둔다. 폴더 하나만 복사해도 동작해야 하기 때문이다. 색과 라인이 어긋나면 테스트(`SameAsButton`)가 실패한다                                                             |
 | 전환                       | 색은 누를 때 0.2초, 뗄 때 즉시. 라인은 0.1초. 동작 줄이기 설정에서는 끈다. 모든 컴포넌트가 따른다([common.md](guidelines/common.md#모션))                                     |
