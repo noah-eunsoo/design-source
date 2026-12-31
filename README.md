@@ -15,7 +15,7 @@ npm install @noah-eunsoo/react-ui
 - **브랜드 색 입히기:** [docs/theming.md](docs/theming.md)
 - **컴포넌트 사용법:** [Button](components/button/usage.md), [IconButton](components/icon-button/usage.md), [Label](components/label/usage.md), [Input](components/input/usage.md), [Textarea](components/textarea/usage.md), [Checkbox](components/checkbox/usage.md), [Radio](components/radio/usage.md), [Select](components/select/usage.md), [Accordion](components/accordion/usage.md), [Dialog](components/dialog/usage.md), [Tooltip](components/tooltip/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-ui/docs/`에도 있습니다.
 - **가이드 사이트로 보기:** https://noah-eunsoo.github.io/design-source/ (Storybook: https://noah-eunsoo.github.io/design-source/storybook/)
-- **패키지로 해결되지 않는 UI가 있을 때:** [설치형 복사](docs/copy-install.md)
+- **컴포넌트를 복사해 서비스에 맞게 바꾸거나 새로 만들 때:** [개별 설치](docs/copy-install.md)
 - **서비스에서 만든 변형을 원본에 넣자고 제안할 때:** [기여하기](docs/contributing.md)
 
 ## 폴더 구조
@@ -48,7 +48,7 @@ design-source/
 │   ├── status.md          # 진행 상황, 할 일, 결정한 것
 │   ├── guidelines/        # 모든 컴포넌트의 공통 규칙 (common.md · development.md · publishing.md)
 │   ├── getting-started.md # 서비스에서 설치하고 첫 버튼 띄우기
-│   ├── copy-install.md    # 설치형 복사로 새 컴포넌트 만들기
+│   ├── copy-install.md    # 개별 설치로 다른 이름의 컴포넌트 만들기
 │   ├── contributing.md    # 서비스의 변형을 원본에 넣는 과정 (단계, 담당, 결정 기준)
 │   ├── theming.md         # 테마 API (서비스 색 입히기)
 │   ├── naming.md          # 토큰 이름 규칙 (토큰 경로 · CSS 변수 · Figma 변수)
@@ -118,7 +118,8 @@ npm install
    - `components/<name>/react/src/index.ts`가 있으면 `@noah-eunsoo/react-ui`에 자동으로 들어간다. 패키지를 따로 만들지 않는다. 새 npm 의존성은 `packages/react-ui/package.json`에 적는다.
    - 코드는 `components/<name>/react/src/`, 스토리와 테스트는 `components/<name>/react/stories/`에 둔다.
    - 스토리는 [docs/templates/component.stories.tsx](docs/templates/component.stories.tsx)로 시작한다. `tags: ['autodocs']`와 `parameters.dsComponent`만 있으면 **Docs 페이지**(머리말 · Playground와 실시간 코드 · md 문서 6종 · 전체 예시)가 자동으로 만들어진다.
-   - 동작 테스트는 `<Name>.test.stories.tsx`(사이드바 `Components/<Name>/Tests`)에 play 함수로 쓴다.
+   - 보여 주는 예시는 `<Name>.examples.stories.tsx`에 둔다. 복사할 코드는 화면에 그린 컴포넌트에서 만든다.
+   - 동작 테스트는 `<Name>.test.stories.tsx`(`Components/<Name>/Tests`, 메뉴에서는 숨김)에 play 함수로 쓴다.
 4. Figma: 같은 `props.json`과 `design.md`로 Figma 컴포넌트를 만든다.
 5. 비교: Storybook과 Figma를 나란히 놓고 차이를 고친다. 접근성 확인(a11y.md 체크리스트)까지 마치면 md 6종의 frontmatter `status`를 `stable`로 바꾼다. NVDA처럼 지금 환경에서 할 수 없는 항목은 "확인 전"으로 적어 두고 넘어갈 수 있다(Docs 머리말 배지).
 

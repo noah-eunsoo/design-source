@@ -19,7 +19,7 @@ const options = (
 const meta = {
   title: 'Components/Select/Tests',
   component: Select,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { children: options, onChange: fn() },
 } satisfies Meta<typeof Select>;
 

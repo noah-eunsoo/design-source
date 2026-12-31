@@ -18,17 +18,3 @@ type Story = StoryObj<typeof meta>;
 
 /** 모든 prop을 Controls로 조작한다. */
 export const Playground: Story = {};
-
-/** size 3종과 필수 표시. Figma와 나란히 볼 화면 */
-export const States: Story = {
-  render: (args) => (
-    <div style={{ display: 'grid', gap: 'var(--ds-spacing-gap-lg)' }}>
-      {labelSizes.map((size) => (
-        <div key={size} style={{ display: 'flex', gap: 'var(--ds-spacing-gap-xl)' }}>
-          <Label {...args} size={size} />
-          <Label {...args} size={size} required />
-        </div>
-      ))}
-    </div>
-  ),
-};

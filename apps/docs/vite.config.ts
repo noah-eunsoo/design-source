@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { readFeatures } from './src/readFeatures';
 import { PAGES, headingsOf, linksOf, resolveLink, visible } from './src/site';
 
 const ROOT = join(import.meta.dirname, '../..');
@@ -25,6 +26,7 @@ function checkLinks(): Plugin {
             : [`${file}: 없는 제목 ${href}`];
         }),
       );
+      readFeatures(read('docs/features.md')); // 원고의 구조가 화면과 맞지 않으면 여기서 멈춘다
       if (problems.length) this.error(`깨진 링크\n${problems.join('\n')}`);
     },
   };

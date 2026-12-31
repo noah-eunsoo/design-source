@@ -270,7 +270,7 @@ npm update @noah-eunsoo/react-ui
 - hover · 누름 · 포커스 · aria-disabled는 `data-ds-state`에 없습니다. CSS의 `:hover` · `:active` · `:focus-visible` · `[aria-disabled='true']`로 고릅니다. `loading`도 `aria-disabled`를 쓰므로 `:not([aria-busy='true'])`를 붙여 구분합니다.
 - IconButton은 `data-ds`가 `icon-button`이라 `[data-ds='button']` 규칙이 적용되지 않습니다. 둘을 함께 바꾸려면 `:is([data-ds='button'], [data-ds='icon-button'])`로 고릅니다.
 - `className`은 바깥 여백처럼 **놓는 자리**를 정할 때 씁니다.
-- 설치형으로 복사해 만든 컴포넌트는 `data-ds-local`을 쓰므로 위 규칙이 적용되지 않습니다. `[data-ds-local='toggle-button']`처럼 따로 고릅니다.
+- 개별 설치로 복사해 만든 컴포넌트는 `data-ds-local`을 쓰므로 위 규칙이 적용되지 않습니다. `[data-ds-local='toggle-button']`처럼 따로 고릅니다.
 
 ## 다크 모드
 

@@ -10,7 +10,7 @@ import { getInputState } from '../src/input.state';
 const meta = {
   title: 'Components/Input/Tests',
   component: Input,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { onChange: fn() },
 } satisfies Meta<typeof Input>;
 

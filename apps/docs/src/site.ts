@@ -1,6 +1,8 @@
 // 사이트의 페이지 목록과 md 다루기. 화면(React)과 빌드의 링크 검사(vite.config.ts)가 함께 쓴다.
 // 문서는 저장소의 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다.
 
+import { FOUNDATIONS, type FoundationId } from '../../storybook/src/foundations/pages';
+
 /** 컴포넌트의 분류. 메뉴, 목록, Storybook 사이드바가 이 순서를 쓴다 */
 export const GROUPS = ['버튼', '입력', '보여주기'] as const;
 type Group = (typeof GROUPS)[number];
@@ -14,8 +16,10 @@ export type Page = {
   title: string;
   path: string;
   files: string[];
-  section: 'home' | 'guide' | 'rules' | 'components';
+  section: 'home' | 'guide' | 'foundations' | 'rules' | 'components';
   component?: string;
+  /** 파운데이션(색, 글자 등) 페이지면 그 이름 */
+  foundation?: FoundationId;
   group?: Group;
 };
 
@@ -42,12 +46,18 @@ const page = (id: string, title: string, section: Page['section'], files: string
 /** 페이지를 더하려면 여기에 적고, 같은 이름의 폴더에 index.html 을 둔다 */
 export const PAGES: Page[] = [
   { ...page('home', '소개', 'home', []), path: '' },
+  page('features', '특징', 'home', ['docs/features.md']), // 카드와 그림으로 그린다 (Features.tsx)
   page('start', '시작하기', 'guide', ['docs/getting-started.md']),
+  page('copy-install', '개별 설치', 'guide', ['docs/copy-install.md']),
   page('theme', '테마', 'guide', ['docs/theming.md']),
   page('contribute', '기여하기', 'guide', ['docs/contributing.md']),
   page('common', '공통 규칙', 'rules', ['docs/guidelines/common.md']),
   page('development', '개발 규칙', 'rules', ['docs/guidelines/development.md']),
   page('publishing', '퍼블리싱 규칙', 'rules', ['docs/guidelines/publishing.md']),
+  ...FOUNDATIONS.map(({ id, title }) => ({
+    ...page(id, title, 'foundations', []),
+    foundation: id,
+  })),
   page('components', '모든 컴포넌트', 'components', []),
   componentPage('button', 'Button', '버튼'),
   componentPage('icon-button', 'IconButton', '버튼'),

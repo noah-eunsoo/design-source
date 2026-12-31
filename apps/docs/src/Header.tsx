@@ -4,6 +4,7 @@ import {
   Code,
   Component,
   GitBranch,
+  Lightbulb,
   Menu,
   Moon,
   Palette,
@@ -11,6 +12,7 @@ import {
   PenTool,
   Rocket,
   Sun,
+  SwatchBook,
   X,
 } from 'lucide-react';
 import { IconButton, Tooltip } from '@noah-eunsoo/react-ui';
@@ -22,7 +24,9 @@ import styles from './docs.module.css';
 
 /** 위쪽 메뉴: [아이콘, 이름, 주소, 지금 페이지가 여기에 속하는지] */
 const MENU = [
-  [Rocket, '시작하기', 'start/', (page: Page) => page.id === 'start'],
+  [Lightbulb, '특징', 'features/', (page: Page) => page.id === 'features'],
+  [Rocket, '시작하기', 'start/', (page: Page) => ['start', 'copy-install'].includes(page.id)],
+  [SwatchBook, '파운데이션', 'colors/', (page: Page) => page.section === 'foundations'],
   [Component, '컴포넌트', 'components/', (page: Page) => page.section === 'components'],
   [Palette, '테마', 'theme/', (page: Page) => page.id === 'theme'],
   [BookOpen, '규칙', 'common/', (page: Page) => page.section === 'rules'],
@@ -87,7 +91,7 @@ export function Header({ page, root, figma }: { page: Page; root: string; figma?
       <div className={styles.bar}>
         <a className={styles.brand} href={root}>
           <Logo size={30} />
-          design-source
+          Design Source
         </a>
         <nav className={styles.menu} aria-label="주요 메뉴">
           {main}

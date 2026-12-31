@@ -10,7 +10,7 @@
 ## 저장소의 성격
 
 - design-source는 **테마 적용이 쉬운 디자인 시스템**이다. 서비스는 npm 패키지로 설치해 **브랜드 색만 입혀** 쓰고, 모든 서비스가 같은 동작 · 접근성 · 품질을 유지한다. **우선순위는 통일성이다.**
-- **통일성 원칙:** 서비스는 컴포넌트 코드를 보고, 가져다 쓰고, 감싸서 확장할 수 있지만 **컴포넌트 자체를 고치는 것은 이 저장소에서만** 한다. 패키지로 해결되지 않는 비공통 UI만 설치형으로 복사해 다른 이름의 새 컴포넌트를 만든다("배포" 참고).
+- **통일성 원칙:** 서비스는 컴포넌트 코드를 보고, 가져다 쓰고, 감싸서 확장할 수 있지만 **컴포넌트 자체를 고치는 것은 이 저장소에서만** 한다. 패키지로 해결되지 않으면 설치형으로 복사해 다른 이름의 컴포넌트를 만든다("배포" 참고).
 - 테마 API는 [docs/theming.md](docs/theming.md)에 있다. 서비스는 `theme.css`에서 CSS 변수를 덮어써 브랜드를 입힌다.
 - 이 프로젝트는 "AI가 코딩하는 시대에 사람은 무엇을 결정하는가"를 확인하는 실험이기도 하다. **사람은 결정, AI는 실행 · 검증한다:** AI는 계획을 먼저 보여주고, 확인을 받은 뒤 실행 · 검사하고 결과를 보여준다. 판단이 필요한 설계 결정은 진행 전에 묻는다.
 
@@ -34,6 +34,7 @@
 - 이름 규칙은 [docs/naming.md](docs/naming.md)를 따른다. (`color.text.default` → `--ds-color-text-default` → Figma `color/text/default`)
 - **토큰 이름은 약속이다.** CSS 변수 이름(`--ds-*`)은 서비스 테마의 입구다. 이름을 바꾸거나 지우면 **major 버전**이고, 머지 전에 사람에게 확인받는다. 이름은 추가만 자유롭게 한다.
 - 텍스트·배경 조합은 WCAG AA(텍스트 4.5:1, UI 요소 3:1)를 지킨다. Storybook `Foundations/Tokens`에서 확인한다.
+- 파운데이션(Foundations)의 순서 · 이름 · 묶음은 `apps/storybook/src/foundations/pages.ts` 한 곳에 둔다. Storybook, 가이드 사이트의 "파운데이션", Figma `Foundations` 페이지가 함께 쓴다.
 - **`registry/tokens/tokens.css`는 생성 파일이지만 커밋한다.** (PR에서 바뀐 값을 보고, 토큰 이름이 지워졌는지 이전 버전과 비교하기 위해서다. 패키지에는 빌드할 때 복사해 넣는다) `tokens/`를 바꾸면 `npm run tokens`로 다시 생성해 함께 커밋하고, `npm run tokens:check`로 일치를 확인한다.
 - 테마 API(덮어쓸 수 있는 변수)가 바뀌면 [docs/theming.md](docs/theming.md)와 `registry/theme/theme.example.css`를 함께 고친다.
 
@@ -83,7 +84,9 @@
 
 - md 6종은 Storybook Docs 페이지에 **그대로** 표시된다(`apps/storybook/.storybook/docs/ComponentDocsPage.tsx`). Storybook용 문서를 따로 쓰지 않는다. md를 고치면 Docs도 바뀐다.
 - 스토리 파일은 [docs/templates/component.stories.tsx](docs/templates/component.stories.tsx)로 시작한다: `tags: ['autodocs']`, `parameters.dsComponent: '<name>'`, 첫 번째 스토리는 `Playground`.
-- 스토리와 테스트는 `components/<이름>/react/stories/`에 둔다(패키지에 넣지 않음). 동작 테스트는 `<Name>.test.stories.tsx`(`Components/<Name>/Tests`, `tags: ['!autodocs']`).
+- **조절하는 화면과 보여 주는 화면을 나눈다.** `<Name>.stories.tsx`에는 `Playground`만 두고(탭: Controls · Actions · Code), 보여 주기만 하는 스토리는 `<Name>.examples.stories.tsx`(`Components/<Name>/예시`, 탭: Code)에 둔다.
+- **Code 탭의 코드는 복사하면 그대로 쓸 수 있어야 한다.** Playground의 코드는 Controls의 값으로 자동으로 만든다. 예시의 코드는 **화면에 그린 컴포넌트에서 만든다**(`parameters.dsScreen`, 묶음 제목은 `data-code`). 상태를 기억하거나 배치까지 보여야 하는 예시만 `parameters.dsCode`에 직접 적는다. `npm run code:check`가 타입과, 화면의 컴포넌트가 코드에 모두 있는지를 검사한다.
+- 스토리와 테스트는 `components/<이름>/react/stories/`에 둔다(패키지에 넣지 않음). 동작 테스트는 `<Name>.test.stories.tsx`(`Components/<Name>/Tests`, `tags: ['!autodocs', 'tests']`). 메뉴에는 숨겨져 있고, 검색 칸 옆 필터에서 `tests`를 켜면 보인다.
 - Figma 링크는 md frontmatter의 `figma`에 넣는다(Docs 머리말에 표시).
 
 - 모양이 정해지지 않은 새 컴포넌트는 디자이너가 Figma에서 먼저 탐색한 뒤 명세로 옮긴다. 이 경우 AI가 먼저 모양을 정하지 않는다.
@@ -102,7 +105,8 @@
   - **버전:** Changesets. 1.0.0에서 시작한다. 바뀐 패키지만 버전이 오른다. `react-ui`는 모든 컴포넌트가 같은 번호를 쓰므로, 변경 기록은 컴포넌트 이름으로 시작한다. 패키지를 바꾸는 PR에는 AI가 변경 기록(changeset)을 함께 쓴다. 쓰는 법과 배포 흐름은 [docs/releasing.md](docs/releasing.md)(토큰 · data 속성 이름 변경 · 삭제는 major).
   - **버전 PR을 머지하면 실제로 배포된다.** 배포한 버전은 되돌릴 수 없다고 본다.
   - 빌드와 배포는 CI가 같은 커밋에서 한다. 사람이 패키지 결과물에 손대지 않는다.
-- **비상구는 설치형(shadcn 레지스트리)이다.** 패키지로 해결되지 않는 **비공통 UI**에만 쓴다. 레지스트리는 제거하지 않고 이 역할로 바꾼다.
+- **비상구는 설치형(shadcn 레지스트리)이다.** 서비스용 문서에서는 **"개별 설치"**라고 쓴다. 패키지를 쓰면서 한 컴포넌트를 서비스에 맞게 커스텀할 때, 서비스 전용 컴포넌트를 새로 만들 때, 기여할 변형을 써 볼 때 쓴다.
+  - **서비스에서만 쓸 것이라도 이슈를 먼저 만든다.** 왜 복사했는지 디자인 시스템 팀이 알아야 한다.
   - 메이저 버전별로 고정해서 제공한다. 태그(예: `react-ui-v1`)는 그 메이저의 마지막 배포를 가리킨다. (태그는 다음 과제. 지금은 `main`의 소스를 복사한다)
   - 연결부 소스는 **빠짐없이** 복사한다(화면 코드, CSS, `*.state.ts`, `*.props.gen.ts`). 코어가 있으면 함께 복사한다.
   - 복사본은 서비스의 `src/design-system/local/`에 두고, 패키지 컴포넌트와 다른 이름을 쓴다(예: `ToggleButton`).
@@ -162,11 +166,13 @@
 - `npm run test`: Storybook 스토리를 테스트로 라이트 · 다크로 한 번씩 실행(play 함수 + axe 접근성 검사). 로컬은 설치된 Google Chrome, CI는 Playwright Chromium
 - `npm run dev`: 토큰 생성 후 Storybook 실행 (http://localhost:6006)
 - `npm run dev:docs`: 가이드 사이트 실행 (http://localhost:5180). 문서는 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다
-- `npm run build`: 토큰 생성 + 패키지 빌드(`react-ui` → `react-button`) + Storybook과 가이드 사이트 타입 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
+- `npm run build`: 토큰 생성 + 패키지 빌드(`react-ui` → `react-button`) + Storybook과 가이드 사이트 타입 검사 + Code 탭의 코드 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
+- `npm run code:check`: Storybook의 Code 탭에 나오는 코드를 서비스처럼 패키지를 불러와 타입 검사. 예시는 화면에 있는 컴포넌트와 개수도 비교한다. `npm run build`에 들어 있다
 - `npm run pages:build`: GitHub Pages에 올릴 가이드 사이트(루트)와 Storybook(`/storybook`) 빌드. 결과는 `apps/docs/dist/`
 - `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 빠진 컴포넌트, 문서, 의존성, 토큰 이름), 코어의 React 금지, hover와 포커스 CSS 규칙 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
 - `npm run figma:variables`: Figma 변수 동기화 코드 생성
 - `npm run figma:components`: 컴포넌트 문서와 props.json → Figma 컴포넌트 · 비교 화면 · "사용 예시" 화면 · Specs(md 원문)를 만드는 코드 생성. 문서를 바꾸면 다시 실행한다([scripts/figma/README.md](scripts/figma/README.md))
+- `npm run figma:foundations`: 토큰 → Figma `Foundations` 페이지를 만드는 코드 생성. `tokens/`나 `docs/icons.md`를 바꾸면 다시 실행한다
 - `npm run changeset:check`: 패키지에 들어가는 내용을 바꿨는데 변경 기록이 없으면 실패. 토큰 이름을 지웠는데 major가 아니어도 실패
 - `npm run lint` / `npm run format` / `npm run format:check`: ESLint 검사 / Prettier 포맷 / 포맷 검사
 - `npm run registry:check`: 설치형 항목 검사(빠진 파일, 설치 위치, 의존성, 일부러 틀린 예시)와 `shadcn build`(결과는 `node_modules/.cache/`에 버림)

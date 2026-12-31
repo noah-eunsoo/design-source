@@ -9,19 +9,24 @@ import {
   purposeOf,
   type DocKind,
 } from '../../storybook/.storybook/docs/source';
+import { FoundationPage } from '../../storybook/src/foundations/Foundations';
+import { FOUNDATIONS } from '../../storybook/src/foundations/pages';
+import { BRANDS, brandOverrides, currentBrand } from './brands';
 import { ComponentDemo } from './ComponentDemo';
 import { ComponentList } from './ComponentList';
 import { Doc } from './Doc';
+import { Features } from './Features';
 import { Header } from './Header';
 import { Home } from './Home';
 import { Logo } from './Logo';
 import { SideNav } from './SideNav';
-import { headingsOf, plain, prefixOf, storybookUrl, visible, type Page } from './site';
+import { headingsOf, plain, prefixOf, slug, storybookUrl, visible, type Page } from './site';
 import styles from './docs.module.css';
 
 const sources = import.meta.glob<string>(
   [
     '../../../docs/getting-started.md',
+    '../../../docs/copy-install.md',
     '../../../docs/theming.md',
     '../../../docs/contributing.md',
     '../../../docs/guidelines/*.md',
@@ -85,17 +90,43 @@ function ComponentIntro({ page, name, root }: { page: Page; name: string; root: 
   );
 }
 
+/** 첫 화면에서 다른 색을 골랐으면, 보이는 값이 기본값이 아니라고 알린다 */
+function ColorNote({ root }: { root: string }) {
+  const name = BRANDS.find(([id]) => id === currentBrand() && id !== 'sky')?.[1];
+  return (
+    <p>
+      {name ? `지금은 첫 화면에서 고른 ${name} 색이 적용된 값입니다. ` : null}
+      서비스의 색으로 바꾸는 방법은 <a href={`${root}theme/`}>테마</a>에 있습니다.
+    </p>
+  );
+}
+
+/** 토큰으로 만들지 않은 규칙은 값 대신 문서로 안내한다 */
+function ShapeNote({ root }: { root: string }) {
+  const rules = `${root}common/`;
+  return (
+    <p>
+      <a href={`${rules}#그림자`}>그림자</a>, <a href={`${rules}#쌓임-순서`}>쌓임 순서(z-index)</a>,{' '}
+      <a href={`${rules}#모션`}>모션</a>은 토큰 없이 공통 규칙으로 정합니다.
+    </p>
+  );
+}
+
 export function App({ page }: { page: Page }) {
   const root = page.path ? '../' : './';
   const hash = useHash();
-  const docs = page.files.map((file) => ({ file, md: sourceOf(file), prefix: prefixOf(file) }));
+  const files = page.section === 'home' ? [] : page.files;
+  const docs = files.map((file) => ({ file, md: sourceOf(file), prefix: prefixOf(file) }));
   // 문서가 여러 개면 탭으로 하나씩 보여준다. 탭은 주소(#usage-…)로 고르므로 링크로 바로 열 수 있다
   const doc = docs.find(({ prefix }) => prefix && hash.split('-')[0] === prefix) ?? docs[0];
   const toc = doc
     ? headingsOf(doc.md)
         .filter(({ level }) => level === 2)
         .map(({ text, id }) => ({ text, id: [doc.prefix, id].filter(Boolean).join('-') }))
-    : [];
+    : (FOUNDATIONS.find(({ id }) => id === page.foundation)?.sections ?? []).map((text) => ({
+        text,
+        id: slug(text),
+      }));
 
   return (
     <div className={styles.page}>
@@ -103,7 +134,9 @@ export function App({ page }: { page: Page }) {
         본문으로 건너뛰기
       </a>
       <Header page={page} root={root} figma={libraryFigma} />
-      {page.section === 'home' ? (
+      {page.id === 'features' ? (
+        <Features />
+      ) : page.section === 'home' ? (
         <Home root={root} />
       ) : (
         <div className={styles.layout}>
@@ -126,6 +159,16 @@ export function App({ page }: { page: Page }) {
                   ))}
                 </nav>
               </>
+            ) : null}
+            {page.foundation ? (
+              <FoundationPage
+                id={page.foundation}
+                slug={slug}
+                overrides={brandOverrides(currentBrand())}
+              >
+                {page.foundation === 'colors' ? <ColorNote root={root} /> : null}
+                {page.foundation === 'shape' ? <ShapeNote root={root} /> : null}
+              </FoundationPage>
             ) : null}
             {page.id === 'components' ? (
               <>
@@ -152,7 +195,7 @@ export function App({ page }: { page: Page }) {
       )}
       <footer className={styles.footer}>
         <Logo size={20} />
-        design-source
+        Design Source
         <span>
           {UI_PACKAGE.name} {UI_PACKAGE.version}
         </span>

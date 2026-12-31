@@ -10,7 +10,7 @@ import { getCheckboxState } from '../src/checkbox.state';
 const meta = {
   title: 'Components/Checkbox/Tests',
   component: Checkbox,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { label: '약관에 동의합니다', onChange: fn() },
 } satisfies Meta<typeof Checkbox>;
 

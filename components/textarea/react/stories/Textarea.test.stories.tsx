@@ -10,7 +10,7 @@ import { getTextareaState } from '../src/textarea.state';
 const meta = {
   title: 'Components/Textarea/Tests',
   component: Textarea,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { onChange: fn() },
 } satisfies Meta<typeof Textarea>;
 

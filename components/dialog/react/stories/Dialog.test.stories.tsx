@@ -10,7 +10,7 @@ import { focusWithRing } from '../src/focus-with-ring';
 const meta = {
   title: 'Components/Dialog/Tests',
   component: Dialog,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { title: '삭제할까요?', children: '되돌릴 수 없어요', onClose: fn() },
 } satisfies Meta<typeof Dialog>;
 

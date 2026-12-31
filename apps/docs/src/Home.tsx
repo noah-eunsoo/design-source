@@ -1,4 +1,4 @@
-import { BookOpen, Layers, Palette } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers, Palette } from 'lucide-react';
 import { INSTALL_COMMAND } from '../../storybook/.storybook/docs/source';
 import { ComponentList } from './ComponentList';
 import { CopyButton } from './CopyButton';
@@ -8,7 +8,11 @@ import { PAGES } from './site';
 import styles from './docs.module.css';
 
 const FEATURES = [
-  [Layers, '하나의 원본', '토큰, 속성, 문서에서 Figma와 React 코드를 만듭니다.'],
+  [
+    Layers,
+    '하나의 원본',
+    '타입과 CSS 변수는 원본에서 생성하고, React 코드는 AI가 명세를 읽고 작성합니다.',
+  ],
   [Palette, '쉬운 테마', 'CSS 변수만 바꾸면 라이트와 다크에 함께 적용됩니다.'],
   [
     BookOpen,
@@ -50,6 +54,10 @@ export function Home({ root }: { root: string }) {
           </li>
         ))}
       </ul>
+      <a className={styles.more} href={`${root}features/`}>
+        특징 보기
+        <ArrowRight aria-hidden="true" />
+      </a>
       <section className={styles.section}>
         <h2>색을 고르면 바로 바뀝니다</h2>
         <p>버튼뿐 아니라 이 사이트의 배경과 로고도 함께 바뀝니다.</p>

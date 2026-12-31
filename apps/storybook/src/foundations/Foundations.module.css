@@ -1,0 +1,216 @@
+/* 파운데이션 화면. Storybook과 가이드 사이트가 함께 쓴다(배포하지 않음). 의미 토큰을 쓴다 */
+.page :is(ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page :is(li, .about) > p,
+.page :is(li, dl) span {
+  margin: 0;
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-body-sm-size);
+}
+.page i {
+  display: block;
+  box-sizing: border-box;
+}
+.page h3 {
+  margin: var(--ds-spacing-gap-xl) 0 var(--ds-spacing-gap-md);
+}
+
+/* 누르면 복사하는 이름. 코드로 쓰는 이름이라 고정폭 글꼴 */
+.copy {
+  max-width: 100%;
+  padding: var(--ds-spacing-inset-xs);
+  margin-inline-start: calc(var(--ds-spacing-inset-xs) * -1);
+  border: 0;
+  border-radius: var(--ds-radius-mark);
+  background: none;
+  color: var(--ds-color-text-default);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: var(--ds-font-body-sm-size);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover {
+    background: var(--ds-color-background-hover);
+  }
+}
+:is(.copy, .scroll):is(
+  :focus-visible:not([data-focus-hidden='true']),
+  [data-focus-visible='true']
+) {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+  outline-offset: var(--ds-border-width-focus-offset);
+}
+.toast {
+  position: fixed;
+  inset: auto 0 var(--ds-spacing-layout-sm);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.toast span {
+  max-width: 90%;
+  padding: var(--ds-spacing-inset-sm) var(--ds-spacing-inset-lg);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-background-default);
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-body-sm-size);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+.page .table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-font-body-sm-size);
+}
+.table :is(th, td) {
+  padding: var(--ds-spacing-inset-sm) var(--ds-spacing-inset-md);
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  text-align: start;
+  white-space: nowrap;
+}
+.table th {
+  color: var(--ds-color-text-subtle);
+}
+.pair {
+  display: inline-block;
+  margin-inline-end: var(--ds-spacing-gap-sm);
+  padding: var(--ds-spacing-inset-xs) var(--ds-spacing-inset-sm);
+  border: var(--ds-border-width-strong) solid transparent;
+  border-radius: var(--ds-radius-mark);
+}
+
+/* ── 색 ── */
+.page .colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--ds-spacing-layout-xl) * 3.75), 1fr));
+  gap: var(--ds-spacing-gap-lg);
+}
+.colors li {
+  overflow: hidden;
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-container);
+  background: var(--ds-color-background-default);
+}
+.halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.halves span {
+  padding: var(--ds-spacing-inset-md);
+}
+.halves i {
+  height: var(--ds-size-control-lg);
+  border: var(--ds-border-width-default) solid;
+  border-radius: var(--ds-radius-control);
+}
+.about {
+  padding: var(--ds-spacing-inset-sm) var(--ds-spacing-inset-md) var(--ds-spacing-inset-md);
+  border-top: var(--ds-border-width-default) solid var(--ds-color-border-default);
+}
+.about dl {
+  margin-top: var(--ds-spacing-gap-sm);
+  font-size: var(--ds-font-label-sm-size);
+}
+.about dl div {
+  display: flex;
+  gap: var(--ds-spacing-gap-sm);
+}
+.about dt {
+  color: var(--ds-color-text-subtle);
+}
+.page .palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--ds-spacing-layout-xl) * 2.5), 1fr));
+  gap: var(--ds-spacing-gap-md);
+}
+.palette li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.palette i {
+  width: 100%;
+  height: var(--ds-size-control-md);
+  margin-bottom: var(--ds-spacing-gap-xs);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-control);
+}
+
+/* ── 글자 ── */
+.types li {
+  padding: var(--ds-spacing-inset-lg) 0;
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-default);
+}
+.page .types li > p {
+  margin-bottom: var(--ds-spacing-gap-xs);
+  color: var(--ds-color-text-default);
+}
+
+/* ── 간격과 크기 ── */
+.barCell {
+  width: 100%;
+}
+.bar {
+  height: var(--ds-size-icon-sm);
+  background: var(--ds-color-primary);
+}
+
+/* ── 모서리와 테두리 · 아이콘 ── */
+.page :is(.shapes, .icons) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--ds-spacing-layout-xl) * 3), 1fr));
+  gap: var(--ds-spacing-gap-lg);
+}
+:is(.shapes, .icons) li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-spacing-gap-xs);
+  padding: var(--ds-spacing-inset-lg);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-container);
+  background: var(--ds-color-background-default);
+}
+.shapes i {
+  width: calc(var(--ds-spacing-layout-xl) * 1.5);
+  height: var(--ds-spacing-layout-xl);
+  margin-bottom: var(--ds-spacing-gap-sm);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-strong);
+  background: var(--ds-color-background-hover);
+}
+.icons svg {
+  width: var(--ds-size-icon-lg);
+  height: var(--ds-size-icon-lg);
+  margin-bottom: var(--ds-spacing-gap-sm);
+}
+
+/* Storybook에서만: 화면 여백과 제목. 가이드 사이트는 문서와 같은 제목 모양을 쓴다 */
+.standalone {
+  padding: var(--ds-spacing-layout-sm);
+  font-family: var(--ds-font-body-md-family);
+  font-size: var(--ds-font-body-md-size);
+  line-height: var(--ds-font-body-md-line-height);
+}
+.standalone :is(h1, h2, h3) {
+  line-height: var(--ds-font-heading-lg-line-height);
+}
+.standalone h1 {
+  margin: 0;
+  font-size: var(--ds-font-heading-lg-size);
+}
+.standalone h2 {
+  margin: var(--ds-spacing-layout-lg) 0 var(--ds-spacing-gap-lg);
+  font-size: var(--ds-font-heading-md-size);
+}
+.standalone h3 {
+  font-size: var(--ds-font-heading-sm-size);
+}
