@@ -135,7 +135,12 @@ export const StateLogic: Story = {
 
 /** 포커스 라인은 배경을 바꾸지 않는다. focusWithRing 이 붙이는 두 속성으로 켜고 끈다 */
 export const Ring: Story = {
-  render: () => <Select aria-label="칸" />,
+  // 테스트를 돌리는 곳에 따라 마우스 커서가 칸 위에 있을 수 있다. hover 라인이 섞이지 않게 막는다
+  render: () => (
+    <div style={{ pointerEvents: 'none' }}>
+      <Select aria-label="칸" />
+    </div>
+  ),
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole('combobox', { name: '칸' });
     const look = () => {

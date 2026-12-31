@@ -174,7 +174,8 @@ export const FocusWithRing: Story = {
 
 /** 닫기 버튼도 두 속성을 따른다 */
 export const CloseRing: Story = {
-  args: { open: true },
+  // 마우스 커서가 버튼 위에 있어도 hover 라인이 섞이지 않게 막는다
+  args: { open: true, style: { pointerEvents: 'none' } },
   play: async ({ canvas }) => {
     const close = canvas.getByRole('button', { name: '닫기' });
     const line = () => getComputedStyle(close).outlineColor;
