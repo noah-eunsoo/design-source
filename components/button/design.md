@@ -71,7 +71,7 @@ status: review # draft | review | stable | deprecated
 | ------------- | --------------------------- | -------------------------- | ----------------------------- | ---------------------------------------------- |
 | 기본          | `color.primary`             | `color.text.on-primary`    | `color.primary` (배경과 같음) | —                                              |
 | hover         | (기본과 같음)               | (기본과 같음)              | (기본과 같음)                 | `focus-ring`                                   |
-| pressed       | `color.primary-pressed`     | `color.text.on-pressed`    | `color.primary-pressed`       | —                                              |
+| pressed       | `color.primary-pressed`     | `color.text.on-pressed`    | `color.primary-pressed`       | `focus-ring`                                   |
 | focus         | (기본과 같음)               | (기본과 같음)              | (기본과 같음)                 | `focus-ring`                                   |
 | disabled      | `color.background.disabled` | `color.text.disabled`      | `color.background.disabled`   | —                                              |
 | aria-disabled | `color.background.disabled` | `color.text.aria-disabled` | `color.background.disabled`   | focus이면 `focus-ring`                         |
@@ -83,7 +83,7 @@ status: review # draft | review | stable | deprecated
 | ------------- | --------------------------- | -------------------------- | -------------------------- | ---------------------------------------------- |
 | 기본          | `color.background.default`  | `color.text.default`       | `color.border.strong`      | —                                              |
 | hover         | (기본과 같음)               | (기본과 같음)              | (기본과 같음)              | `focus-ring`                                   |
-| pressed       | `color.background.pressed`  | `color.text.on-pressed`    | `color.background.pressed` | —                                              |
+| pressed       | `color.background.pressed`  | `color.text.on-pressed`    | `color.background.pressed` | `focus-ring`                                   |
 | focus         | (기본과 같음)               | (기본과 같음)              | (기본과 같음)              | `focus-ring`                                   |
 | disabled      | `color.background.disabled` | `color.text.disabled`      | `color.border.disabled`    | —                                              |
 | aria-disabled | `color.background.disabled` | `color.text.aria-disabled` | `color.border.disabled`    | focus이면 `focus-ring`                         |
@@ -95,7 +95,7 @@ status: review # draft | review | stable | deprecated
 | ------------- | -------------------------- | -------------------------- | -------------------------- | ---------------------------------------------- |
 | 기본          | 없음 (투명)                | `color.text.default`       | 없음 (투명)                | —                                              |
 | hover         | (기본과 같음)              | (기본과 같음)              | (기본과 같음)              | `focus-ring`                                   |
-| pressed       | `color.background.pressed` | `color.text.on-pressed`    | `color.background.pressed` | —                                              |
+| pressed       | `color.background.pressed` | `color.text.on-pressed`    | `color.background.pressed` | `focus-ring`                                   |
 | focus         | (기본과 같음)              | (기본과 같음)              | (기본과 같음)              | `focus-ring`                                   |
 | disabled      | 없음                       | `color.text.disabled`      | 없음                       | —                                              |
 | aria-disabled | 없음                       | `color.text.aria-disabled` | 없음                       | focus이면 `focus-ring`                         |
@@ -109,7 +109,7 @@ status: review # draft | review | stable | deprecated
 | ------------- | --------------------------- | -------------------------- | --------------------------- | ---------------------------------------------- |
 | 기본          | `color.danger`              | `color.text.on-danger`     | `color.danger`              | —                                              |
 | hover         | (기본과 같음)               | (기본과 같음)              | (기본과 같음)               | `focus-ring`                                   |
-| pressed       | `color.danger-pressed`      | `color.text.on-danger`     | `color.danger-pressed`      | —                                              |
+| pressed       | `color.danger-pressed`      | `color.text.on-danger`     | `color.danger-pressed`      | `focus-ring`                                   |
 | focus         | (기본과 같음)               | (기본과 같음)              | (기본과 같음)               | `focus-ring`                                   |
 | disabled      | `color.background.disabled` | `color.text.disabled`      | `color.background.disabled` | —                                              |
 | aria-disabled | `color.background.disabled` | `color.text.aria-disabled` | `color.background.disabled` | focus이면 `focus-ring`                         |

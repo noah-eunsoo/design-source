@@ -2,7 +2,7 @@
 // Button과 IconButton은 button.mjs · icon-button.mjs의 방법을 그대로 쓴다.
 //
 // 그림의 표시는 tree.mjs와 같고, 컴포넌트 안에서만 쓰는 것이 더 있다:
-// px · py 좌우 · 위아래 여백 · pt · pb 위 · 아래 여백이 다를 때 · up 위아래로 뒤집은 아이콘 · bw 테두리 두께(bd와 함께) · z 아이콘 크기(변수 이름 또는 숫자) · ring 라인(r: 모서리) · op 투명도
+// px · py 좌우 · 위아래 여백 · pt · pb 위 · 아래 여백이 다를 때 · up 위아래로 뒤집은 아이콘 · bw 테두리 두께(bd와 함께) · bl 테두리가 자리를 차지함(코드가 border로 그린 상자. 그림자로 그린 입력칸은 넣지 않음) · z 아이콘 크기(변수 이름 또는 숫자) · ring 라인(r: 모서리) · op 투명도
 // t 글자를 바꾸는 속성 이름 · v 보이기를 켜고 끄는 속성 이름 · hh 높이 변수(size/…) · ww 너비 변수
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';

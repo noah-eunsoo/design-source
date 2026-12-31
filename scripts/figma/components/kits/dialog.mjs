@@ -10,6 +10,7 @@ const draw = ({ size }) => {
       ww: `dialog/${size}`,
       bg: 'background/default',
       bd: 'border/default',
+      bl: true,
       r: 'container',
     },
     [
