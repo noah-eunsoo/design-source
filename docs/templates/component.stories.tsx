@@ -27,6 +27,8 @@ type Story = StoryObj<typeof meta>;
 /** 첫 번째 스토리 = Playground (Controls · 코드 예시의 대상). 이름과 순서를 바꾸지 않는다. */
 export const Playground: Story = {};
 
-// 그 밖의 보기 스토리: Variants · Sizes · States (props.json 의 enum 별로)
+// 보여 주기만 하는 스토리(Variants · Sizes · States)는 <Name>.examples.stories.tsx 에 둔다:
+//   title: 'Components/__Name__/예시', tags: ['!autodocs']
+//   스토리마다 parameters: { dsCode: '<__Name__ … />' } 에 복사할 코드를 적는다 (npm run code:check 가 검사)
 // 동작 테스트는 <Name>.test.stories.tsx 에 둔다:
-//   title: 'Components/__Name__/Tests', tags: ['!autodocs'], 스토리마다 play 함수
+//   title: 'Components/__Name__/Tests', tags: ['!autodocs', 'tests'], 스토리마다 play 함수

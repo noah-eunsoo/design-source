@@ -3,8 +3,8 @@
 // - Figma 전용 state enum = 열. 같은 이름의 boolean prop이 있으면 그 prop을 켜고(disabled · aria-disabled · loading),
 //   나머지는 pseudo-states 클래스로 화면에 고정한다(hover · pressed · focus).
 import { useState, type ComponentType } from 'react';
-import { Source } from '@storybook/addon-docs/blocks';
-import { importsFor, jsxOf } from './code';
+import { Code } from './DocsContainer';
+import { jsxOf, withImports } from './code';
 import type { PropSpec } from './source';
 import styles from './docs.module.css';
 
@@ -68,8 +68,11 @@ export function AllExamples({ name, component: Component, props, baseArgs, state
     const note = PSEUDO_NOTE[state]
       ? `// ${state}: ${PSEUDO_NOTE[state]} — CSS 상태라 코드는 기본과 같다\n`
       : '';
-    const jsx = jsxOf(name, cell.args, props);
-    return `${importsFor(name, jsx)}\n\n${note}${jsx}`;
+    // 이벤트는 예시를 위한 빈 함수라 표의 코드에서는 뺀다
+    const args = Object.fromEntries(
+      Object.entries(cell.args).filter(([, value]) => typeof value !== 'function'),
+    );
+    return withImports(note + jsxOf(name, args, props));
   };
 
   return (
@@ -127,7 +130,7 @@ export function AllExamples({ name, component: Component, props, baseArgs, state
           {selected && (tableProp ? selected.args[tableProp.name] === table : true) ? (
             <div className={styles.codePanel}>
               <p className={styles.codeTitle}>{selected.title}</p>
-              <Source code={codeOf(selected)} language="tsx" />
+              <Code code={codeOf(selected)} language="tsx" />
             </div>
           ) : null}
         </section>

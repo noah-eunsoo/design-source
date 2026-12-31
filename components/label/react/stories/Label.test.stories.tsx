@@ -8,7 +8,7 @@ import { Label } from '../src/Label';
 const meta = {
   title: 'Components/Label/Tests',
   component: Label,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { label: '이메일', htmlFor: 'field' },
 } satisfies Meta<typeof Label>;
 

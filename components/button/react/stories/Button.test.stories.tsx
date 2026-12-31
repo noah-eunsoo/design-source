@@ -12,7 +12,7 @@ import { buttonSizes, buttonVariants } from '../src/button.props.gen';
 const meta = {
   title: 'Components/Button/Tests',
   component: Button,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: {
     label: '저장',
     onClick: fn(),

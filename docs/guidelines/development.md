@@ -15,17 +15,18 @@
 
 ## 파일 구조
 
-| 파일                                    | 맡는 일                                    | 직접 고치나                 |
-| --------------------------------------- | ------------------------------------------ | --------------------------- |
-| `<이름>.props.json`                     | 속성의 이름 · 값 · 기본값 · 설명           | 예. 고친 뒤 `npm run props` |
-| `react/src/<이름>.props.gen.ts`         | 위 데이터로 만든 타입, 값 목록, 기본값     | **아니오**                  |
-| `react/src/<이름>.state.ts`             | 상태 계산. 계산할 것이 있을 때만 둔다      | 예                          |
-| `core/index.ts`                         | 상태를 **기억하는** 컴포넌트의 상태와 동작 | 예                          |
-| `react/src/<Name>.tsx`                  | 화면. 상태를 요소와 속성에 잇는다          | 예                          |
-| `react/src/<Name>.module.css`           | 모양                                       | 예                          |
-| `react/src/index.ts`                    | 밖으로 내보내는 것                         | 예                          |
-| `react/stories/<Name>.stories.tsx`      | 문서에 보이는 예시                         | 예                          |
-| `react/stories/<Name>.test.stories.tsx` | 동작 테스트. 문서에는 보이지 않는다        | 예                          |
+| 파일                                        | 맡는 일                                    | 직접 고치나                 |
+| ------------------------------------------- | ------------------------------------------ | --------------------------- |
+| `<이름>.props.json`                         | 속성의 이름 · 값 · 기본값 · 설명           | 예. 고친 뒤 `npm run props` |
+| `react/src/<이름>.props.gen.ts`             | 위 데이터로 만든 타입, 값 목록, 기본값     | **아니오**                  |
+| `react/src/<이름>.state.ts`                 | 상태 계산. 계산할 것이 있을 때만 둔다      | 예                          |
+| `core/index.ts`                             | 상태를 **기억하는** 컴포넌트의 상태와 동작 | 예                          |
+| `react/src/<Name>.tsx`                      | 화면. 상태를 요소와 속성에 잇는다          | 예                          |
+| `react/src/<Name>.module.css`               | 모양                                       | 예                          |
+| `react/src/index.ts`                        | 밖으로 내보내는 것                         | 예                          |
+| `react/stories/<Name>.stories.tsx`          | Playground. 값을 바꿔 보는 화면            | 예                          |
+| `react/stories/<Name>.examples.stories.tsx` | 보여 주는 예시와 복사할 코드               | 예                          |
+| `react/stories/<Name>.test.stories.tsx`     | 동작 테스트. 문서에는 보이지 않는다        | 예                          |
 
 ### 폴더 밖의 파일을 불러오지 않는다
 

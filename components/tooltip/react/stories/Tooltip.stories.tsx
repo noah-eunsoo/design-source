@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useEffect, useRef } from 'react';
 import { QuestionMark } from 'lucide-react';
 import { IconButton } from '../../../icon-button/react/src/index';
 import { Tooltip } from '../src/Tooltip';
@@ -27,21 +26,3 @@ type Story = StoryObj<typeof meta>;
 
 /** 마우스를 올리거나 Tab으로 포커스한다. 모든 prop을 Controls로 조작한다. */
 export const Playground: Story = {};
-
-/** 나타난 모습. Figma와 나란히 볼 화면. 마우스를 올린 것처럼 이벤트를 보내 연다 */
-function Shown(props: React.ComponentProps<typeof Tooltip>) {
-  const box = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    box.current?.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
-  }, []);
-  return <Tooltip {...props} ref={box} />;
-}
-export const States: Story = {
-  render: (args) => (
-    <div style={{ display: 'grid', gap: 'calc(var(--ds-spacing-layout-xl) * 2)' }}>
-      {tooltipPlacements.map((placement) => (
-        <Shown key={placement} {...args} placement={placement} />
-      ))}
-    </div>
-  ),
-};

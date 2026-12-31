@@ -23,7 +23,7 @@ const items = (
 const meta = {
   title: 'Components/Accordion/Tests',
   component: Accordion,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { children: items, onOpenChange: fn() },
 } satisfies Meta<typeof Accordion>;
 

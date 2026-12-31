@@ -9,7 +9,7 @@ import { Tooltip } from '../src/Tooltip';
 const meta = {
   title: 'Components/Tooltip/Tests',
   component: Tooltip,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { content: '위에 고정해요', children: <button>고정</button> },
 } satisfies Meta<typeof Tooltip>;
 

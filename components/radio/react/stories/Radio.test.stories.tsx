@@ -10,7 +10,7 @@ import { getRadioState } from '../src/radio.state';
 const meta = {
   title: 'Components/Radio/Tests',
   component: Radio,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: { label: '최신순', onChange: fn() },
 } satisfies Meta<typeof Radio>;
 

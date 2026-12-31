@@ -3,12 +3,13 @@
 // 컴포넌트 스토리 파일에서 이것만 지정하면 된다:
 //   tags: ['autodocs'], parameters: { dsComponent: '<name>' }
 //   첫 번째 스토리 = Playground (Controls 대상)
-//   표로 펼칠 수 없는 컴포넌트는 parameters.dsExamples: 'story'(두 번째 스토리를 보여줌) 또는 'playground'(안내만)
+//   표로 펼칠 수 없는 컴포넌트는 parameters.dsExamples: 대신 보여 줄 컴포넌트 또는 'playground'(안내만)
 // 나머지(설치 명령, Figma 링크, 상태, md 문서, 전체 예시)는 components/<name>/ 의 파일에서 읽는다.
 import type { ComponentType } from 'react';
-import { Controls, Markdown, Primary, Source, Story, useOf } from '@storybook/addon-docs/blocks';
+import { Controls, Markdown, Primary, useOf } from '@storybook/addon-docs/blocks';
 import { pascal } from './code';
 import { AllExamples } from './AllExamples';
+import { Code } from './DocsContainer';
 import {
   DOC_KINDS,
   DOC_TITLES,
@@ -53,6 +54,10 @@ export function ComponentDocsPage() {
   // 첫 번째 스토리(Playground)가 Controls · 코드 예시의 대상
   const playground = Object.values(csfFile.stories)[0]?.moduleExport;
   const component = preparedMeta.component as ComponentType<Record<string, unknown>> | undefined;
+  const Examples =
+    typeof preparedMeta.parameters.dsExamples === 'function'
+      ? (preparedMeta.parameters.dsExamples as ComponentType)
+      : undefined;
 
   return (
     <div className={styles.page}>
@@ -78,7 +83,7 @@ export function ComponentDocsPage() {
           </a>
         </div>
         <h2 id="install">설치</h2>
-        <Source code={INSTALL_COMMAND} language="bash" />
+        <Code code={INSTALL_COMMAND} language="bash" />
         <p className={styles.note}>
           버전 {UI_PACKAGE.version} (모든 컴포넌트가 같은 버전) · 함께 설치됨:{' '}
           {Object.keys(UI_PACKAGE.dependencies).join(', ')} · React{' '}
@@ -97,7 +102,7 @@ export function ComponentDocsPage() {
       <h2 id="playground">Playground</h2>
       <Primary />
       <Controls of={playground} />
-      <Source of={playground} />
+      <Code of={playground} />
 
       {/* ── md 문서 (components/<name>/*.md 를 그대로) ───────────────── */}
       {DOC_KINDS.map((kind) =>
@@ -117,8 +122,8 @@ export function ComponentDocsPage() {
       <h2 id="all-examples">전체 예시</h2>
       {preparedMeta.parameters.dsExamples === 'playground' ? (
         <p>눌러서 여는 컴포넌트라 표로 펼치지 않습니다. 위의 Playground에서 확인하세요.</p>
-      ) : preparedMeta.parameters.dsExamples === 'story' ? (
-        <Story of={Object.values(csfFile.stories)[1]?.moduleExport} />
+      ) : Examples ? (
+        <Examples />
       ) : component && spec ? (
         <AllExamples
           name={name}

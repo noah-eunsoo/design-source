@@ -74,6 +74,11 @@
   border-top: var(--ds-border-width-default) solid var(--ds-color-border-default);
 }
 
+/* Storybook 다크의 줄무늬는 링크와 대비가 모자라다 */
+.page table tr:nth-of-type(2n) {
+  background: var(--ds-color-background-subtle);
+}
+
 .mdSource {
   margin: 0;
   color: var(--ds-color-text-subtle);

@@ -191,7 +191,7 @@ export function App({ page }: { page: Page }) {
       )}
       <footer className={styles.footer}>
         <Logo size={20} />
-        design-source
+        Design Source
         <span>
           {UI_PACKAGE.name} {UI_PACKAGE.version}
         </span>

@@ -84,7 +84,9 @@
 
 - md 6종은 Storybook Docs 페이지에 **그대로** 표시된다(`apps/storybook/.storybook/docs/ComponentDocsPage.tsx`). Storybook용 문서를 따로 쓰지 않는다. md를 고치면 Docs도 바뀐다.
 - 스토리 파일은 [docs/templates/component.stories.tsx](docs/templates/component.stories.tsx)로 시작한다: `tags: ['autodocs']`, `parameters.dsComponent: '<name>'`, 첫 번째 스토리는 `Playground`.
-- 스토리와 테스트는 `components/<이름>/react/stories/`에 둔다(패키지에 넣지 않음). 동작 테스트는 `<Name>.test.stories.tsx`(`Components/<Name>/Tests`, `tags: ['!autodocs']`).
+- **조절하는 화면과 보여 주는 화면을 나눈다.** `<Name>.stories.tsx`에는 `Playground`만 두고(탭: Controls · Actions · Code), 보여 주기만 하는 스토리는 `<Name>.examples.stories.tsx`(`Components/<Name>/예시`, 탭: Code)에 둔다.
+- **Code 탭의 코드는 복사하면 그대로 쓸 수 있어야 한다.** Playground의 코드는 Controls의 값으로 자동으로 만든다. 예시마다 `parameters.dsCode`에 배치용 코드를 뺀 코드를 적는다. `npm run code:check`가 타입을 검사한다.
+- 스토리와 테스트는 `components/<이름>/react/stories/`에 둔다(패키지에 넣지 않음). 동작 테스트는 `<Name>.test.stories.tsx`(`Components/<Name>/Tests`, `tags: ['!autodocs', 'tests']`). 메뉴에는 숨겨져 있고, 검색 칸 옆 필터에서 `tests`를 켜면 보인다.
 - Figma 링크는 md frontmatter의 `figma`에 넣는다(Docs 머리말에 표시).
 
 - 모양이 정해지지 않은 새 컴포넌트는 디자이너가 Figma에서 먼저 탐색한 뒤 명세로 옮긴다. 이 경우 AI가 먼저 모양을 정하지 않는다.
@@ -164,7 +166,8 @@
 - `npm run test`: Storybook 스토리를 테스트로 라이트 · 다크로 한 번씩 실행(play 함수 + axe 접근성 검사). 로컬은 설치된 Google Chrome, CI는 Playwright Chromium
 - `npm run dev`: 토큰 생성 후 Storybook 실행 (http://localhost:6006)
 - `npm run dev:docs`: 가이드 사이트 실행 (http://localhost:5180). 문서는 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다
-- `npm run build`: 토큰 생성 + 패키지 빌드(`react-ui` → `react-button`) + Storybook과 가이드 사이트 타입 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
+- `npm run build`: 토큰 생성 + 패키지 빌드(`react-ui` → `react-button`) + Storybook과 가이드 사이트 타입 검사 + Code 탭의 코드 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
+- `npm run code:check`: Storybook의 Code 탭에 나오는 코드를 서비스처럼 패키지를 불러와 타입 검사. `npm run build`에 들어 있다
 - `npm run pages:build`: GitHub Pages에 올릴 가이드 사이트(루트)와 Storybook(`/storybook`) 빌드. 결과는 `apps/docs/dist/`
 - `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 빠진 컴포넌트, 문서, 의존성, 토큰 이름), 코어의 React 금지, hover와 포커스 CSS 규칙 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
 - `npm run figma:variables`: Figma 변수 동기화 코드 생성

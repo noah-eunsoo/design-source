@@ -14,7 +14,7 @@ import { iconButtonSizes, iconButtonVariants } from '../src/icon-button.props.ge
 const meta = {
   title: 'Components/IconButton/Tests',
   component: IconButton,
-  tags: ['!autodocs'],
+  tags: ['!autodocs', 'tests'],
   args: {
     icon: <Plus />,
     label: '추가',

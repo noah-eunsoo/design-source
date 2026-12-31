@@ -89,7 +89,7 @@ export function Header({ page, root, figma }: { page: Page; root: string; figma?
       <div className={styles.bar}>
         <a className={styles.brand} href={root}>
           <Logo size={30} />
-          design-source
+          Design Source
         </a>
         <nav className={styles.menu} aria-label="주요 메뉴">
           {main}

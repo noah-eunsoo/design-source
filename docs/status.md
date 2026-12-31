@@ -22,6 +22,7 @@
 - [ ] 개발 · 퍼블리싱 문서를 더해 1.2.1 배포
 - [x] 가이드 사이트와 Storybook 디자인 정리 (1.2.1을 배포할 때 함께 공개)
 - [x] 파운데이션(색 · 글자 · 간격 · 모서리 · 아이콘)를 Storybook · 가이드 사이트 · Figma에 같은 순서로 넣기
+- [x] Storybook 정리: 라이트 · 다크 테마, 조절하는 화면(Playground)과 보여 주는 화면(예시) 나누기, 복사할 코드가 나오는 Code 탭
 - [ ] 발표 (Figma)
 
 **지킬 것:** 컴포넌트 md는 Figma, Storybook, 가이드 사이트가 함께 쓰는 원본이다. 한 곳만을 위한 사본을 만들지 않는다. 저장소 이름, 계정명, Figma 파일 주소는 스크립트에 새로 고정해 넣지 않는다. 꼭 필요하면 설정 한 곳에 모으고 [moving.md](moving.md)에 적는다.
@@ -43,7 +44,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 | Button                                                                              | 4단계(명세 → 코드 → Figma → 비교)와 디자인 수정을 마침. 문서는 `review`. 스크린리더 확인은 "다음 과제"로 미룸                                                                                                                              |
 | IconButton                                                                          | 4단계를 마침. Button과 색 · 라인이 같은지 테스트로 비교. 문서는 `review`(스크린리더 확인 전)                                                                                                                                               |
 | Label · Input · Textarea · Checkbox · Radio · Select · Accordion · Dialog · Tooltip | 4단계를 마침. 문서는 `review`(스크린리더 확인 전)                                                                                                                                                                                          |
-| Storybook                                                                           | md 문서, 실시간 코드, 전체 예시를 보여주는 공용 Docs 페이지 완료. 설치 안내는 패키지가 기본                                                                                                                                                |
+| Storybook                                                                           | md 문서, 실시간 코드, 전체 예시를 보여주는 공용 Docs 페이지 완료. 화면마다 복사할 코드(Code 탭)와 그 코드의 타입 검사. 설치 안내는 패키지가 기본                                                                                           |
 | 가이드 사이트                                                                       | 첫 화면(소개 · 설치 · 색 바꿔 보기 · 컴포넌트 목록)과 시작하기 · 개별 설치 · 파운데이션 5개 · 테마 · 규칙 · 컴포넌트 11개 · 기여하기. md 원본을 그대로 보여주고 실제 컴포넌트를 넣음. https://noah-eunsoo.github.io/design-source/ 에 공개 |
 | pilot                                                                               | 패키지의 Button과 IconButton만 사용. 복사본 없음                                                                                                                                                                                           |
 | 자동 검사                                                                           | PR마다 9가지 검사 실행                                                                                                                                                                                                                     |
