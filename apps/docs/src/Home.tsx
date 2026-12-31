@@ -8,7 +8,11 @@ import { PAGES } from './site';
 import styles from './docs.module.css';
 
 const FEATURES = [
-  [Layers, '하나의 원본', '토큰, 속성, 문서에서 Figma와 React 코드를 만듭니다.'],
+  [
+    Layers,
+    '하나의 원본',
+    '타입과 CSS 변수는 원본에서 생성하고, React 코드는 AI가 명세를 읽고 작성합니다.',
+  ],
   [Palette, '쉬운 테마', 'CSS 변수만 바꾸면 라이트와 다크에 함께 적용됩니다.'],
   [
     BookOpen,
