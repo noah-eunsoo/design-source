@@ -1,6 +1,6 @@
 {
   "name": "@noah-eunsoo/react-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "design-source의 모든 React 컴포넌트와 테마 (React 18 · 19)",
   "license": "UNLICENSED",
   "type": "module",
