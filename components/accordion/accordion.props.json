@@ -4,7 +4,7 @@
   "component": "accordion",
   "props": [
     {
-      "name": "type",
+      "name": "openMode",
       "type": "enum",
       "values": ["multiple", "single"],
       "default": "multiple",
@@ -23,10 +23,10 @@
       "name": "openChange",
       "type": "event",
       "targets": "code",
-      "description": "펼친 항목이 바뀔 때. 펼친 항목의 value 목록을 받는다"
+      "description": "펼친 항목이 바뀔 때. 펼친 항목의 itemId 목록을 받는다"
     },
     {
-      "name": "title",
+      "name": "heading",
       "type": "string",
       "required": true,
       "default": "배송은 얼마나 걸리나요?",
@@ -41,10 +41,10 @@
       "description": "(항목) 펼쳤을 때의 내용. 코드에서는 안쪽에 넣는다(children)"
     },
     {
-      "name": "value",
+      "name": "itemId",
       "type": "string",
       "targets": "code",
-      "description": "(항목) 항목을 구분하는 값. 처음부터 펼치거나 밖에서 펼칠 때 쓴다. 넣지 않으면 자동으로 정해진다"
+      "description": "(항목) 항목을 구분하는 이름. 처음부터 펼치거나 밖에서 펼칠 때 쓴다. 넣지 않으면 자동으로 정해진다"
     },
     {
       "name": "expanded",
@@ -52,7 +52,7 @@
       "values": ["collapsed", "expanded"],
       "default": "collapsed",
       "targets": "figma",
-      "description": "(항목) 펼침 여부. 코드에서는 Accordion의 defaultOpen · open으로 정한다"
+      "description": "(항목) 펼침 여부. 코드에서는 Accordion의 defaultOpenItems · openItems로 정한다"
     },
     {
       "name": "state",

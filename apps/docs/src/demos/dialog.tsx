@@ -9,8 +9,8 @@ export default function Demo() {
       <Button label="메모 삭제" variant="danger" onClick={() => setOpen(true)} />
       <Dialog
         open={open}
-        title="메모를 삭제할까요?"
-        onClose={close}
+        heading="메모를 삭제할까요?"
+        onCloseRequest={close}
         aria-describedby="demo-dialog"
         actions={
           <>

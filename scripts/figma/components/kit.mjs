@@ -170,11 +170,11 @@ const READERS = {
       kebab(a.icon.match(/^<(\w+)/)[1]),
     ),
   Accordion: (a, kids) => {
-    const open = [...(a.defaultOpen ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    const open = [...(a.defaultOpenItems ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
     return box(
       { d: 'v', w: 'fill', n: 'Accordion' },
       kids.map(({ item, ...k }) =>
-        open.includes(item.value)
+        open.includes(item.itemId)
           ? {
               ...k,
               w: 'fill',
@@ -224,7 +224,7 @@ export function kit({ id, name, axes, draw, cell, row = 72, read, bools = {}, pa
     if (!r.b) return r;
     const made = instance(r.b, r.t, r.w);
     // 접힌 항목에는 내용의 글자가 없다. 펼칠지는 Accordion이 정하므로 그때까지 들고 있는다
-    return r.content ? { ...made, item: { value: r.value, content: r.content } } : made;
+    return r.content ? { ...made, item: { itemId: r.itemId, content: r.content } } : made;
   };
   return { id, name, draw, values, cell, row, variants, axes, texts, flags };
 }

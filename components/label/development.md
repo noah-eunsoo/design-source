@@ -39,7 +39,7 @@ status: review # draft | review | stable | deprecated
 - **이유:** Label로 입력칸을 감싸는 방법을 막는다. `for`와 `id`로 직접 연결하는 편을 보조 기술이 더 잘 지원한다.
 - **구현 방법:** `Omit`으로 `children`을 뺀다.
 
-### `required`는 글자만 붙인다
+### `showRequired`는 글자만 붙인다
 
 - **규칙:** 입력칸의 `required`를 대신 켜지 않는다.
 - **이유:** Label은 입력칸을 알지 못한다. `id`만 안다.
@@ -64,4 +64,4 @@ status: review # draft | review | stable | deprecated
 
 ## 고칠 때 주의할 점
 
-- [ ] `required`를 바꿨다면 "(필수)"가 이름에 어떻게 읽히는지 확인했다
+- [ ] `showRequired`를 바꿨다면 "(필수)"가 이름에 어떻게 읽히는지 확인했다

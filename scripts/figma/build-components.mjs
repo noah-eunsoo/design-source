@@ -223,7 +223,7 @@ const SPEC_DOCS = [
   [
     'common',
     GUIDE_PAGE,
-    ['common', 'development', 'publishing'].map((d, i) =>
+    ['common', 'development', 'publishing', 'props'].map((d, i) =>
       spec(`docs/guidelines/${d}.md`, screenX(1) + i * 950),
     ),
   ],

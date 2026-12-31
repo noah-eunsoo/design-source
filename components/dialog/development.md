@@ -28,11 +28,11 @@ status: review # draft | review | stable | deprecated
 
 - **규칙:** `open`을 컴포넌트 안에 복사하지 않는다.
 - **이유:** 저장에 실패하면 닫지 않는 것처럼, 닫을지는 서비스만 안다.
-- **구현 방법:** 닫기 버튼과 `Esc`는 `onClose`만 부른다. `onCancel`에서 `preventDefault()`로 브라우저가 스스로 닫는 것을 막는다.
+- **구현 방법:** 닫기 버튼과 `Esc`는 `onCloseRequest`만 부른다. `onCancel`에서 `preventDefault()`로 브라우저가 스스로 닫는 것을 막는다.
 
 ### 브라우저가 먼저 닫으면 서비스에 맞춘다
 
-- **규칙:** `onClose` 이벤트에서 아직 `open`이면 서비스의 `onClose`를 부른다.
+- **규칙:** `onClose` 이벤트에서 아직 `open`이면 서비스의 `onCloseRequest`를 부른다.
 - **이유:** `<form method="dialog">`처럼 막을 수 없는 경우가 있다. 알리지 않으면 화면은 닫혔는데 `open`은 `true`로 남는다.
 - **구현 방법:** `event.currentTarget.open`이 `false`인지 함께 확인한다.
 
@@ -44,9 +44,9 @@ status: review # draft | review | stable | deprecated
 
 ## 속성 처리
 
-### `onClose`는 필수다
+### `onCloseRequest`는 필수다
 
-- **규칙:** HTML의 `onClose`와 `onCancel`을 빼고 새로 정의한다.
+- **규칙:** HTML의 `onClose`와 `onCancel`을 빼고 `onCloseRequest`를 새로 정의한다. HTML의 `onClose`는 닫힌 뒤에, 이것은 닫으려고 할 때 불려서 이름을 나눴다.
 - **이유:** 없으면 닫을 방법이 없다.
 - **구현 방법:** `Omit`으로 뺀다. 이벤트를 받지 않는 `() => void`다.
 

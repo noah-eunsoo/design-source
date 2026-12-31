@@ -19,8 +19,8 @@ status: review # draft | review | stable | deprecated
 | `label`         | string (필수) | —                  | —          | both | 입력칸의 이름(필수). 화면에 보이고 스크린리더도 읽는다               |
 | `htmlFor`       | string (필수) | —                  | —          | code | 이름을 붙일 입력칸의 id(필수). 이름을 누르면 그 칸으로 포커스가 간다 |
 | `size`          | enum          | `sm` · `md` · `lg` | `"md"`     | both | 글자 크기. 함께 쓰는 입력칸의 size와 같게 둔다                       |
-| `required`      | boolean       | —                  | `false`    | both | 꼭 입력해야 하는 칸인지 글자로 알린다. 입력칸에도 required를 넣는다  |
-| `requiredLabel` | string        | —                  | `"(필수)"` | code | required일 때 이름 뒤에 붙는 문구. 언어가 한국어가 아니면 바꾼다     |
+| `showRequired`  | boolean       | —                  | `false`    | both | 이름 뒤에 "(필수)"를 글자로 붙인다. 입력칸에도 required를 넣는다     |
+| `requiredLabel` | string        | —                  | `"(필수)"` | code | showRequired일 때 이름 뒤에 붙는 문구. 언어가 한국어가 아니면 바꾼다 |
 
 <!-- props:end -->
 
@@ -39,7 +39,7 @@ npm install @noah-eunsoo/react-ui
 
 ```tsx
 // 필수: 입력칸에도 required를 넣는다
-<Label htmlFor="name" label="이름" required />
+<Label htmlFor="name" label="이름" showRequired />
 ```
 
 ```tsx

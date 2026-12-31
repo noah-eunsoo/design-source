@@ -54,7 +54,8 @@ design-source는 **"테마 적용이 쉬운 디자인 시스템"**이다.
 - **프레임워크에 묶인 이름을 쓰지 않는다.** event는 중립 이름(`click`)으로 적고, 생성기가 React에서 `onClick`으로 바꾼다. event는 `targets: code`다. aria 속성도 `ariaDisabled`로 적으면 `aria-disabled`로 바꾼다.
 - hover · pressed · focus 같은 상호작용 상태는 Figma에서만 Variant(`targets: figma`), 코드에서는 CSS 상태로 처리한다.
 - slot(아이콘 · 내용 영역)은 Figma에서 Instance swap, React에서 ReactNode prop, Vue · Web Component에서 slot으로 변환한다.
-- 코드 타입과 usage.md의 prop 표는 `npm run props`로 생성한다.
+- 이름을 짓는 규칙과 쓰는 속성의 목록은 [속성 규칙](guidelines/props.md)에 있다. 새 이름은 `schemas/props-names.json`에 뜻을 먼저 적는다. 적지 않으면 `props:check`가 실패한다.
+- 코드 타입, usage.md의 prop 표, 전체 속성 목록은 `npm run props`로 생성한다.
 
 ## 5. 배포 구조: npm 패키지 + 설치형 비상구 + 역기여
 

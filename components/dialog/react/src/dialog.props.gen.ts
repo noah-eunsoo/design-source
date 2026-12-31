@@ -11,7 +11,7 @@ export interface DialogBaseProps {
   /** 열려 있는지. 여닫는 상태는 서비스가 정한다 */
   open?: boolean;
   /** 제목(필수). 스크린리더가 대화 상자의 이름으로 읽는다 */
-  title: string;
+  heading: string;
   /** 아래쪽 버튼. 오른쪽에 모아 둔다. 주요 동작을 마지막에 넣는다 */
   actions?: ReactNode;
   /** 최대 너비. sm 400px 확인용, md 560px 입력할 것이 있을 때 */
@@ -27,4 +27,4 @@ export const dialogDefaults = {
   closeLabel: '닫기',
 } as const satisfies Partial<DialogBaseProps>;
 
-// 생성하지 않은 prop: content(figma 전용), onClose(event)
+// 생성하지 않은 prop: content(figma 전용), onCloseRequest(event)

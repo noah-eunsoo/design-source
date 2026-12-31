@@ -18,25 +18,25 @@ Label과 입력칸은 따로 만든다. 둘을 묶은 컴포넌트(TextField)는
 
 ## 종류와 크기
 
-| prop       | 값   | 설명                               |
-| ---------- | ---- | ---------------------------------- |
-| `size`     | `sm` | 12px. 32px 입력칸과 함께           |
-|            | `md` | 14px. 기본. 40px 입력칸과 함께     |
-|            | `lg` | 16px. 48px 입력칸과 함께           |
-| `required` | —    | 이름 뒤에 "(필수)"를 글자로 붙인다 |
+| prop           | 값   | 설명                               |
+| -------------- | ---- | ---------------------------------- |
+| `size`         | `sm` | 12px. 32px 입력칸과 함께           |
+|                | `md` | 14px. 기본. 40px 입력칸과 함께     |
+|                | `lg` | 16px. 48px 입력칸과 함께           |
+| `showRequired` | —    | 이름 뒤에 "(필수)"를 글자로 붙인다 |
 
 ## 동작
 
 - HTML `<label>`이다. 이름을 누르면 `htmlFor`로 연결한 입력칸에 포커스가 간다(브라우저 기본 동작).
 - `htmlFor`는 필수다. 빠뜨리면 타입 검사가 실패한다.
-- `required`는 글자만 붙인다. 입력칸의 `required`를 대신 켜지 않는다.
+- `showRequired`는 글자만 붙인다. 입력칸의 `required`를 대신 켜지 않는다.
 - 상태를 기억하지 않아서 상태 로직 파일이 없다.
 - `className` · `style` · `ref`와 나머지 `<label>` 속성은 루트에 전달된다.
 
 ## 완료 기준 체크리스트
 
 - [x] props.json이 vision.md의 "props.json 규칙"을 따른다
-- [x] size 3가지와 `required`가 Storybook과 Figma에 있다
+- [x] size 3가지와 `showRequired`가 Storybook과 Figma에 있다
 - [x] 의미 토큰 CSS 변수만 쓴다
 - [x] `htmlFor`나 `label`이 없으면 타입 검사가 실패한다
 - [x] 이름을 누르면 입력칸에 포커스가 간다

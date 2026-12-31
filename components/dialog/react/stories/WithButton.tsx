@@ -12,7 +12,7 @@ export function WithButton({ openLabel = '열기', ...props }: DialogProps & { o
       <Dialog
         {...props}
         open={open}
-        onClose={close}
+        onCloseRequest={close}
         actions={
           <>
             <Button label="취소" variant="secondary" onClick={close} />
@@ -35,10 +35,10 @@ export const dialogCode = (
     <>
       <Button label="열기" onClick={() => setOpen(true)} />
 ${jsx(
-  { ...args, open: undefined, onClose: undefined, actions: undefined },
+  { ...args, open: undefined, onCloseRequest: undefined, actions: undefined },
   {
     open: 'open',
-    onClose: 'close',
+    onCloseRequest: 'close',
     actions: `
   <>
     <Button label="취소" variant="secondary" onClick={close} />

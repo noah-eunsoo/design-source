@@ -47,6 +47,7 @@
   - 다른 문서나 공통 규칙과 겹치면 복사하지 않고 링크한다.
 - 새 컴포넌트는 `docs/templates/`의 템플릿으로 시작하고, 템플릿의 필수 섹션을 지운 채 두지 않는다.
 - 모든 컴포넌트에 공통인 규칙(포커스, 비활성과 처리 중 등)의 원본은 [docs/guidelines/common.md](docs/guidelines/common.md)다. 개발은 [development.md](docs/guidelines/development.md), 퍼블리싱은 [publishing.md](docs/guidelines/publishing.md)다. 컴포넌트 문서와 어긋나면 이 문서를 기준으로 맞춘다.
+- **Figma와 코드의 속성은 이름 · 값 · 기본값을 같게 한다.** 새 속성을 더하기 전에 [docs/guidelines/props.md](docs/guidelines/props.md)의 목록에서 같은 뜻의 이름을 찾아 쓴다. 없으면 `schemas/props-names.json`에 뜻을 적고, 한쪽에만 두면 이유(`only`)도 적는다. 같은 이름의 HTML 속성과 뜻이 다르면 다른 이름을 쓴다.
 - 각 문서의 frontmatter(component, doc, figma, owner, status)를 채우고 최신으로 유지한다.
 - Figma 컴포넌트 속성, 코드 타입, 문서의 prop 표는 `props.json`에서 생성한다. 생성된 결과물을 손으로 고치지 않는다.
 
@@ -163,7 +164,7 @@
 
 - `npm run tokens`: `tokens/` → `registry/tokens/tokens.css`(배포용), `packages/tokens/dist/`(npm 패키지) 생성
 - `npm run tokens:check`: `registry/tokens/tokens.css`가 `tokens/`와 일치하는지, 라이트와 다크의 이름이 같은지 검사
-- `npm run props` / `npm run props:check`: `components/*/*.props.json` → 코드 타입(`*.props.gen.ts`) · usage.md prop 표 생성 / 형식(`schemas/props.schema.json`)과 일치 검사, 일부러 틀린 예시가 실패하는지 확인
+- `npm run props` / `npm run props:check`: `components/*/*.props.json` → 코드 타입(`*.props.gen.ts`) · usage.md prop 표 · 전체 속성 목록(`docs/guidelines/props.md`) 생성 / 형식(`schemas/props.schema.json`), 이름(`schemas/props-names.json`), 일치 검사, 일부러 틀린 예시가 실패하는지 확인
 - `npm run test`: Storybook 스토리를 테스트로 라이트 · 다크로 한 번씩 실행(play 함수 + axe 접근성 검사). 로컬은 설치된 Google Chrome, CI는 Playwright Chromium
 - `npm run dev`: 토큰 생성 후 Storybook 실행 (http://localhost:6006)
 - `npm run dev:docs`: 가이드 사이트 실행 (http://localhost:5180). 문서는 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다
@@ -191,4 +192,4 @@
   - `0`, `100%`, `transparent`, `none` 같은 키워드 · 단위 없는 값.
 - 컴포넌트 안에서 variant · size를 전달하는 내부 CSS 변수는 `--_` 접두사를 쓴다(예: `--_bg`). 서비스 테마 API가 아니다.
 - 컴포넌트에 특정 프레임워크 전용 스타일 도구(CSS-in-JS, Tailwind 등)를 쓰지 않는다. Tailwind 프로젝트용 연결은 나중에 별도 선택 항목으로 제공한다.
-- 패키지의 `dist/`와 `docs/`, `packages/react-ui/src/`, `registry/tokens/tokens.css`, `*.props.gen.ts`, usage.md의 prop 표는 생성 결과물이다. 손으로 고치지 않는다.
+- 패키지의 `dist/`와 `docs/`, `packages/react-ui/src/`, `registry/tokens/tokens.css`, `*.props.gen.ts`, usage.md의 prop 표, `docs/guidelines/props.md`의 속성 목록은 생성 결과물이다. 손으로 고치지 않는다.

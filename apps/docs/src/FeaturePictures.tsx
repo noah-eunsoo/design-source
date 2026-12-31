@@ -71,6 +71,23 @@ export const PICTURES: [problem: ReactNode, solution: ReactNode][] = [
     </Picture>,
   ],
   [
+    // 시안과 코드의 일치: 크기와 높이가 다른 둘 → 똑같은 둘
+    <Picture key="p">
+      <Box x={8} y={14} w={36} h={28} />
+      <path d="M16 28h20" />
+      <Box x={80} y={30} w={28} h={20} />
+      <path d="M87 40h9" />
+      <path d="M55 32h14M55 40h14M67 26L57 46" />
+    </Picture>,
+    <Picture key="s">
+      <Box x={8} y={22} w={36} h={28} on />
+      <path d="M16 36h20" className={styles.onMark} />
+      <Box x={76} y={22} w={36} h={28} on />
+      <path d="M84 36h20" className={styles.onMark} />
+      <path d="M53 32h14M53 40h14" />
+    </Picture>,
+  ],
+  [
     // 한 번 설치: 끊어진 복사본 → 패키지에서 함께 전해짐
     <Picture key="p">
       <path d="M38 36H50M50 36L80 14M50 36H80M50 36L80 58" className={styles.broken} />

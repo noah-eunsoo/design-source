@@ -9,6 +9,7 @@
 // 만드는 것:
 //   components/<name>/react/src/<name>.props.gen.ts  값 목록 · 타입 · 기본값 (React)
 //   components/<name>/usage.md 의 <!-- props:start --> ~ <!-- props:end --> 사이 prop 표
+//   docs/guidelines/props.md 의 같은 표시 사이에 전체 속성 목록 (뜻은 schemas/props-names.json)
 //
 // 규칙 (docs/vision.md "props.json 규칙"):
 // - targets 가 figma 인 prop(Figma 전용 상태 등)은 코드 타입에 넣지 않는다.
@@ -21,6 +22,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import prettier from 'prettier';
+import { nameTables, validateNames } from './names.mjs';
 import { validateProps } from './validate.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -138,6 +140,10 @@ for (const name of names) {
   problems.push(...validateProps(name, data));
   components.push([name, data]);
 }
+const { names: glossary } = JSON.parse(
+  readFileSync(join(ROOT, 'schemas', 'props-names.json'), 'utf8'),
+);
+if (!problems.length) problems.push(...validateNames(components, glossary));
 if (problems.length) {
   for (const problem of problems) console.error(`✖ ${problem}`);
   process.exit(1);
@@ -160,6 +166,19 @@ for (const [name, data] of components) {
     }
   }
 }
+
+const listPath = join(ROOT, 'docs', 'guidelines', 'props.md');
+const list = readFileSync(listPath, 'utf8');
+const [from, to] = [list.indexOf(START), list.indexOf(END)];
+if (from === -1 || to < from)
+  throw new Error('docs/guidelines/props.md 에 목록을 넣을 표시가 없습니다');
+results.push([
+  listPath,
+  await pretty(
+    `${list.slice(0, from + START.length)}\n\n${nameTables(components, glossary, { reactName, pascal })}\n\n${list.slice(to)}`,
+    listPath,
+  ),
+]);
 
 let stale = 0;
 for (const [file, content] of results) {

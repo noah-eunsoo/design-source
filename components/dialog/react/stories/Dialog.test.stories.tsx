@@ -11,7 +11,7 @@ const meta = {
   title: 'Components/Dialog/Tests',
   component: Dialog,
   tags: ['!autodocs', 'tests'],
-  args: { title: '삭제할까요?', children: '되돌릴 수 없어요', onClose: fn() },
+  args: { heading: '삭제할까요?', children: '되돌릴 수 없어요', onCloseRequest: fn() },
 } satisfies Meta<typeof Dialog>;
 
 export default meta;
@@ -26,8 +26,8 @@ function Page({ focusCancel, ...props }: DialogProps & { focusCancel?: boolean }
       <Dialog
         {...props}
         open={open}
-        onClose={() => {
-          props.onClose();
+        onCloseRequest={() => {
+          props.onCloseRequest();
           setOpen(false);
         }}
         {...(focusCancel && { initialFocusRef: cancel })}
@@ -50,7 +50,7 @@ export const OpenAndClose: Story = {
     const close = canvas.getByRole('button', { name: '닫기' });
     await expect(close).toHaveFocus();
     await userEvent.click(close);
-    await expect(args.onClose).toHaveBeenCalledTimes(1);
+    await expect(args.onCloseRequest).toHaveBeenCalledTimes(1);
     await expect(dialog.open).toBe(false);
     await expect(opener).toHaveFocus();
   },
@@ -66,7 +66,7 @@ export const Escape: Story = {
     const cancel = new Event('cancel', { cancelable: true });
     dialog.dispatchEvent(cancel);
     await expect(cancel.defaultPrevented).toBe(true);
-    await expect(args.onClose).toHaveBeenCalledTimes(1);
+    await expect(args.onCloseRequest).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(dialog.open).toBe(false));
   },
 };
@@ -77,7 +77,7 @@ function Conditional() {
     <>
       <button onClick={() => setMemo('장보기')}>삭제</button>
       {memo && (
-        <Dialog open title={memo} onClose={() => setMemo(null)} closeLabel="그만두기">
+        <Dialog open heading={memo} onCloseRequest={() => setMemo(null)} closeLabel="그만두기">
           <form method="dialog">
             <button>확인</button>
           </form>

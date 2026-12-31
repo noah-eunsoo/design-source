@@ -29,7 +29,7 @@ const PREVIEWS: Record<string, ReactNode> = {
       <IconButton label="고정" variant="secondary" icon={<Pin />} />
     </>
   ),
-  label: <Label htmlFor="list-none" label="이메일" required />,
+  label: <Label htmlFor="list-none" label="이메일" showRequired />,
   input: <Input aria-label="예시" placeholder="홍길동" />,
   textarea: <Textarea aria-label="예시" placeholder="메모를 입력하세요" />,
   checkbox: (
@@ -53,8 +53,8 @@ const PREVIEWS: Record<string, ReactNode> = {
   ),
   accordion: (
     <Accordion className={styles.listAccordion}>
-      <AccordionItem title="배송은 얼마나 걸리나요?">2~3일</AccordionItem>
-      <AccordionItem title="교환할 수 있나요?">7일 안에</AccordionItem>
+      <AccordionItem heading="배송은 얼마나 걸리나요?">2~3일</AccordionItem>
+      <AccordionItem heading="교환할 수 있나요?">7일 안에</AccordionItem>
     </Accordion>
   ),
   // Dialog와 Tooltip은 열려 있을 때만 화면 맨 위에 그려져서, 목록에서는 닮은 상자를 그린다

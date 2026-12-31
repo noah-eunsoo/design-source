@@ -12,13 +12,13 @@ const meta = {
   parameters: { dsComponent: 'accordion', dsExamples: ACCORDION_EXAMPLES },
   args: {
     children: [
-      <AccordionItem key="1" title={TITLE}>
+      <AccordionItem key="1" heading={TITLE}>
         {CONTENT}
       </AccordionItem>,
-      <AccordionItem key="2" title="교환할 수 있나요?">
+      <AccordionItem key="2" heading="교환할 수 있나요?">
         받은 날부터 7일 안에 할 수 있어요.
       </AccordionItem>,
-      <AccordionItem key="3" title="해외로도 보내나요?" disabled>
+      <AccordionItem key="3" heading="해외로도 보내나요?" disabled>
         준비하고 있어요.
       </AccordionItem>,
     ],

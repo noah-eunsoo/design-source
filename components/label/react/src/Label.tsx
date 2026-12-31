@@ -11,12 +11,12 @@ export type LabelProps = LabelBaseProps &
     htmlFor: string;
   };
 
-/** 입력칸의 보이는 이름. `required` 는 글자만 붙이므로 입력칸에도 `required` 를 넣는다. */
+/** 입력칸의 보이는 이름. `showRequired` 는 글자만 붙이므로 입력칸에도 `required` 를 넣는다. */
 export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(props, ref) {
   const {
     label,
     size = labelDefaults.size,
-    required = labelDefaults.required,
+    showRequired = labelDefaults.showRequired,
     requiredLabel = labelDefaults.requiredLabel,
     className,
     ...rest
@@ -30,7 +30,7 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(pro
       className={[styles.root, styles[size], className].filter(Boolean).join(' ')}
     >
       {label}
-      {required ? <span className={styles.required}> {requiredLabel}</span> : null}
+      {showRequired ? <span className={styles.required}> {requiredLabel}</span> : null}
     </label>
   );
 });

@@ -18,7 +18,7 @@ import styles from './Dialog.module.css';
 export type DialogProps = DialogBaseProps &
   Omit<DialogHTMLAttributes<HTMLDialogElement>, keyof DialogBaseProps | 'onClose' | 'onCancel'> & {
     /** 닫기 버튼이나 Esc 로 닫으려 할 때. 여기서 open 을 false 로 바꾼다 */
-    onClose: () => void;
+    onCloseRequest: () => void;
     /** 열릴 때 포커스할 요소. 넣지 않으면 닫기 버튼이다 */
     initialFocusRef?: RefObject<HTMLElement | null>;
   };
@@ -36,11 +36,11 @@ const moveFocus = (element: Element | null, keyboard: boolean) => {
 export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog(props, ref) {
   const {
     open = dialogDefaults.open,
-    title,
+    heading,
     actions,
     size = dialogDefaults.size,
     closeLabel = dialogDefaults.closeLabel,
-    onClose,
+    onCloseRequest,
     initialFocusRef,
     className,
     children,
@@ -83,18 +83,24 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog
         if (event.target !== event.currentTarget) return;
         event.preventDefault(); // 스스로 닫지 않는다. 닫을지는 서비스가 open 으로 정한다
         escaped.current = true;
-        onClose();
+        onCloseRequest();
       }}
       onClose={(event) => {
         // 브라우저가 먼저 닫은 경우(<form method="dialog"> 등)에 서비스의 상태를 맞춘다
-        if (event.target === event.currentTarget && open && !event.currentTarget.open) onClose();
+        if (event.target === event.currentTarget && open && !event.currentTarget.open)
+          onCloseRequest();
       }}
     >
       <div className={styles.header}>
         <h2 id={titleId} className={styles.title}>
-          {title}
+          {heading}
         </h2>
-        <button type="button" aria-label={closeLabel} onClick={onClose} className={styles.close}>
+        <button
+          type="button"
+          aria-label={closeLabel}
+          onClick={onCloseRequest}
+          className={styles.close}
+        >
           <X className={styles.icon} aria-hidden="true" />
         </button>
       </div>

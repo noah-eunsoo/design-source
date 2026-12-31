@@ -43,7 +43,7 @@ npm install @noah-eunsoo/react-ui
 
 ```tsx
 // 오류: 문구를 aria-describedby로 연결한다
-<Label htmlFor="mail" label="이메일" required />
+<Label htmlFor="mail" label="이메일" showRequired />
 <Input id="mail" type="email" defaultValue="mina@" required invalid aria-describedby="mail-error" />
 <p id="mail-error">@ 뒤에 주소를 입력해 주세요</p>
 ```

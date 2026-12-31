@@ -5,7 +5,7 @@ export default function Demo() {
     <>
       <Label htmlFor="demo-memo" label="메모" />
       <Textarea id="demo-memo" placeholder="메모를 입력하세요" />
-      <Label htmlFor="demo-reason" label="사유" required />
+      <Label htmlFor="demo-reason" label="사유" showRequired />
       <Textarea
         id="demo-reason"
         defaultValue="네"

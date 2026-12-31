@@ -8,13 +8,13 @@ import { Accordion, AccordionItem, type AccordionProps } from '../src/Accordion'
 
 const items = (
   <>
-    <AccordionItem value="a" title="배송">
+    <AccordionItem itemId="a" heading="배송">
       2~3일 걸려요
     </AccordionItem>
-    <AccordionItem value="b" title="비활성" disabled>
+    <AccordionItem itemId="b" heading="비활성" disabled>
       보이지 않아요
     </AccordionItem>
-    <AccordionItem value="c" title="교환">
+    <AccordionItem itemId="c" heading="교환">
       7일 안에 할 수 있어요
     </AccordionItem>
   </>
@@ -54,7 +54,7 @@ export const Keyboard: Story = {
 
 /** 버튼이 제목 안에 있고, 버튼과 내용이 연결되어 있다 */
 export const Semantics: Story = {
-  args: { headingLevel: '4', defaultOpen: ['a'] },
+  args: { headingLevel: '4', defaultOpenItems: ['a'] },
   play: async ({ canvas }) => {
     const heading = canvas.getByRole('heading', { name: '배송', level: 4 });
     const button = canvas.getByRole('button', { name: '배송' });
@@ -82,7 +82,7 @@ export const ServiceHeadings: Story = {
 
 /** single: 하나를 펼치면 나머지가 접히고, 펼친 것을 다시 누르면 모두 접힌다 */
 export const Single: Story = {
-  args: { type: 'single', defaultOpen: ['a'] },
+  args: { openMode: 'single', defaultOpenItems: ['a'] },
   play: async ({ canvas, userEvent }) => {
     const c = canvas.getByRole('button', { name: '교환' });
     await userEvent.click(c);
@@ -94,15 +94,19 @@ export const Single: Story = {
 };
 
 function Outside(props: AccordionProps) {
-  const [open, setOpen] = useState<string[]>([]);
+  const [openItems, setOpenItems] = useState<string[]>([]);
   return (
     <>
-      <button onClick={() => setOpen(['a', 'c'])}>모두 펼치기</button>
-      <Accordion {...props} open={open} onOpenChange={(next) => setOpen(next.slice(-1))} />
+      <button onClick={() => setOpenItems(['a', 'c'])}>모두 펼치기</button>
+      <Accordion
+        {...props}
+        openItems={openItems}
+        onOpenChange={(next) => setOpenItems(next.slice(-1))}
+      />
     </>
   );
 }
-/** open 을 넣으면 밖에서 정한 대로만 바뀐다 */
+/** openItems 를 넣으면 밖에서 정한 대로만 바뀐다 */
 export const Controlled: Story = {
   render: (args) => <Outside {...args} />,
   play: async ({ canvas, userEvent }) => {
@@ -124,7 +128,7 @@ const itemRef = createRef<HTMLDivElement>();
 export const Extend: Story = {
   render: () => (
     <Accordion ref={ref} className="service" style={{ order: 1 }} id="faq">
-      <AccordionItem ref={itemRef} className="mine" title="배송" id="first">
+      <AccordionItem ref={itemRef} className="mine" heading="배송" id="first">
         내용
       </AccordionItem>
     </Accordion>
@@ -152,7 +156,11 @@ export const Core: Story = {
     await expect(toggleOpen(['a', 'b'], 'a', 'multiple')).toEqual(['b']);
 
     const [draw, change] = [fn(), fn()];
-    const core = createAccordion({ type: 'multiple', defaultOpen: ['a'], onOpenChange: change });
+    const core = createAccordion({
+      openMode: 'multiple',
+      defaultOpenItems: ['a'],
+      onOpenChange: change,
+    });
     const stop = core.subscribe(draw);
     core.toggle('b');
     await expect(core.getOpen()).toEqual(['a', 'b']);
@@ -162,7 +170,7 @@ export const Core: Story = {
     await expect(draw).toHaveBeenCalledTimes(1);
 
     // 밖에서 정하면 알리기만 한다
-    core.setOptions({ type: 'multiple', open: ['a'], onOpenChange: change });
+    core.setOptions({ openMode: 'multiple', openItems: ['a'], onOpenChange: change });
     core.toggle('c');
     await expect(change).toHaveBeenLastCalledWith(['a', 'c']);
     await expect(core.getOpen()).toEqual(['a']);
@@ -171,7 +179,7 @@ export const Core: Story = {
 
 /** 펼친 내용은 제목 줄에서 16px 떨어져 있다 */
 export const Gap: Story = {
-  args: { defaultOpen: ['a'] },
+  args: { defaultOpenItems: ['a'] },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: '배송' }).getBoundingClientRect();
     const panel = canvas.getByText('2~3일 걸려요');

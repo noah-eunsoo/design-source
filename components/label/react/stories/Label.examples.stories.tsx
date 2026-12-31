@@ -27,7 +27,7 @@ export const States: Story = {
           style={{ display: 'flex', gap: 'var(--ds-spacing-gap-xl)' }}
         >
           <Label {...args} size={size} />
-          <Label {...args} size={size} required />
+          <Label {...args} size={size} showRequired />
         </div>
       ))}
     </div>

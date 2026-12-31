@@ -15,7 +15,7 @@ status: review # draft | review | stable | deprecated
 | 부분       | 설명                                               | 필수   |
 | ---------- | -------------------------------------------------- | ------ |
 | `root`     | 창. 코드 `<dialog>`                                | 예     |
-| `title`    | 제목                                               | 예     |
+| `heading`  | 제목                                               | 예     |
 | `close`    | 닫기 버튼. IconButton의 `ghost` · `sm`과 같은 모양 | 예     |
 | `body`     | 내용                                               | 예     |
 | `actions`  | 아래쪽 버튼. 오른쪽에 모은다                       | 아니오 |

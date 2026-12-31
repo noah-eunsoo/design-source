@@ -21,9 +21,9 @@ export const NamesField: Story = {
     <>
       <Label {...args} />
       <input id="field" />
-      <Label {...args} htmlFor="must" label="이름" required />
+      <Label {...args} htmlFor="must" label="이름" showRequired />
       <input id="must" required />
-      <Label {...args} htmlFor="en" label="Name" required requiredLabel="(required)" />
+      <Label {...args} htmlFor="en" label="Name" showRequired requiredLabel="(required)" />
       <input id="en" required />
     </>
   ),

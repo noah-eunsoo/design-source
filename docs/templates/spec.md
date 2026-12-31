@@ -28,7 +28,7 @@ status: draft # draft | review | stable | deprecated
 
 ## 완료 기준 체크리스트
 
-- [ ] props.json이 vision.md의 "props.json 규칙"을 따른다
+- [ ] props.json이 vision.md의 "props.json 규칙"과 [속성 규칙](../guidelines/props.md)을 따른다
 - [ ] design.md의 상태 표에 있는 모든 상태가 코드(Storybook)와 Figma에 있다
 - [ ] 색상·간격·폰트에 의미 토큰 CSS 변수만 쓴다 (값 직접 사용 없음)
 - [ ] 컴포넌트 폴더 밖의 저장소 경로에 의존하지 않고, 필요한 것은 패키지의 `package.json`에 의존성으로 선언했다

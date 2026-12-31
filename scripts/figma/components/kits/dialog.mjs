@@ -16,10 +16,10 @@ const draw = ({ size }) => {
     [
       box({ d: 'h', a: 1, g: 'sm', w: 'fill', n: 'header' }, [
         text('메모를 삭제할까요?', {
-          n: 'title',
+          n: 'heading',
           s: 'heading/sm',
           c: 'text/default',
-          t: 'title',
+          t: 'heading',
           w: 'fill',
         }),
         box(
@@ -62,7 +62,7 @@ export default kit({
     if (kids.every((k) => k.x))
       return {
         b: { size: a.size ?? 'sm' },
-        t: { title: a.title, content: kids.map((k) => k.x).join(' ') },
+        t: { heading: a.heading, content: kids.map((k) => k.x).join(' ') },
       };
     // 입력칸처럼 글자가 아닌 내용은 인스턴스에 넣을 수 없어, 같은 그림에 내용과 버튼을 바꿔 넣는다
     const [header, , actions] = draw({ size: 'md' }).k;
@@ -81,7 +81,7 @@ export default kit({
       w: 'fill',
       n: 'Dialog',
       k: [
-        { ...header, k: [{ ...title, x: a.title, t: undefined }, ...rest] },
+        { ...header, k: [{ ...title, x: a.heading, t: undefined }, ...rest] },
         ...kids.map((k) => (k.m === 'Input' ? { ...k, w: 'fill' } : k)),
         { ...actions, k: buttons },
       ],

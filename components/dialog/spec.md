@@ -23,7 +23,7 @@ status: review # draft | review | stable | deprecated
 ## 동작
 
 - HTML `<dialog>`를 `showModal()`로 연다. 뒤의 화면은 누를 수도, 포커스할 수도 없다.
-- **여닫는 상태는 서비스가 정한다.** `open`에 넣은 대로만 보인다. 닫기 버튼이나 `Esc`를 누르면 `onClose`로 알리고, 서비스가 `open`을 `false`로 바꾸면 닫힌다.
+- **여닫는 상태는 서비스가 정한다.** `open`에 넣은 대로만 보인다. 닫기 버튼이나 `Esc`를 누르면 `onCloseRequest`로 알리고, 서비스가 `open`을 `false`로 바꾸면 닫힌다.
 - **바깥을 눌러도 닫히지 않는다.** 입력하던 내용을 실수로 잃지 않게 한다.
 - 닫으면 포커스가 열기 전의 요소로 돌아간다. `open`을 바꾸지 않고 화면에서 바로 없애도 같다.
 - 열릴 때는 닫기 버튼에 포커스한다. 다른 곳이 나으면 `initialFocusRef`로 정한다.

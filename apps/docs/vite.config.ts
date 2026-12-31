@@ -26,8 +26,16 @@ function checkLinks(): Plugin {
             : [`${file}: 없는 제목 ${href}`];
         }),
       );
+      // 다른 페이지를 복사해 만들고 이름을 바꾸지 않으면, 엉뚱한 문서가 보인다
+      for (const { id, path } of PAGES)
+        if (
+          !readFileSync(join(import.meta.dirname, path, 'index.html'), 'utf8').includes(
+            `data-page="${id}"`,
+          )
+        )
+          problems.push(`apps/docs/${path}/index.html: data-page가 "${id}"가 아닙니다`);
       readFeatures(read('docs/features.md')); // 원고의 구조가 화면과 맞지 않으면 여기서 멈춘다
-      if (problems.length) this.error(`깨진 링크\n${problems.join('\n')}`);
+      if (problems.length) this.error(`깨진 링크나 페이지\n${problems.join('\n')}`);
     },
   };
 }

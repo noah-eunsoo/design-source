@@ -14,7 +14,7 @@
     "tokens": "npm run build -w @noah-eunsoo/tokens",
     "tokens:check": "npm run check -w @noah-eunsoo/tokens",
     "props": "node scripts/props/build-props.mjs",
-    "props:check": "node scripts/props/build-props.mjs --check && node --test scripts/props/validate.test.mjs",
+    "props:check": "node scripts/props/build-props.mjs --check && node --test scripts/props/*.test.mjs",
     "dev": "npm run tokens && npm run storybook -w @design-source/storybook",
     "dev:docs": "npm run tokens && node scripts/packages/build.mjs && npm run dev -w @design-source/docs",
     "build": "npm run tokens && node scripts/packages/build.mjs && npm run typecheck -w @design-source/storybook && npm run code:check && npm run typecheck -w @design-source/docs && npm run build -w @design-source/docs",
