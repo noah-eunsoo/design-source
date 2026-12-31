@@ -1,0 +1,51 @@
+# 가이드 사이트(루트)와 Storybook(/storybook)을 GitHub Pages에 올린다. 자세한 내용: docs/releasing.md
+#
+# main 에 머지할 때마다 올리지 않는다. 아직 배포하지 않은 패키지를 설명하는 사이트가 공개되지 않게,
+# 패키지를 배포하고 설치까지 확인한 뒤 release.yml 이 부른다. 문서만 고쳤을 때는 사람이 직접 실행한다.
+name: Pages
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: pages:build
+        run: npm run pages:build
+
+      # 저장소 설정에서 Pages 를 켜지 않았으면 여기서 실패한다 (docs/releasing.md)
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/docs/dist
+
+      - uses: actions/deploy-pages@v5
+        id: deploy

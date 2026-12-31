@@ -16,8 +16,14 @@ export const PAGES: Page[] = [
   },
 ];
 
-/** Storybook 주소. 배포할 때 환경 변수로 넘긴다 (docs/moving.md) */
-export const storybookUrl = () => import.meta.env.VITE_STORYBOOK_URL ?? 'http://localhost:6006/';
+/**
+ * Storybook 주소. 배포할 때는 사이트 루트를 기준으로 한 경로(storybook/)를 환경 변수로 넘긴다
+ * (루트 package.json 의 pages:build). root 는 지금 페이지에서 사이트 루트까지의 상대 경로다
+ */
+export const storybookUrl = (root: string) => {
+  const url = import.meta.env.VITE_STORYBOOK_URL ?? 'http://localhost:6006/';
+  return /^https?:/.test(url) ? url : `${root}${url}`;
+};
 
 /** 여러 문서를 한 페이지에 두면, 제목 주소 앞에 문서 이름을 붙여 겹치지 않게 한다 (예: a11y-포커스) */
 export const prefixOf = (file: string) => {

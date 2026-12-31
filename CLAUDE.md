@@ -108,10 +108,8 @@
   - 배포 항목은 `registry.json`, 배포 파일은 `registry/`. 설치 위치는 `src/design-system/`.
   - 서비스가 고치는 파일(테마)은 `*.example.*` 템플릿으로 배포한다. 업데이트는 `update` 항목.
   - 항목을 추가 · 변경하면 `npm run registry:check`로 확인한다.
-- 저장소는 개발 중 Private이다. **Public으로 전환할 때 할 일:**
-  - [ ] 전환 전에 민감 정보(토큰, 개인 정보, 내부 주소 등)를 점검한다.
-  - [ ] 전환 직후 `main` 브랜치 보호를 켠다: PR 필수(직접 push 금지), CI `check` 통과 필수. 그 뒤로는 "CI 통과 후 머지"를 GitHub가 강제한다.
-  - [ ] docs/getting-started.md의 비공개 패키지 안내(읽기 토큰, `.npmrc`)를 공개 범위에 맞게 고친다.
+- **저장소는 공개, 패키지는 비공개다.** 커밋 · PR · 이슈 · Actions 기록이 모두 공개되므로 토큰, 개인 정보, 내부 주소를 적지 않는다.
+- 가이드 사이트와 Storybook은 패키지를 배포한 뒤 GitHub Pages에 올린다(`pages.yml`). 배포하지 않은 버전을 설명하는 사이트를 먼저 공개하지 않는다.
 
 ## Figma
 
@@ -126,7 +124,7 @@
 - 작업은 브랜치에서 한다. `main`에 직접 커밋하거나 push하지 않는다.
 - 검사 9가지(`npm run check`: tokens:check · props:check · build · packages:check · changeset:check · lint · format:check · registry:check · test)가 모두 통과하면 AI가 PR을 만든다. **머지는 사람이 한다.** 버전 PR도 같다. AI는 머지하지 않는다.
 - 머지는 PR의 CI(GitHub Actions `CI`)가 통과한 뒤에만 한다. CI가 실패하면 AI가 고쳐서 다시 push한다.
-  - 저장소가 비공개 Free 요금제라 GitHub의 브랜치 보호(필수 검사)를 쓸 수 없다. 그래서 "CI 통과 후 머지"는 이 규칙으로 지킨다. 머지하기 전에 PR 화면에서 모든 검사가 통과했는지 확인한다. Public으로 전환하면 브랜치 보호를 켠다(위 "배포"의 할 일).
+  - `main`은 GitHub 브랜치 보호로 지킨다: PR 필수, `check` 통과 필수, 관리자도 예외 없음. 이 설정을 끄거나 우회하지 않는다.
 - PR 본문에는 아래 섹션을 둔다. "결정"과 "발견"은 프로젝트 회고에 쓰므로 짧게라도 빠뜨리지 않는다(없으면 "없음").
   - **변경 요약**
   - **결정:** 작업 중 정한 것 (사람이 정한 것과 AI가 정한 것을 구분)
@@ -158,6 +156,7 @@
 - `npm run dev`: 토큰 생성 후 Storybook 실행 (http://localhost:6006)
 - `npm run dev:docs`: 가이드 사이트 실행 (http://localhost:5180). 문서는 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다
 - `npm run build`: 토큰 생성 + 컴포넌트 패키지 빌드(코어 → 연결부) + Storybook과 가이드 사이트 타입 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
+- `npm run pages:build`: GitHub Pages에 올릴 가이드 사이트(루트)와 Storybook(`/storybook`) 빌드. 결과는 `apps/docs/dist/`
 - `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 문서, 의존성, 토큰 이름)와 코어의 React 금지 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
 - `npm run figma:variables`: Figma 변수 동기화 코드 생성
 - `npm run figma:components`: 컴포넌트 문서와 props.json → Figma 컴포넌트 · 비교 화면 · "사용 예시" 화면 · Specs(md 원문)를 만드는 코드 생성. 문서를 바꾸면 다시 실행한다([scripts/figma/README.md](scripts/figma/README.md))

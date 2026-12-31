@@ -20,6 +20,7 @@
     "dev": "npm run tokens && npm run storybook -w @design-source/storybook",
     "dev:docs": "npm run tokens && node scripts/packages/build.mjs && npm run dev -w @design-source/docs",
     "build": "npm run tokens && node scripts/packages/build.mjs && npm run typecheck -w @design-source/storybook && npm run typecheck -w @design-source/docs && npm run build -w @design-source/docs",
+    "pages:build": "npm run tokens && node scripts/packages/build.mjs && VITE_STORYBOOK_URL=storybook/ npm run build -w @design-source/docs && npm run build-storybook -w @design-source/storybook -- -o ../docs/dist/storybook",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
