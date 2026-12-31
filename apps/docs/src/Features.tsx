@@ -203,6 +203,7 @@ export function Features() {
                 </li>
               ))}
             </ul>
+            <p>{goal.more}</p>
           </div>
         </div>
       </section>

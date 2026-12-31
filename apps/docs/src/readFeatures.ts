@@ -39,6 +39,8 @@ export function readFeatures(md: string) {
   ].map(([, name = '', problem = '', solution = '']) => ({ name, problem, solution }));
   must(cards.length === (features.body.match(/^\d+\. /gm) ?? []).length, '특징의 문제와 해결');
 
+  must(parseInt(features.heading) === cards.length, '제목의 특징 개수가 카드 수와 다릅니다');
+
   const flow = section('흐름');
   const steps = [...flow.body.matchAll(/^\d+\. \*\*(.+)\*\* — (.+)$/gm)].map(
     ([, name = '', text = '']) => ({ name, text, roles: ROLES.filter((r) => text.includes(r)) }),
@@ -62,6 +64,7 @@ export function readFeatures(md: string) {
   must(captures.length === 2, '전후 캡처');
 
   const goal = section('목적');
+  const [before = '', next = '', after = ''] = goal.body.split(/^- (.+)$/m);
   return {
     title: title.replace(/^# /, ''),
     lead: must(lead.join(' ').trim(), '소개 글'),
@@ -70,8 +73,9 @@ export function readFeatures(md: string) {
     example: { heading: example.heading, loop, captures },
     goal: {
       heading: goal.heading,
-      paragraphs: paragraphs(goal.body),
-      next: must(goal.body.match(/^- (.+)$/m)?.[1], '앞으로 할 것').split(', '),
+      paragraphs: paragraphs(before.trim()),
+      next: must(next, '앞으로 할 것').split(', '),
+      more: must(after.trim(), '앞으로 할 것 아래의 글'),
     },
   };
 }

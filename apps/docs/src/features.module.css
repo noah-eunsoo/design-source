@@ -483,6 +483,12 @@
   border: var(--ds-border-width-strong) dashed var(--ds-color-text-subtle);
 }
 
+.roadmap p {
+  margin-top: var(--ds-spacing-gap-lg);
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-body-sm-size);
+}
+
 /* ── 좁은 화면 ── */
 @media (max-width: 1023px) {
   .cards {
