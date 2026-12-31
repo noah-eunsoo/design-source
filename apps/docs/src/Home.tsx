@@ -23,8 +23,8 @@ export function Home({ root }: { root: string }) {
     <main id="content" className={styles.home} tabIndex={-1}>
       <div className={styles.hero}>
         <Logo size={72} />
-        <h1>브랜드 색만 입혀 쓰는 디자인 시스템</h1>
-        <p>설치하고 색을 바꾸면 됩니다. 동작과 접근성은 모든 서비스에서 같습니다.</p>
+        <h1>사람과 AI가 함께 만드는 하나의 디자인</h1>
+        <p>사용자의 의견을 반영하고, 어느 서비스에서나 같은 경험을 지킵니다.</p>
         <div className={styles.heroLinks}>
           <a href={`${root}components/`}>컴포넌트 보기</a>
           <a className={styles.heroMain} href={`${root}start/`}>
