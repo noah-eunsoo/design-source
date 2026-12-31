@@ -20,7 +20,7 @@ export default kit({
           n: 'bubble',
         },
         [
-          text('메모를 위에 고정해요', {
+          text('메모는 이 브라우저에만 저장돼요', {
             n: 'content',
             s: 'body/sm',
             c: 'text/default',

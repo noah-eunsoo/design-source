@@ -26,7 +26,7 @@ export default kit({
       [
         text('최신순', { n: 'text', s: `label/${size}`, c, t: 'value', w: 'fill' }),
         icon('chevron-down', `icon/${size}`, c),
-        ...(state === 'focus' ? [ring('control')] : []),
+        ...(/hover|focus/.test(state) ? [ring('control')] : []),
       ],
     );
   },

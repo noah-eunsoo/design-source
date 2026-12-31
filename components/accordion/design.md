@@ -24,27 +24,26 @@ status: review # draft | review | stable | deprecated
 
 ## 치수
 
-| 항목               | 값                                                                        |
-| ------------------ | ------------------------------------------------------------------------- |
-| 제목 여백          | `spacing.inset.md` (위 · 아래 · 좌 · 우)                                  |
-| 제목 글자          | `font.label.lg` 16px                                                      |
-| 제목 ↔ 아이콘 간격 | `spacing.gap.sm`                                                          |
-| 아이콘             | `size.icon.md` 20px                                                       |
-| 제목 모서리        | `radius.control` (hover 배경과 포커스 라인에 보인다)                      |
-| 내용 여백          | 위 `spacing.inset.xs` · 좌우 `spacing.inset.md` · 아래 `spacing.inset.lg` |
-| 내용 글자          | `font.body.md` 16px                                                       |
-| 구분선             | `border-width.default`                                                    |
+| 항목               | 값                                                                                  |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| 제목 여백          | `spacing.inset.md` (위 · 아래 · 좌 · 우)                                            |
+| 제목 글자          | `font.label.lg` 16px                                                                |
+| 제목 ↔ 아이콘 간격 | `spacing.gap.sm`                                                                    |
+| 아이콘             | `size.icon.md` 20px                                                                 |
+| 제목 모서리        | `radius.control` (hover · 포커스 라인의 모양을 정한다)                              |
+| 내용 여백          | 위아래 `spacing.inset.lg` · 좌우 `spacing.inset.md`. 제목 줄과 내용 사이는 16px이다 |
+| 내용 글자          | `font.body.md` 16px                                                                 |
+| 구분선             | `border-width.default`                                                              |
 
 - 크기는 하나다. 너비는 부모를 채운다. Figma의 너비는 320px 예시다.
 
 ## 상태 표
 
-| 상태     | 배경                                  | 글자 · 아이콘                       | 구분선                 |
-| -------- | ------------------------------------- | ----------------------------------- | ---------------------- |
-| default  | 없음                                  | `color.text.default`                | `color.border.default` |
-| hover    | `color.background.hover`              | (같음)                              | (같음)                 |
-| focus    | (같음) + 제목 줄 바깥 4px 포커스 라인 | (같음)                              | (같음)                 |
-| disabled | 없음                                  | 제목 · 아이콘 `color.text.disabled` | (같음)                 |
+| 상태          | 배경                           | 글자 · 아이콘                       | 구분선                 |
+| ------------- | ------------------------------ | ----------------------------------- | ---------------------- |
+| default       | 없음                           | `color.text.default`                | `color.border.default` |
+| hover · focus | (같음) + 제목 줄 바깥 4px 라인 | (같음)                              | (같음)                 |
+| disabled      | 없음                           | 제목 · 아이콘 `color.text.disabled` | (같음)                 |
 
 - 구분선은 꾸밈이라 3:1을 맞추지 않는다. 누를 수 있다는 것은 아이콘으로 알린다.
 - 포커스 라인은 [공통 규칙](../../docs/guidelines/common.md)과 같다.
@@ -60,9 +59,9 @@ status: review # draft | review | stable | deprecated
 
 ## 사용 토큰
 
-| 용도          | CSS 변수                                                                          | Figma 변수                                |
-| ------------- | --------------------------------------------------------------------------------- | ----------------------------------------- |
-| 색            | `--ds-color-background-hover` · `--ds-color-border-default` · `--ds-color-text-*` | `color/*`                                 |
-| 크기          | `--ds-size-icon-md`                                                               | `size/icon/md`                            |
-| 모서리 · 두께 | `--ds-radius-control` · `--ds-border-width-default`                               | `radius/control` · `border-width/default` |
-| 간격          | `--ds-spacing-inset-*` · `--ds-spacing-gap-sm`                                    | `spacing/inset/*` · `spacing/gap/sm`      |
+| 용도          | CSS 변수                                            | Figma 변수                                |
+| ------------- | --------------------------------------------------- | ----------------------------------------- |
+| 색            | `--ds-color-border-default` · `--ds-color-text-*`   | `color/*`                                 |
+| 크기          | `--ds-size-icon-md`                                 | `size/icon/md`                            |
+| 모서리 · 두께 | `--ds-radius-control` · `--ds-border-width-default` | `radius/control` · `border-width/default` |
+| 간격          | `--ds-spacing-inset-*` · `--ds-spacing-gap-sm`      | `spacing/inset/*` · `spacing/gap/sm`      |

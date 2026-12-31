@@ -336,6 +336,11 @@
           "target": "~/src/design-system/local/dialog/dialog.props.gen.ts"
         },
         {
+          "path": "components/dialog/react/src/focus-with-ring.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/dialog/focus-with-ring.ts"
+        },
+        {
           "path": "components/dialog/react/src/index.ts",
           "type": "registry:file",
           "target": "~/src/design-system/local/dialog/index.ts"

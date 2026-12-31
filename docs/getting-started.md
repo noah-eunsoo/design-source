@@ -50,6 +50,7 @@ cp node_modules/@noah-eunsoo/react-ui/dist/theme.example.css src/theme.css
 ```ts
 import '@noah-eunsoo/react-ui/fonts.css'; // 기본 폰트 (다른 폰트를 쓰면 빼도 됨)
 import '@noah-eunsoo/react-ui/tokens.css';
+import '@noah-eunsoo/react-ui/focus.css'; // 선택: 컴포넌트가 아닌 링크 · 버튼에도 같은 포커스 라인
 import './theme.css'; // 서비스 테마. 반드시 마지막
 ```
 

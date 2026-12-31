@@ -18,17 +18,16 @@ const item = kit({
           w: 'fill',
           r: 'control',
           n: 'button',
-          ...(state === 'hover' && { bg: 'background/hover' }),
         },
         [
           text('배송은 얼마나 걸리나요?', { n: 'title', s: 'label/lg', c, t: 'title', w: 'fill' }),
           icon('chevron-down', 'icon/md', c, { ...(expanded === 'expanded' && { up: 1 }) }),
-          ...(state === 'focus' ? [ring('control')] : []),
+          ...(/hover|focus/.test(state) ? [ring('control')] : []),
         ],
       ),
       ...(expanded === 'expanded'
         ? [
-            box({ d: 'v', px: 'md', pt: 'xs', pb: 'lg', w: 'fill', n: 'panel' }, [
+            box({ d: 'v', px: 'md', py: 'lg', w: 'fill', n: 'panel' }, [
               text('결제한 다음 날부터 2~3일 걸려요.', {
                 n: 'content',
                 s: 'body/md',

@@ -36,7 +36,7 @@ status: review # draft | review | stable | deprecated
 | 상태     | 배경                        | 테두리                                           | 글자 · 아이콘         |
 | -------- | --------------------------- | ------------------------------------------------ | --------------------- |
 | default  | `color.background.default`  | `color.border.strong` · `border-width.default`   | `color.text.default`  |
-| hover    | `color.background.hover`    | (같음)                                           | (같음)                |
+| hover    | (같음)                      | (같음) + 바깥 4px 라인. focus와 같다             | (같음)                |
 | focus    | (같음)                      | (같음) + 바깥 4px 포커스 라인                    | (같음)                |
 | invalid  | (같음)                      | `color.status.danger` · `border-width.strong`    | (같음)                |
 | disabled | `color.background.disabled` | `color.border.disabled` · `border-width.default` | `color.text.disabled` |

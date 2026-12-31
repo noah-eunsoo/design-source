@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef } from 'react';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { Textarea } from '../src/Textarea';
 import { textareaSizes } from '../src/textarea.props.gen';
 import { getTextareaState } from '../src/textarea.state';
@@ -124,5 +124,30 @@ export const StateLogic: Story = {
     await expect(of(false, false, true)).toBe('invalid');
     await expect(of(false, true, true)).toBe('readOnly');
     await expect(of(true, true, true)).toBe('disabled');
+  },
+};
+
+/** 포커스 라인은 배경을 바꾸지 않는다. focusWithRing 이 붙이는 두 속성으로 켜고 끈다 */
+export const Ring: Story = {
+  render: () => <Textarea aria-label="칸" />,
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('textbox', { name: '칸' });
+    const look = () => {
+      const { outlineColor, boxShadow, backgroundColor } = getComputedStyle(field);
+      return { outlineColor, boxShadow, backgroundColor };
+    };
+    const base = look();
+    await userEvent.tab();
+    await expect(field).toHaveFocus();
+    await waitFor(() => expect(look().outlineColor).not.toBe(base.outlineColor));
+    await new Promise((done) => setTimeout(done, 150)); // 전환 0.1초
+    const focused = look();
+    await expect(focused.backgroundColor).toBe(base.backgroundColor);
+    field.setAttribute('data-focus-hidden', 'true');
+    await waitFor(() => expect(look()).toEqual(base));
+    field.removeAttribute('data-focus-hidden');
+    field.blur();
+    field.setAttribute('data-focus-visible', 'true');
+    await waitFor(() => expect(look()).toEqual(focused));
   },
 };

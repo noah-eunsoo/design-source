@@ -91,14 +91,17 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   /* 포커스 라인: 바깥으로 띠 → 선 → 띠, 모두 4px. 자리를 차지하지 않는다 */
-  outline: var(--ds-border-width-focus) solid transparent;
+  --_line: transparent;
+  --_band: transparent;
+  --_style: none;
+  outline: var(--ds-border-width-focus) solid var(--_line);
   outline-offset: var(--ds-border-width-focus-offset);
   box-shadow: 0 0 0
     calc(
       var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
         var(--ds-border-width-focus-outer)
     )
-    transparent;
+    var(--_band);
   /* 예외: 전환 시간. Figma에 시간 변수가 없어 토큰으로 만들지 않는다 */
   transition:
     outline-color 0.1s ease,
@@ -110,40 +113,32 @@
   height: var(--ds-size-icon-sm);
 }
 
-@media (hover: hover) {
-  .close:hover {
-    outline-color: var(--ds-color-border-focus);
-    box-shadow: 0 0 0
-      calc(
-        var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
-          var(--ds-border-width-focus-outer)
-      )
-      var(--ds-color-border-focus-gap);
-  }
-}
-
 .close:active {
   background-color: var(--ds-color-background-pressed);
   color: var(--ds-color-text-on-pressed);
 }
 
-.close:focus-visible {
-  outline-color: var(--ds-color-border-focus);
-  box-shadow: 0 0 0
-    calc(
-      var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
-        var(--ds-border-width-focus-outer)
-    )
-    var(--ds-color-border-focus-gap);
+/* ── hover · focus (같은 라인) ─────────────────────────────────────────── */
+
+/* 두 속성은 focusWithRing 이 붙인다. 코드로 옮긴 포커스에서 라인을 보일지 정한다 */
+.close:focus-visible:not([data-focus-hidden='true']),
+.close[data-focus-visible='true'] {
+  --_line: var(--ds-color-border-focus);
+  --_band: var(--ds-color-border-focus-gap);
+  --_style: solid;
+}
+/* 터치 기기는 누른 뒤에도 :hover 가 남으므로, 마우스를 쓰는 기기에만 적용한다 */
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    --_line: var(--ds-color-border-focus);
+    --_band: var(--ds-color-border-focus-gap);
+    --_style: solid;
+  }
 }
 
 @media (forced-colors: active) {
   .close {
-    outline-style: none;
-  }
-  .close:focus-visible,
-  .close:hover {
-    outline-style: solid;
+    outline-style: var(--_style);
   }
 }
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef } from 'react';
-import { Pin } from 'lucide-react';
+import { QuestionMark } from 'lucide-react';
 import { IconButton } from '../../../icon-button/react/src/index';
 import { Tooltip } from '../src/Tooltip';
 import { tooltipPlacements } from '../src/tooltip.props.gen';
@@ -13,8 +13,8 @@ const meta = {
   tags: ['autodocs'],
   parameters: { dsComponent: 'tooltip', dsExamples: 'playground' },
   args: {
-    content: '메모를 위에 고정해요',
-    children: <IconButton icon={<Pin />} label="고정" variant="secondary" />,
+    content: '메모는 이 브라우저에만 저장돼요',
+    children: <IconButton icon={<QuestionMark />} label="저장 안내" variant="secondary" />,
   },
   argTypes: {
     placement: { control: 'inline-radio', options: tooltipPlacements },

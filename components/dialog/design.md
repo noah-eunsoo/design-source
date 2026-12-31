@@ -37,6 +37,7 @@ status: review # draft | review | stable | deprecated
 | 화면 끝과의 여백 | 좌우 `spacing.inset.lg` · 위아래 `spacing.layout.sm`                 |
 
 - 그림자는 쓰지 않는다. 막과 테두리로 구분한다.
+- 버튼은 왼쪽에 `secondary`(취소), 오른쪽에 `primary`(주요 동작)를 둔다.
 
 ## 색
 

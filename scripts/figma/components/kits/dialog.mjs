@@ -44,7 +44,7 @@ const draw = ({ size }) => {
       // 내용과 버튼 사이는 gap.xl(24)이다. 위의 gap.sm(8)에 여백 inset.lg(16)를 더해 맞춘다
       box({ d: 'h', j: 'end', g: 'sm', pt: 'lg', w: 'fill', n: 'actions' }, [
         button('secondary', '취소'),
-        button('danger', '삭제'),
+        button('primary', '삭제'),
       ]),
     ],
   );

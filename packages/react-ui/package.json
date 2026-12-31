@@ -24,6 +24,7 @@
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css",
+    "./focus.css": "./dist/focus.css",
     "./theme.example.css": "./dist/theme.example.css",
     "./*/props.json": "./docs/*/props.json",
     "./package.json": "./package.json"

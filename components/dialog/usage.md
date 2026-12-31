@@ -44,7 +44,7 @@ npm install @noah-eunsoo/react-ui
   actions={
     <>
       <Button variant="secondary" label="취소" onClick={close} />
-      <Button variant="danger" label="삭제" onClick={remove} />
+      <Button label="삭제" onClick={remove} />
     </>
   }
 >
@@ -60,7 +60,12 @@ npm install @noah-eunsoo/react-ui
   title="이름 바꾸기"
   onClose={close}
   initialFocusRef={nameRef}
-  actions={<Button label="저장" onClick={save} />}
+  actions={
+    <>
+      <Button variant="secondary" label="취소" onClick={close} />
+      <Button label="저장" onClick={save} />
+    </>
+  }
 >
   <Label htmlFor="name" label="이름" />
   <Input id="name" ref={nameRef} placeholder="새 이름" fullWidth />
@@ -72,6 +77,17 @@ npm install @noah-eunsoo/react-ui
 const [open, setOpen] = useState(false);
 const close = () => setOpen(false);
 ```
+
+## 코드로 포커스 옮기기 (`focusWithRing`)
+
+```tsx
+// 저장에 실패하면 틀린 칸으로 포커스를 옮기고 라인을 보인다
+import { focusWithRing } from '@noah-eunsoo/react-ui';
+focusWithRing(emailRef.current, { showRing: true });
+```
+
+- Dialog는 여닫을 때 이 함수를 스스로 쓴다. 키보드로 열고 닫으면 라인이 보이고, 마우스면 보이지 않는다.
+- 규칙은 [공통 규칙](../../docs/guidelines/common.md)의 "코드로 포커스를 옮길 때"에 있다.
 
 ## 언제 쓰지 않나
 
@@ -91,4 +107,5 @@ const close = () => setOpen(false);
 ## 문구 규칙
 
 - 제목은 무엇을 하는지 묻는다: "메모를 삭제할까요?". "확인"이나 "알림"처럼 쓰지 않는다.
+- 왼쪽은 `secondary`(취소), 오른쪽은 `primary`(주요 동작) 버튼이다.
 - 버튼은 할 일을 그대로 쓴다: "삭제" · "취소". "예" · "아니오"로 쓰지 않는다.

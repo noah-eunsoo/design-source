@@ -71,7 +71,7 @@ export function checkPackage({ name, manifest, files, read, components = [], tok
   if (name === 'react-ui') {
     // 서비스가 react-ui 하나만 설치해도 토큰이 함께 들어와야 한다
     need(manifest.dependencies?.[TOKENS], `${TOKENS} 가 dependencies 에 없습니다`);
-    for (const css of ['tokens.css', 'fonts.css'])
+    for (const css of ['tokens.css', 'fonts.css', 'focus.css'])
       need(
         text(`dist/${css}`).includes(`'${TOKENS}/${css}'`),
         `dist/${css} 가 토큰 패키지의 파일을 불러오지 않습니다`,

@@ -113,6 +113,8 @@ for (const S of SETS) {
   if (!set) { set = figma.combineAsVariants(nodes, pg); set.name = S.name; set.fills = []; set.strokes = []; } else for (const c of fresh) set.appendChild(c);
   set.description = '저장소 components/' + PAGE + '에서 만든 컴포넌트. 직접 고치지 않고 문서와 props.json을 고친다.'; set.clipsContent = false;
   const P = {};
+  // 기본 글자가 바뀌었으면 속성의 기본값도 바꾼다
+  for (const [n, v] of Object.entries({ ...S.texts, ...S.flags })) { const k = key(set, n); if (k && set.componentPropertyDefinitions[k].defaultValue !== v) set.editComponentProperty(k, { defaultValue: v }); }
   for (const [n, v] of Object.entries(S.texts)) P[n] = key(set, n) ?? set.addComponentProperty(n, 'TEXT', v);
   for (const [n, v] of Object.entries(S.flags)) P[n] = key(set, n) ?? set.addComponentProperty(n, 'BOOLEAN', v);
   for (const [n, f, p] of refs) n.componentPropertyReferences = { ...(n.componentPropertyReferences ?? {}), [f]: P[p] };
@@ -124,7 +126,7 @@ for (const s of SCREENS) {
   for (const k of s.k) await draw(k, f);
   if (s.list) {
     const set = sets[s.list], head = f.findOne((n) => n.name === '머리글');
-    const items = set.children.map((c) => { const q = Object.values(c.variantProperties); return [c, at(head.children.find((n) => n.name === q.at(-1))), at(f.findOne((n) => n.name === (q.slice(0, -1).join(' · ') || s.list)))]; });
+    const items = set.children.map((c) => { const q = Object.values(c.variantProperties); return [c, at(head.children.find((n) => n.name === q.at(-1))), at(f.findOne((n) => n.type === 'FRAME' && n.name === (q.slice(0, -1).join(' · ') || s.list)))]; });
     const X = Math.min(...items.map((i) => i[1].x)) - 8, Y = Math.min(...items.map((i) => i[2].y));
     pg.appendChild(set); set.x = X; set.y = Y; set.resizeWithoutConstraints(at(head).x + at(head).width - X, Math.max(...items.map((i) => i[2].y + i[2].height)) - Y);
     for (const [c, x, y] of items) { c.x = x.x - X; c.y = y.y - Y + (y.height - c.height) / 2; }

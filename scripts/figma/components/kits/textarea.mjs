@@ -16,7 +16,7 @@ export default field('textarea', 'Textarea', '메모를 입력하세요', ({ siz
       bd,
       bw,
       r: 'control',
-      clip: state !== 'focus',
+      clip: !/hover|focus/.test(state),
     },
     [
       text(empty ? '메모를 입력하세요' : '오늘 할 일', {
@@ -25,7 +25,7 @@ export default field('textarea', 'Textarea', '메모를 입력하세요', ({ siz
         c: `text/${c}`,
         t: empty ? 'placeholder' : 'value',
       }),
-      ...(state === 'focus' ? [ring('control')] : []),
+      ...(/hover|focus/.test(state) ? [ring('control')] : []),
     ],
   );
 });

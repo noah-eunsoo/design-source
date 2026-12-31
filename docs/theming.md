@@ -13,6 +13,7 @@ cp node_modules/@noah-eunsoo/react-ui/dist/theme.example.css src/theme.css   # �
 // 앱 진입점 (예: src/main.tsx, Next.js는 app/layout.tsx)
 import '@noah-eunsoo/react-ui/fonts.css';
 import '@noah-eunsoo/react-ui/tokens.css';
+import '@noah-eunsoo/react-ui/focus.css'; // 선택: 링크 · 버튼에도 같은 포커스 라인
 import './theme.css'; // 반드시 마지막
 ```
 
@@ -20,6 +21,7 @@ import './theme.css'; // 반드시 마지막
 | ------------------- | ---------------------------- | ------------------------------------ | ---------------- |
 | `fonts.css`         | 패키지                       | 기본 폰트(Noto Sans KR) 웹폰트       | 아니오 (빼도 됨) |
 | `tokens.css`        | 패키지                       | design-source 기본값 (모든 CSS 변수) | **아니오**       |
+| `focus.css`         | 패키지                       | 컴포넌트가 아닌 요소의 포커스 라인   | 아니오 (빼도 됨) |
 | `theme.example.css` | 패키지                       | 테마 템플릿. 불러오지 않음           | 아니오           |
 | `theme.css`         | **서비스** (템플릿을 복사함) | 서비스 테마. 변수를 덮어쓴다         | **예**           |
 
@@ -68,10 +70,10 @@ npm update @noah-eunsoo/react-ui
 | 변수                             | 라이트 (참조)  | 다크 (참조)    | 용도                                                         |
 | -------------------------------- | -------------- | -------------- | ------------------------------------------------------------ |
 | `--ds-color-primary`             | `sky-400`      | `sky-400`      | 주요 동작 배경 (밝은 색이라 흰 배경 위 글자색으로 쓰지 않음) |
-| `--ds-color-primary-hover`       | `sky-500`      | `sky-500`      | primary 위에 마우스 (Button은 쓰지 않음)                     |
+| `--ds-color-primary-hover`       | `sky-500`      | `sky-500`      | primary 위에 마우스 (지금 쓰는 컴포넌트 없음)                |
 | `--ds-color-primary-pressed`     | `navy-600`     | `navy-600`     | primary를 누르는 동안                                        |
 | `--ds-color-danger`              | `red-600`      | `red-600`      | 위험 동작(삭제 등) 버튼 배경                                 |
-| `--ds-color-danger-hover`        | `red-700`      | `red-700`      | danger 위에 마우스 (Button은 쓰지 않음)                      |
+| `--ds-color-danger-hover`        | `red-700`      | `red-700`      | danger 위에 마우스 (지금 쓰는 컴포넌트 없음)                 |
 | `--ds-color-danger-pressed`      | `red-800`      | `red-800`      | danger를 누르는 동안                                         |
 | `--ds-color-text-default`        | `navy-900`     | `gray-50`      | 기본 글자                                                    |
 | `--ds-color-text-subtle`         | `gray-600`     | `gray-300`     | 보조 글자                                                    |
@@ -82,7 +84,7 @@ npm update @noah-eunsoo/react-ui
 | `--ds-color-text-on-danger`      | `white`        | `white`        | danger 위 글자                                               |
 | `--ds-color-background-default`  | `white`        | `midnight-900` | 기본 배경                                                    |
 | `--ds-color-background-subtle`   | `gray-50`      | `midnight-800` | 구분되는 배경                                                |
-| `--ds-color-background-hover`    | `sky-100`      | `midnight-700` | 중립 요소 위에 마우스 (Button은 쓰지 않음)                   |
+| `--ds-color-background-hover`    | `sky-100`      | `midnight-700` | 중립 요소 위에 마우스 (지금 쓰는 컴포넌트 없음)              |
 | `--ds-color-background-pressed`  | `navy-600`     | `navy-600`     | 중립 버튼을 누르는 동안                                      |
 | `--ds-color-background-disabled` | `gray-200`     | `gray-800`     | 비활성 컨트롤 배경                                           |
 | `--ds-color-background-backdrop` | `midnight-900` | `midnight-900` | Dialog 뒤를 덮는 막(반투명)                                  |

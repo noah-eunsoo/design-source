@@ -15,7 +15,7 @@ export default field('input', 'Input', 'name@example.com', ({ size, state }) => 
       bd,
       bw,
       r: 'control',
-      clip: state !== 'focus',
+      clip: !/hover|focus/.test(state),
     },
     [
       text(empty ? 'name@example.com' : 'mina@example.com', {
@@ -24,7 +24,7 @@ export default field('input', 'Input', 'name@example.com', ({ size, state }) => 
         c: `text/${c}`,
         t: empty ? 'placeholder' : 'value',
       }),
-      ...(state === 'focus' ? [ring('control')] : []),
+      ...(/hover|focus/.test(state) ? [ring('control')] : []),
     ],
   );
 });

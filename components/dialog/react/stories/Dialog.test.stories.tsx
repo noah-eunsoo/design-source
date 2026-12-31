@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef, useRef, useState } from 'react';
 import { expect, fn, waitFor } from 'storybook/test';
 import { Dialog, type DialogProps } from '../src/Dialog';
+import { focusWithRing } from '../src/focus-with-ring';
 
 // Dialog 동작 테스트 — spec.md 완료 기준 · a11y.md 체크리스트 (npm run test)
 // 진짜 Esc 와 Tab 가두기는 브라우저가 한다. 테스트의 키 입력은 흉내라서 Esc 는 브라우저가 보내는 cancel 이벤트로 확인한다.
@@ -131,5 +132,56 @@ export const Layout: Story = {
     await expect(box.bottom).toBeLessThanOrEqual(window.innerHeight);
     await expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight);
     await expect(dialog.scrollWidth).toBe(dialog.clientWidth);
+  },
+};
+
+/** focusWithRing: 라인을 보일지 정하고, 포커스가 떠나면 붙인 속성을 모두 지운다 */
+export const FocusWithRing: Story = {
+  render: () => (
+    <>
+      <h2>제목</h2>
+      <button>확인</button>
+      <button disabled>비활성</button>
+    </>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: '확인' });
+    const title = canvas.getByRole('heading');
+    focusWithRing(button, { showRing: true });
+    await expect(button).toHaveFocus();
+    await expect(button).toHaveAttribute('data-focus-visible', 'true');
+    focusWithRing(button, { showRing: false });
+    await expect(button).not.toHaveAttribute('data-focus-visible');
+    await expect(button).toHaveAttribute('data-focus-hidden', 'true');
+    await userEvent.keyboard('{Enter}');
+    await expect(button).not.toHaveAttribute('data-focus-hidden');
+    await expect(button).toHaveAttribute('data-focus-visible', 'true');
+
+    focusWithRing(title, { showRing: true });
+    await expect(title).toHaveFocus();
+    await expect(title).toHaveAttribute('tabindex', '-1');
+    await expect(button).not.toHaveAttribute('data-focus-hidden');
+
+    button.focus();
+    await expect(title.getAttributeNames()).toEqual([]);
+
+    const off = canvas.getByRole('button', { name: '비활성' });
+    focusWithRing(off, { showRing: true });
+    await expect(off.getAttributeNames()).toEqual(['disabled']);
+    focusWithRing(null, { showRing: true });
+  },
+};
+
+/** 닫기 버튼도 두 속성을 따른다 */
+export const CloseRing: Story = {
+  args: { open: true },
+  play: async ({ canvas }) => {
+    const close = canvas.getByRole('button', { name: '닫기' });
+    const line = () => getComputedStyle(close).outlineColor;
+    const CLEAR = 'rgba(0, 0, 0, 0)';
+    focusWithRing(close, { showRing: false });
+    await waitFor(() => expect(line()).toBe(CLEAR));
+    focusWithRing(close, { showRing: true });
+    await waitFor(() => expect(line()).not.toBe(CLEAR));
   },
 };

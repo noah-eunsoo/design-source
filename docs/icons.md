@@ -27,6 +27,7 @@ design-source의 아이콘은 **[Lucide](https://lucide.dev)**를 씁니다. 코
 | `x`             | Dialog의 닫기, IconButton 예시(닫기), Figma 사용 예시의 "나쁜 예" | ISC + MIT (Feather 유래) | `X`                    | `icon/x`                                |
 | `trash`         | IconButton 예시(삭제)                                             | ISC + MIT (Feather 유래) | `Trash`                | `icon/trash`                            |
 | `pin`           | IconButton 예시(고정)                                             | ISC                      | `Pin`                  | `icon/pin`, 채운 것은 `icon/pin-filled` |
+| `question-mark` | Tooltip 예시(안내)                                                | ISC                      | `QuestionMark`         | `icon/question-mark`                    |
 
 새 아이콘을 쓰면 이 표에 추가합니다.
 

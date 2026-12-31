@@ -12,6 +12,7 @@ cp node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css   # 처
 ```ts
 import '@noah-eunsoo/tokens/fonts.css'; // 기본 폰트 (Noto Sans KR)
 import '@noah-eunsoo/tokens/tokens.css'; // CSS 변수 --ds-*
+import '@noah-eunsoo/tokens/focus.css'; // 선택: 링크 · 버튼의 공통 포커스 라인
 import './theme.css'; // 서비스 테마. 반드시 마지막
 ```
 

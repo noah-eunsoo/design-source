@@ -30,19 +30,19 @@ status: review # draft | review | stable | deprecated
 
 ## 상태 표
 
-| 상태     | 배경                        | 글자                                              | 테두리                               | 두께                   |
-| -------- | --------------------------- | ------------------------------------------------- | ------------------------------------ | ---------------------- |
-| 기본     | `color.background.default`  | 값 `color.text.default`, 예시 `color.text.subtle` | `color.border.strong`                | `border-width.default` |
-| hover    | `color.background.hover`    | (기본과 같음)                                     | (기본과 같음)                        | (기본과 같음)          |
-| focus    | (기본과 같음)               | (기본과 같음)                                     | (기본과 같음) + 바깥 4px 포커스 라인 | (기본과 같음)          |
-| invalid  | (기본과 같음)               | (기본과 같음)                                     | `color.status.danger`                | `border-width.strong`  |
-| readOnly | `color.background.subtle`   | (기본과 같음)                                     | `color.border.default`               | (기본과 같음)          |
-| disabled | `color.background.disabled` | `color.text.disabled`                             | `color.border.disabled`              | (기본과 같음)          |
+| 상태     | 배경                        | 글자                                              | 테두리                                      | 두께                   |
+| -------- | --------------------------- | ------------------------------------------------- | ------------------------------------------- | ---------------------- |
+| 기본     | `color.background.default`  | 값 `color.text.default`, 예시 `color.text.subtle` | `color.border.strong`                       | `border-width.default` |
+| hover    | (기본과 같음)               | (기본과 같음)                                     | (기본과 같음) + 바깥 4px 라인. focus와 같다 | (기본과 같음)          |
+| focus    | (기본과 같음)               | (기본과 같음)                                     | (기본과 같음) + 바깥 4px 포커스 라인        | (기본과 같음)          |
+| invalid  | (기본과 같음)               | (기본과 같음)                                     | `color.status.danger`                       | `border-width.strong`  |
+| readOnly | `color.background.subtle`   | (기본과 같음)                                     | `color.border.default`                      | (기본과 같음)          |
+| disabled | `color.background.disabled` | `color.text.disabled`                             | `color.border.disabled`                     | (기본과 같음)          |
 
 - 테두리를 `border.strong`으로 둔다. 칸의 경계는 배경과 3:1 이상 차이가 나야 하는데 `border.default`는 모자란다.
 - 오류는 색과 **두께**로 함께 구분한다. 이유는 글자로 따로 적는다.
 - 포커스 라인은 [공통 규칙](../../docs/guidelines/common.md)과 같다. 입력칸은 마우스로 눌러도 보인다. 글자를 어디에 입력하는지 알아야 해서 브라우저가 그렇게 정한다.
-- hover는 배경만 바꾼다. Button처럼 라인을 쓰면 포커스와 구분되지 않는다.
+- hover와 focus는 같은 라인을 쓴다. 배경색은 바꾸지 않는다. `readOnly`와 `disabled`에는 hover 표시가 없다.
 
 ## 모션
 

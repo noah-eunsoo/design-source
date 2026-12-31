@@ -28,6 +28,9 @@ export type TooltipProps = TooltipBaseProps &
 // React 18 의 타입에는 popover 가 없어서 따로 둔다. 다른 요소에 가리거나 잘리지 않게 맨 위에 그린다
 const POPOVER = { popover: 'manual' } as const;
 
+// 포커스 라인이 보일 때만 나온다. 두 속성은 focusWithRing 이 붙인다
+const RING = ":focus-visible:not([data-focus-hidden='true']), [data-focus-visible='true']";
+
 /** 마우스를 올리거나 키보드로 포커스하면 나오는 짧은 설명 */
 export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(props, ref) {
   const {
@@ -101,7 +104,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       }}
       onFocus={(event) => {
         onFocus?.(event);
-        if (event.target.matches(':focus-visible')) core.focus();
+        if (event.target.matches(RING)) core.focus();
       }}
       onBlur={(event) => {
         onBlur?.(event);

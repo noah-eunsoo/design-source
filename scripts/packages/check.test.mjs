@@ -50,6 +50,7 @@ const ui = (change = () => {}) =>
         'dist/index.d.ts': `export * from './chip/index.js';`,
         'dist/tokens.css': `@import '@noah-eunsoo/tokens/tokens.css';`,
         'dist/fonts.css': `@import '@noah-eunsoo/tokens/fonts.css';`,
+        'dist/focus.css': `@import '@noah-eunsoo/tokens/focus.css';`,
         'dist/chip/index.d.ts': '',
         'dist/chip/index.js': `'use client';\nimport './index.css';\nimport { useState } from "react";`,
         'dist/chip/index.css': '.ds-chip-root { color: var(--ds-color-primary); }',

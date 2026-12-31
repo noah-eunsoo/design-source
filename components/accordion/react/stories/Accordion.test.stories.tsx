@@ -168,3 +168,14 @@ export const Core: Story = {
     await expect(core.getOpen()).toEqual(['a']);
   },
 };
+
+/** 펼친 내용은 제목 줄에서 16px 떨어져 있다 */
+export const Gap: Story = {
+  args: { defaultOpen: ['a'] },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: '배송' }).getBoundingClientRect();
+    const panel = canvas.getByText('2~3일 걸려요');
+    await expect(getComputedStyle(panel).paddingTop).toBe('16px');
+    await expect(panel.getBoundingClientRect().top).toBe(button.bottom);
+  },
+};

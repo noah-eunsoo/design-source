@@ -23,6 +23,7 @@ const ICON_NAMES = [
   'pin',
   'minus',
   'chevron-down',
+  'question-mark',
 ];
 const FILLED = ['pin']; // 코드에서 채워서도 쓰는 아이콘 → icon/<이름>-filled
 const LICENSE =

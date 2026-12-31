@@ -9,11 +9,7 @@ export default kit({
   draw: ({ size, checked, state }) => {
     const off = state === 'disabled';
     const on = checked !== 'unchecked';
-    const bg = off
-      ? 'background/disabled'
-      : on
-        ? ({ hover: 'primary-hover' }[state] ?? 'primary')
-        : ({ hover: 'background/hover' }[state] ?? 'background/default');
+    const bg = off ? 'background/disabled' : 'background/default';
     const bd = { disabled: 'border/disabled', invalid: 'status/danger' }[state] ?? 'border/strong';
     // 아이콘은 네모에서 테두리 2px씩을 뺀 안쪽 크기다. 변수가 없는 크기라 계산한 값을 쓴다
     const inner = { sm: 12, md: 16, lg: 20 }[size];
@@ -37,11 +33,11 @@ export default kit({
                 icon(
                   checked === 'checked' ? 'check' : 'minus',
                   inner,
-                  off ? 'text/disabled' : 'text/on-primary',
+                  off ? 'text/disabled' : 'text/default',
                 ),
               ]
             : []),
-          ...(state === 'focus' ? [ring('mark')] : []),
+          ...(/hover|focus/.test(state) ? [ring('mark')] : []),
         ],
       ),
       text('약관에 동의합니다', {

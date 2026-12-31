@@ -84,7 +84,7 @@ export function comparisonOf({ name, values, cell }) {
 /** 입력칸의 상태 표(input · textarea · select의 design.md): [배경, 글자, 테두리, 두께] */
 export const FIELD = {
   default: ['default', 'subtle', 'border/strong'],
-  hover: ['hover', 'subtle', 'border/strong'],
+  hover: ['default', 'subtle', 'border/strong'],
   focus: ['default', 'subtle', 'border/strong'],
   filled: ['default', 'default', 'border/strong'],
   invalid: ['default', 'default', 'status/danger', 'strong'],
@@ -172,11 +172,16 @@ const READERS = {
   Accordion: (a, kids) => {
     const open = [...(a.defaultOpen ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
     return box(
-      { d: 'v', n: 'Accordion' },
+      { d: 'v', w: 'fill', n: 'Accordion' },
       kids.map(({ item, ...k }) =>
         open.includes(item.value)
-          ? { ...k, b: { ...k.b, expanded: 'expanded' }, t: { ...k.t, content: item.content } }
-          : k,
+          ? {
+              ...k,
+              w: 'fill',
+              b: { ...k.b, expanded: 'expanded' },
+              t: { ...k.t, content: item.content },
+            }
+          : { ...k, w: 'fill' },
       ),
     );
   },

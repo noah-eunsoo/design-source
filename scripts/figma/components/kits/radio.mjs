@@ -9,11 +9,7 @@ export default kit({
   draw: ({ size, checked, state }) => {
     const off = state === 'disabled';
     const on = checked === 'checked';
-    const bg = off
-      ? 'background/disabled'
-      : on
-        ? ({ hover: 'primary-hover' }[state] ?? 'primary')
-        : ({ hover: 'background/hover' }[state] ?? 'background/default');
+    const bg = off ? 'background/disabled' : 'background/default';
     const bd = { disabled: 'border/disabled', invalid: 'status/danger' }[state] ?? 'border/strong';
     // 점은 원의 절반이다. 변수가 없는 크기라 계산한 값을 쓴다
     const dot = { sm: 8, md: 10, lg: 12 }[size];
@@ -38,12 +34,12 @@ export default kit({
                   n: 'dot',
                   w: dot,
                   h: dot,
-                  bg: off ? 'text/disabled' : 'text/on-primary',
+                  bg: off ? 'text/disabled' : 'text/default',
                   r: 'pill',
                 }),
               ]
             : []),
-          ...(state === 'focus' ? [ring('pill')] : []),
+          ...(/hover|focus/.test(state) ? [ring('pill')] : []),
         ],
       ),
       text('최신순', {

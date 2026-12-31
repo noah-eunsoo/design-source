@@ -30,18 +30,21 @@ npm install @noah-eunsoo/react-ui
 ```
 
 ```tsx
-// 아이콘 버튼이 무엇을 하는지 알리기. 이름과 같으면 한 번만 읽힌다
-<Tooltip content="고정">
-  <IconButton icon={<Pin />} label="고정" />
+// 물음표 버튼으로 설명 더하기
+<Tooltip content="메모는 이 브라우저에만 저장돼요">
+  <IconButton icon={<QuestionMark />} label="저장 안내" variant="secondary" />
 </Tooltip>
 ```
 
 ```tsx
-// 이름에 다 담지 못한 설명 더하기
+// 아래쪽에 보여주기
 <Tooltip content="7일 동안 되돌릴 수 있어요" placement="bottom">
-  <Button label="비우기" variant="secondary" />
+  <IconButton icon={<QuestionMark />} label="삭제 안내" variant="secondary" />
 </Tooltip>
 ```
+
+- 아이콘은 `lucide-react`의 `QuestionMark`다.
+- 설명이 버튼의 이름과 같으면 스크린리더는 한 번만 읽는다.
 
 ## 언제 쓰지 않나
 

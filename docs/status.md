@@ -124,6 +124,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 
 첫 한 바퀴에는 넣지 않기로 한 일이다(2026-12-31 결정). 아직 만들지 않았다.
 
+- [ ] Button · IconButton · 가이드 사이트에도 hover와 포커스 규칙(`pointer: fine`, `data-focus-*`)을 맞추고, 규칙을 어긴 CSS를 자동 검사로 막기
 - [ ] Select의 펼친 목록 직접 보기: 운영체제가 그려서 자동으로 확인할 수 없다. macOS · Windows · 휴대폰
 - [ ] 초기화 명령: 테마 템플릿 복사, 린트와 AI 규칙 연결을 한 번에
 - [ ] 서비스용 린트 패키지: HTML `<button>` 직접 사용, 값 하드코딩 막기
@@ -134,36 +135,39 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 
 ## 결정한 것
 
-| 결정                       | 내용                                                                                                                                                                          |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 컴포넌트 구분 속성         | `data-ds="button"` 사용. 상태는 `data-ds-state`, 설치형 복사본은 `data-ds-local`                                                                                              |
-| 패키지 소유와 이름         | 개인 계정. `@noah-eunsoo/react-ui`처럼 프레임워크를 표시. 토큰처럼 무관한 것은 표시하지 않음                                                                                  |
-| React 패키지는 하나        | 모든 컴포넌트를 `react-ui`에 넣는다. 설치와 업데이트가 쉽지만 버전이 함께 오른다([vision.md](vision.md#왜-패키지-하나인가))                                                   |
-| 코어 배포                  | 지금은 `react-ui`에 포함. Angular를 시작할 때 `@noah-eunsoo/core` 하나로 배포([vision.md](vision.md#코어-규칙))                                                               |
-| 폴더 구조                  | `components/<이름>/` 아래에 `core/`, `react/`를 두고 `packages/react-ui`가 모아서 빌드한다                                                                                    |
-| 상태가 있는 첫 컴포넌트    | 아코디언. 순수 TypeScript 코어 + React 연결부. Angular는 나중에                                                                                                               |
-| 코어와 연결부의 버전       | 같은 컴포넌트끼리 같은 번호                                                                                                                                                   |
-| `button.state.ts` 위치     | Button의 React 코드 안. 상태를 기억하지 않는 계산 함수 하나라서 패키지로 빼지 않는다                                                                                          |
-| 시작 버전                  | 1.0.0. 0.x는 `npm update`가 0.1.0에서 0.2.0으로 올려 주지 않는다                                                                                                              |
-| 버전 PR                    | GitHub Actions가 만든다. 머지는 사람이 한다                                                                                                                                   |
-| 머지                       | AI는 PR까지 만들고 머지는 사람이 한다. 버전 PR도 같다                                                                                                                         |
-| 문서 `stable` 기준         | Figma 비교와 접근성 확인까지 마친 뒤. 지금 환경에서 할 수 없는 항목(NVDA)은 "확인 전"으로 남긴다                                                                              |
-| 버전 PR의 CI               | Actions가 만든 PR의 CI는 승인을 기다린다(첫 배포에서 확인). 사람이 "Approve workflows to run"을 누른다. 별도 토큰은 만들지 않는다                                             |
-| 복사본의 HTML `<button>`   | `local/`에 있고 머리 정보를 갖춘 파일만 허용. 나머지 린트 규칙은 똑같이 적용                                                                                                  |
-| 메이저별 고정 시점         | 태그(`react-ui-v1`)가 그 메이저의 마지막 배포를 가리킨다                                                                                                                      |
-| 복사본 머리 정보           | 원본 버전 · 이유 · 이슈를 적는다. 지금은 문서를 보고 직접 채운다. 자동 복사 명령은 다음 과제                                                                                  |
-| Button 색                  | 배경 sky, 글자 · 포커스 navy. 단색만 쓴다. 서비스가 쓰던 `blue` 원색은 이름을 지키려고 남긴다                                                                                 |
-| Button 모양                | 알약 모양. `radius.pill`을 쓰고 `radius.control`(8px)은 바꾸지 않는다                                                                                                         |
-| 포커스 표시                | 모든 컴포넌트가 바깥 4px에 띠 → 선 → 띠로 그린다. 둘레에 4px 여유가 필요하다([common.md](guidelines/common.md))                                                               |
-| Button hover · pressed     | hover는 포커스와 같은 라인. pressed는 남색(#304F9F) 배경에 흰 글자이고 danger만 진한 빨강 유지. 두 모드 같음                                                                  |
-| 비활성 두 가지             | `disabled`는 포커스를 받지 않는다. `aria-disabled`는 포커스를 받고, 클릭을 막고, `onDisabledClick`으로 이유를 안내한다                                                        |
-| 다크 모드                  | `data-theme="dark"`를 붙였을 때만 켠다. 기기 설정은 서비스가 원할 때 따르게 한다([theming.md](theming.md#다크-모드)). 배경은 회색 대신 짙은 남색                              |
-| Figma의 다크 모드          | 버튼은 하나만 두고 프레임의 변수 모드(Light · Dark)로 바꾼다. 다크용 컴포넌트를 따로 만들지 않는다                                                                            |
-| 새 컴포넌트의 바탕         | 폼과 Dialog는 HTML 요소, Accordion과 Tooltip은 `core/`에 상태 로직을 두고 직접 만든다. W3C 패턴과 다른 점은 a11y.md에 이유와 함께 적는다                                      |
-| Label과 입력칸             | 따로 만든다. 묶은 TextField는 만들지 않는다                                                                                                                                   |
-| IconButton                 | Button에 넣지 않고 새 컴포넌트로 추가. 이름 속성은 `label`(필수). 상태가 바뀌면 아이콘과 이름을 함께 바꾼다([이슈 #7](https://github.com/noah-eunsoo/design-source/issues/7)) |
-| Button과 IconButton의 코드 | 두 벌로 둔다. 폴더 하나만 복사해도 동작해야 하기 때문이다. 색과 라인이 어긋나면 테스트(`SameAsButton`)가 실패한다                                                             |
-| 전환                       | 색은 누를 때 0.2초, 뗄 때 즉시. 라인은 0.1초. 동작 줄이기 설정에서는 끈다. 모든 컴포넌트가 따른다([common.md](guidelines/common.md#모션))                                     |
+| 결정                       | 내용                                                                                                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 컴포넌트 구분 속성         | `data-ds="button"` 사용. 상태는 `data-ds-state`, 설치형 복사본은 `data-ds-local`                                                                                                                                    |
+| 패키지 소유와 이름         | 개인 계정. `@noah-eunsoo/react-ui`처럼 프레임워크를 표시. 토큰처럼 무관한 것은 표시하지 않음                                                                                                                        |
+| React 패키지는 하나        | 모든 컴포넌트를 `react-ui`에 넣는다. 설치와 업데이트가 쉽지만 버전이 함께 오른다([vision.md](vision.md#왜-패키지-하나인가))                                                                                         |
+| 코어 배포                  | 지금은 `react-ui`에 포함. Angular를 시작할 때 `@noah-eunsoo/core` 하나로 배포([vision.md](vision.md#코어-규칙))                                                                                                     |
+| 폴더 구조                  | `components/<이름>/` 아래에 `core/`, `react/`를 두고 `packages/react-ui`가 모아서 빌드한다                                                                                                                          |
+| 상태가 있는 첫 컴포넌트    | 아코디언. 순수 TypeScript 코어 + React 연결부. Angular는 나중에                                                                                                                                                     |
+| 코어와 연결부의 버전       | 같은 컴포넌트끼리 같은 번호                                                                                                                                                                                         |
+| `button.state.ts` 위치     | Button의 React 코드 안. 상태를 기억하지 않는 계산 함수 하나라서 패키지로 빼지 않는다                                                                                                                                |
+| 시작 버전                  | 1.0.0. 0.x는 `npm update`가 0.1.0에서 0.2.0으로 올려 주지 않는다                                                                                                                                                    |
+| 버전 PR                    | GitHub Actions가 만든다. 머지는 사람이 한다                                                                                                                                                                         |
+| 머지                       | AI는 PR까지 만들고 머지는 사람이 한다. 버전 PR도 같다                                                                                                                                                               |
+| 문서 `stable` 기준         | Figma 비교와 접근성 확인까지 마친 뒤. 지금 환경에서 할 수 없는 항목(NVDA)은 "확인 전"으로 남긴다                                                                                                                    |
+| 버전 PR의 CI               | Actions가 만든 PR의 CI는 승인을 기다린다(첫 배포에서 확인). 사람이 "Approve workflows to run"을 누른다. 별도 토큰은 만들지 않는다                                                                                   |
+| 복사본의 HTML `<button>`   | `local/`에 있고 머리 정보를 갖춘 파일만 허용. 나머지 린트 규칙은 똑같이 적용                                                                                                                                        |
+| 메이저별 고정 시점         | 태그(`react-ui-v1`)가 그 메이저의 마지막 배포를 가리킨다                                                                                                                                                            |
+| 복사본 머리 정보           | 원본 버전 · 이유 · 이슈를 적는다. 지금은 문서를 보고 직접 채운다. 자동 복사 명령은 다음 과제                                                                                                                        |
+| Button 색                  | 배경 sky, 글자 · 포커스 navy. 단색만 쓴다. 서비스가 쓰던 `blue` 원색은 이름을 지키려고 남긴다                                                                                                                       |
+| Button 모양                | 알약 모양. `radius.pill`을 쓰고 `radius.control`(8px)은 바꾸지 않는다                                                                                                                                               |
+| 포커스 표시                | 모든 컴포넌트가 바깥 4px에 띠 → 선 → 띠로 그린다. 둘레에 4px 여유가 필요하다([common.md](guidelines/common.md))                                                                                                     |
+| Button hover · pressed     | hover는 포커스와 같은 라인. pressed는 남색(#304F9F) 배경에 흰 글자이고 danger만 진한 빨강 유지. 두 모드 같음                                                                                                        |
+| hover와 포커스             | 모든 컴포넌트가 hover에 포커스와 같은 라인을 쓰고 배경을 바꾸지 않는다. 라인은 `:focus-visible`, hover는 마우스를 쓰는 기기에만. 코드로 옮긴 포커스는 `focusWithRing`으로 정한다([common.md](guidelines/common.md)) |
+| Checkbox · Radio의 선택    | 배경을 칠하지 않고 아이콘만 보인다                                                                                                                                                                                  |
+| Dialog 버튼                | 왼쪽 `secondary`, 오른쪽 `primary`                                                                                                                                                                                  |
+| 비활성 두 가지             | `disabled`는 포커스를 받지 않는다. `aria-disabled`는 포커스를 받고, 클릭을 막고, `onDisabledClick`으로 이유를 안내한다                                                                                              |
+| 다크 모드                  | `data-theme="dark"`를 붙였을 때만 켠다. 기기 설정은 서비스가 원할 때 따르게 한다([theming.md](theming.md#다크-모드)). 배경은 회색 대신 짙은 남색                                                                    |
+| Figma의 다크 모드          | 버튼은 하나만 두고 프레임의 변수 모드(Light · Dark)로 바꾼다. 다크용 컴포넌트를 따로 만들지 않는다                                                                                                                  |
+| 새 컴포넌트의 바탕         | 폼과 Dialog는 HTML 요소, Accordion과 Tooltip은 `core/`에 상태 로직을 두고 직접 만든다. W3C 패턴과 다른 점은 a11y.md에 이유와 함께 적는다                                                                            |
+| Label과 입력칸             | 따로 만든다. 묶은 TextField는 만들지 않는다                                                                                                                                                                         |
+| IconButton                 | Button에 넣지 않고 새 컴포넌트로 추가. 이름 속성은 `label`(필수). 상태가 바뀌면 아이콘과 이름을 함께 바꾼다([이슈 #7](https://github.com/noah-eunsoo/design-source/issues/7))                                       |
+| Button과 IconButton의 코드 | 두 벌로 둔다. 폴더 하나만 복사해도 동작해야 하기 때문이다. 색과 라인이 어긋나면 테스트(`SameAsButton`)가 실패한다                                                                                                   |
+| 전환                       | 색은 누를 때 0.2초, 뗄 때 즉시. 라인은 0.1초. 동작 줄이기 설정에서는 끈다. 모든 컴포넌트가 따른다([common.md](guidelines/common.md#모션))                                                                           |
 
 ## 정해야 할 것
 
