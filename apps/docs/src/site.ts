@@ -46,6 +46,7 @@ const page = (id: string, title: string, section: Page['section'], files: string
 /** 페이지를 더하려면 여기에 적고, 같은 이름의 폴더에 index.html 을 둔다 */
 export const PAGES: Page[] = [
   { ...page('home', '소개', 'home', []), path: '' },
+  page('features', '특징', 'home', ['docs/features.md']), // 카드와 그림으로 그린다 (Features.tsx)
   page('start', '시작하기', 'guide', ['docs/getting-started.md']),
   page('copy-install', '개별 설치', 'guide', ['docs/copy-install.md']),
   page('theme', '테마', 'guide', ['docs/theming.md']),

@@ -33,22 +33,26 @@ design-source의 아이콘은 **[Lucide](https://lucide.dev)**를 씁니다. 코
 
 가이드 사이트에만 쓰는 아이콘. 컴포넌트에 쓰지 않아서 Figma 컴포넌트는 만들지 않습니다. 라이선스는 `lucide-react`의 `LICENSE`에 있는 Feather 목록으로 확인했습니다(2026-12-31). Figma와 GitHub는 회사 로고 대신 Lucide 아이콘을 씁니다.
 
-| Lucide 이름       | 쓰는 곳                   | 라이선스                 | React (`lucide-react`) |
-| ----------------- | ------------------------- | ------------------------ | ---------------------- |
-| `rocket`          | 위쪽 메뉴의 시작하기      | ISC                      | `Rocket`               |
-| `swatch-book`     | 위쪽 메뉴의 파운데이션    | ISC                      | `SwatchBook`           |
-| `component`       | 위쪽 메뉴의 컴포넌트      | ISC                      | `Component`            |
-| `palette`         | 위쪽 메뉴의 테마, 첫 화면 | ISC                      | `Palette`              |
-| `book-open`       | 위쪽 메뉴의 규칙, 첫 화면 | ISC                      | `BookOpen`             |
-| `git-branch`      | 위쪽 메뉴의 기여하기      | ISC                      | `GitBranch`            |
-| `layers`          | 첫 화면                   | ISC                      | `Layers`               |
-| `panels-top-left` | Storybook 링크            | ISC + MIT (Feather 유래) | `PanelsTopLeft`        |
-| `pen-tool`        | Figma 링크                | ISC                      | `PenTool`              |
-| `code`            | GitHub 링크               | ISC + MIT (Feather 유래) | `Code`                 |
-| `moon`            | 다크로 바꾸기             | ISC + MIT (Feather 유래) | `Moon`                 |
-| `sun`             | 라이트로 바꾸기           | ISC                      | `Sun`                  |
-| `menu`            | 좁은 화면의 메뉴 열기     | ISC                      | `Menu`                 |
-| `copy`            | 복사 버튼                 | ISC                      | `Copy`                 |
+| Lucide 이름       | 쓰는 곳                         | 라이선스                 | React (`lucide-react`) |
+| ----------------- | ------------------------------- | ------------------------ | ---------------------- |
+| `rocket`          | 위쪽 메뉴의 시작하기            | ISC                      | `Rocket`               |
+| `swatch-book`     | 위쪽 메뉴의 파운데이션          | ISC                      | `SwatchBook`           |
+| `component`       | 위쪽 메뉴의 컴포넌트            | ISC                      | `Component`            |
+| `palette`         | 위쪽 메뉴의 테마, 첫 화면       | ISC                      | `Palette`              |
+| `book-open`       | 위쪽 메뉴의 규칙, 첫 화면, 특징 | ISC                      | `BookOpen`             |
+| `git-branch`      | 위쪽 메뉴의 기여하기            | ISC                      | `GitBranch`            |
+| `layers`          | 첫 화면                         | ISC                      | `Layers`               |
+| `panels-top-left` | Storybook 링크                  | ISC + MIT (Feather 유래) | `PanelsTopLeft`        |
+| `pen-tool`        | Figma 링크                      | ISC                      | `PenTool`              |
+| `code`            | GitHub 링크, 특징의 개발자      | ISC + MIT (Feather 유래) | `Code`                 |
+| `lightbulb`       | 위쪽 메뉴의 특징                | ISC                      | `Lightbulb`            |
+| `clipboard-list`  | 특징의 기획자                   | ISC                      | `ClipboardList`        |
+| `layout-template` | 특징의 퍼블리셔                 | ISC                      | `LayoutTemplate`       |
+| `accessibility`   | 특징의 접근성 담당              | ISC                      | `Accessibility`        |
+| `moon`            | 다크로 바꾸기                   | ISC + MIT (Feather 유래) | `Moon`                 |
+| `sun`             | 라이트로 바꾸기                 | ISC                      | `Sun`                  |
+| `menu`            | 좁은 화면의 메뉴 열기           | ISC                      | `Menu`                 |
+| `copy`            | 복사 버튼                       | ISC                      | `Copy`                 |
 
 ## 코드
 

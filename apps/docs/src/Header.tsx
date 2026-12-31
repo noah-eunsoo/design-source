@@ -4,6 +4,7 @@ import {
   Code,
   Component,
   GitBranch,
+  Lightbulb,
   Menu,
   Moon,
   Palette,
@@ -23,6 +24,7 @@ import styles from './docs.module.css';
 
 /** 위쪽 메뉴: [아이콘, 이름, 주소, 지금 페이지가 여기에 속하는지] */
 const MENU = [
+  [Lightbulb, '특징', 'features/', (page: Page) => page.id === 'features'],
   [Rocket, '시작하기', 'start/', (page: Page) => ['start', 'copy-install'].includes(page.id)],
   [SwatchBook, '파운데이션', 'colors/', (page: Page) => page.section === 'foundations'],
   [Component, '컴포넌트', 'components/', (page: Page) => page.section === 'components'],

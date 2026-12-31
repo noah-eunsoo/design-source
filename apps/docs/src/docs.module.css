@@ -556,6 +556,21 @@
   color: var(--ds-color-text-default);
   font-size: var(--ds-font-body-md-size);
 }
+.more {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-gap-xs);
+  width: fit-content;
+  margin: var(--ds-spacing-gap-xl) auto 0;
+  padding: var(--ds-spacing-inset-sm) var(--ds-spacing-inset-lg);
+  border-radius: var(--ds-radius-pill);
+  color: var(--site-accent);
+  font-weight: var(--ds-font-label-md-weight);
+}
+.more svg {
+  width: var(--ds-size-icon-md);
+  height: var(--ds-size-icon-md);
+}
 .section {
   padding-top: calc(var(--ds-spacing-layout-xl) * 1.25);
 }
@@ -808,7 +823,8 @@
   margin-inline-start: auto;
 }
 
-@media (max-width: 1199px) {
+/* 위쪽 메뉴 7개와 바깥 링크가 한 줄에 들어가는 너비 */
+@media (max-width: 1279px) {
   .menu,
   .links {
     display: none;
@@ -819,6 +835,8 @@
   .brand {
     margin-inline-end: auto;
   }
+}
+@media (max-width: 1199px) {
   .layout {
     grid-template-columns: calc(var(--ds-spacing-layout-xl) * 3) minmax(0, 1fr);
   }
@@ -838,7 +856,7 @@
     padding-inline: var(--ds-spacing-inset-lg);
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .mobileMenu:not([hidden]) {
     display: none;
   }

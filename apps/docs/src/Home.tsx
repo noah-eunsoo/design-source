@@ -1,4 +1,4 @@
-import { BookOpen, Layers, Palette } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers, Palette } from 'lucide-react';
 import { INSTALL_COMMAND } from '../../storybook/.storybook/docs/source';
 import { ComponentList } from './ComponentList';
 import { CopyButton } from './CopyButton';
@@ -50,6 +50,10 @@ export function Home({ root }: { root: string }) {
           </li>
         ))}
       </ul>
+      <a className={styles.more} href={`${root}features/`}>
+        특징 보기
+        <ArrowRight aria-hidden="true" />
+      </a>
       <section className={styles.section}>
         <h2>색을 고르면 바로 바뀝니다</h2>
         <p>버튼뿐 아니라 이 사이트의 배경과 로고도 함께 바뀝니다.</p>

@@ -15,6 +15,7 @@ import { BRANDS, brandOverrides, currentBrand } from './brands';
 import { ComponentDemo } from './ComponentDemo';
 import { ComponentList } from './ComponentList';
 import { Doc } from './Doc';
+import { Features } from './Features';
 import { Header } from './Header';
 import { Home } from './Home';
 import { Logo } from './Logo';
@@ -114,7 +115,8 @@ function ShapeNote({ root }: { root: string }) {
 export function App({ page }: { page: Page }) {
   const root = page.path ? '../' : './';
   const hash = useHash();
-  const docs = page.files.map((file) => ({ file, md: sourceOf(file), prefix: prefixOf(file) }));
+  const files = page.section === 'home' ? [] : page.files;
+  const docs = files.map((file) => ({ file, md: sourceOf(file), prefix: prefixOf(file) }));
   // 문서가 여러 개면 탭으로 하나씩 보여준다. 탭은 주소(#usage-…)로 고르므로 링크로 바로 열 수 있다
   const doc = docs.find(({ prefix }) => prefix && hash.split('-')[0] === prefix) ?? docs[0];
   const toc = doc
@@ -132,7 +134,9 @@ export function App({ page }: { page: Page }) {
         본문으로 건너뛰기
       </a>
       <Header page={page} root={root} figma={libraryFigma} />
-      {page.section === 'home' ? (
+      {page.id === 'features' ? (
+        <Features />
+      ) : page.section === 'home' ? (
         <Home root={root} />
       ) : (
         <div className={styles.layout}>
