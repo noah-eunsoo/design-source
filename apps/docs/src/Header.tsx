@@ -11,6 +11,7 @@ import {
   PenTool,
   Rocket,
   Sun,
+  SwatchBook,
   X,
 } from 'lucide-react';
 import { IconButton, Tooltip } from '@noah-eunsoo/react-ui';
@@ -23,6 +24,7 @@ import styles from './docs.module.css';
 /** 위쪽 메뉴: [아이콘, 이름, 주소, 지금 페이지가 여기에 속하는지] */
 const MENU = [
   [Rocket, '시작하기', 'start/', (page: Page) => page.id === 'start'],
+  [SwatchBook, '기초', 'colors/', (page: Page) => page.section === 'foundations'],
   [Component, '컴포넌트', 'components/', (page: Page) => page.section === 'components'],
   [Palette, '테마', 'theme/', (page: Page) => page.id === 'theme'],
   [BookOpen, '규칙', 'common/', (page: Page) => page.section === 'rules'],

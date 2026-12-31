@@ -9,6 +9,9 @@ import {
   purposeOf,
   type DocKind,
 } from '../../storybook/.storybook/docs/source';
+import { FoundationPage } from '../../storybook/src/foundations/Foundations';
+import { FOUNDATIONS } from '../../storybook/src/foundations/pages';
+import { BRANDS, brandOverrides, currentBrand } from './brands';
 import { ComponentDemo } from './ComponentDemo';
 import { ComponentList } from './ComponentList';
 import { Doc } from './Doc';
@@ -16,7 +19,7 @@ import { Header } from './Header';
 import { Home } from './Home';
 import { Logo } from './Logo';
 import { SideNav } from './SideNav';
-import { headingsOf, plain, prefixOf, storybookUrl, visible, type Page } from './site';
+import { headingsOf, plain, prefixOf, slug, storybookUrl, visible, type Page } from './site';
 import styles from './docs.module.css';
 
 const sources = import.meta.glob<string>(
@@ -85,6 +88,17 @@ function ComponentIntro({ page, name, root }: { page: Page; name: string; root: 
   );
 }
 
+/** 첫 화면에서 다른 색을 골랐으면, 보이는 값이 기본값이 아니라고 알린다 */
+function ColorNote({ root }: { root: string }) {
+  const name = BRANDS.find(([id]) => id === currentBrand() && id !== 'sky')?.[1];
+  return (
+    <p>
+      {name ? `지금은 첫 화면에서 고른 ${name} 색이 적용된 값입니다. ` : null}
+      서비스의 색으로 바꾸는 방법은 <a href={`${root}theme/`}>테마</a>에 있습니다.
+    </p>
+  );
+}
+
 export function App({ page }: { page: Page }) {
   const root = page.path ? '../' : './';
   const hash = useHash();
@@ -95,7 +109,10 @@ export function App({ page }: { page: Page }) {
     ? headingsOf(doc.md)
         .filter(({ level }) => level === 2)
         .map(({ text, id }) => ({ text, id: [doc.prefix, id].filter(Boolean).join('-') }))
-    : [];
+    : (FOUNDATIONS.find(({ id }) => id === page.foundation)?.sections ?? []).map((text) => ({
+        text,
+        id: slug(text),
+      }));
 
   return (
     <div className={styles.page}>
@@ -126,6 +143,15 @@ export function App({ page }: { page: Page }) {
                   ))}
                 </nav>
               </>
+            ) : null}
+            {page.foundation ? (
+              <FoundationPage
+                id={page.foundation}
+                slug={slug}
+                overrides={brandOverrides(currentBrand())}
+              >
+                {page.foundation === 'colors' ? <ColorNote root={root} /> : null}
+              </FoundationPage>
             ) : null}
             {page.id === 'components' ? (
               <>

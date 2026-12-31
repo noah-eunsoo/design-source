@@ -34,6 +34,7 @@
 - 이름 규칙은 [docs/naming.md](docs/naming.md)를 따른다. (`color.text.default` → `--ds-color-text-default` → Figma `color/text/default`)
 - **토큰 이름은 약속이다.** CSS 변수 이름(`--ds-*`)은 서비스 테마의 입구다. 이름을 바꾸거나 지우면 **major 버전**이고, 머지 전에 사람에게 확인받는다. 이름은 추가만 자유롭게 한다.
 - 텍스트·배경 조합은 WCAG AA(텍스트 4.5:1, UI 요소 3:1)를 지킨다. Storybook `Foundations/Tokens`에서 확인한다.
+- 기초(Foundations)의 순서 · 이름 · 묶음은 `apps/storybook/src/foundations/pages.ts` 한 곳에 둔다. Storybook, 가이드 사이트의 "기초", Figma `Foundations` 페이지가 함께 쓴다.
 - **`registry/tokens/tokens.css`는 생성 파일이지만 커밋한다.** (PR에서 바뀐 값을 보고, 토큰 이름이 지워졌는지 이전 버전과 비교하기 위해서다. 패키지에는 빌드할 때 복사해 넣는다) `tokens/`를 바꾸면 `npm run tokens`로 다시 생성해 함께 커밋하고, `npm run tokens:check`로 일치를 확인한다.
 - 테마 API(덮어쓸 수 있는 변수)가 바뀌면 [docs/theming.md](docs/theming.md)와 `registry/theme/theme.example.css`를 함께 고친다.
 
@@ -167,6 +168,7 @@
 - `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 빠진 컴포넌트, 문서, 의존성, 토큰 이름), 코어의 React 금지, hover와 포커스 CSS 규칙 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
 - `npm run figma:variables`: Figma 변수 동기화 코드 생성
 - `npm run figma:components`: 컴포넌트 문서와 props.json → Figma 컴포넌트 · 비교 화면 · "사용 예시" 화면 · Specs(md 원문)를 만드는 코드 생성. 문서를 바꾸면 다시 실행한다([scripts/figma/README.md](scripts/figma/README.md))
+- `npm run figma:foundations`: 토큰 → Figma `Foundations` 페이지를 만드는 코드 생성. `tokens/`나 `docs/icons.md`를 바꾸면 다시 실행한다
 - `npm run changeset:check`: 패키지에 들어가는 내용을 바꿨는데 변경 기록이 없으면 실패. 토큰 이름을 지웠는데 major가 아니어도 실패
 - `npm run lint` / `npm run format` / `npm run format:check`: ESLint 검사 / Prettier 포맷 / 포맷 검사
 - `npm run registry:check`: 설치형 항목 검사(빠진 파일, 설치 위치, 의존성, 일부러 틀린 예시)와 `shadcn build`(결과는 `node_modules/.cache/`에 버림)

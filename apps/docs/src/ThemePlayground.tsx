@@ -2,36 +2,19 @@
 import { useEffect, useState } from 'react';
 import { Pin, Plus } from 'lucide-react';
 import { Button, Checkbox, IconButton, Input, Label, Radio, Select } from '@noah-eunsoo/react-ui';
-import brandsCss from './brands.css?raw';
+import { BRANDS, brandLines, currentBrand } from './brands';
 import { CopyButton } from './CopyButton';
 import styles from './docs.module.css';
 
-const BRANDS = [
-  ['sky', '하늘'],
-  ['emerald', '에메랄드'],
-  ['violet', '보라'],
-  ['pink', '분홍'],
-] as const;
-
-/** brands.css 에서 서비스가 복사해 쓸 부분(--ds-*)만 꺼낸다 */
 function themeCssOf(brand: string): string {
-  if (brand === 'sky')
+  const lines = brandLines(brand);
+  if (!lines)
     return '/* 하늘색은 기본값입니다.\n   다른 색을 고르면\n   바꿀 변수가 여기 나옵니다. */';
-  const block = (selector: string) => {
-    const start = brandsCss.indexOf(`${selector} {`);
-    if (start < 0) throw new Error(`brands.css 에 ${selector} 가 없습니다`);
-    return brandsCss
-      .slice(start, brandsCss.indexOf('}', start))
-      .split('\n')
-      .filter((line) => line.trim().startsWith('--ds-'))
-      .join('\n');
-  };
-  const root = `:root[data-brand='${brand}']`;
-  return `:root {\n${block(root)}\n}\n[data-theme='dark'] {\n${block(`${root}[data-theme='dark']`)}\n}`;
+  return `:root {\n${lines.light.join('\n')}\n}\n[data-theme='dark'] {\n${lines.dark.join('\n')}\n}`;
 }
 
 export function ThemePlayground() {
-  const [brand, setBrand] = useState(document.documentElement.dataset.brand ?? 'sky');
+  const [brand, setBrand] = useState<string>(currentBrand);
   useEffect(() => {
     if (brand === 'sky') delete document.documentElement.dataset.brand;
     else document.documentElement.dataset.brand = brand;
