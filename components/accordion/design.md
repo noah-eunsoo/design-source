@@ -1,7 +1,7 @@
 ---
 component: accordion
 doc: design
-figma: '' # Figma 컴포넌트 링크
+figma: 'https://www.figma.com/design/o0ETVcEEdpXzTv5Nc2XmDS/design-source-Library?node-id=104-69' # Figma 컴포넌트 링크
 owner: '' # 담당자
 status: review # draft | review | stable | deprecated
 ---
