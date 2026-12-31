@@ -13,7 +13,7 @@ npm install @noah-eunsoo/react-ui
 모든 React 컴포넌트가 들어 있고, 디자인 토큰이 함께 설치됩니다. 비공개 패키지라서 처음 한 번 읽기 토큰이 필요합니다. 준비부터 첫 버튼까지 [docs/getting-started.md](docs/getting-started.md)를 따라 하세요.
 
 - **브랜드 색 입히기:** [docs/theming.md](docs/theming.md)
-- **컴포넌트 사용법:** [Button](components/button/usage.md), [IconButton](components/icon-button/usage.md), [Label](components/label/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-ui/docs/`에도 있습니다.
+- **컴포넌트 사용법:** [Button](components/button/usage.md), [IconButton](components/icon-button/usage.md), [Label](components/label/usage.md), [Input](components/input/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-ui/docs/`에도 있습니다.
 - **가이드 사이트로 보기:** https://noah-eunsoo.github.io/design-source/ (Storybook: https://noah-eunsoo.github.io/design-source/storybook/)
 - **패키지로 해결되지 않는 UI가 있을 때:** [설치형 복사](docs/copy-install.md)
 - **서비스에서 만든 변형을 원본에 넣자고 제안할 때:** [기여하기](docs/contributing.md)

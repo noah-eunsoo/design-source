@@ -26,11 +26,13 @@ type Props = {
   component: ComponentType<Record<string, unknown>>;
   props: PropSpec[];
   baseArgs: Record<string, unknown>;
+  /** 상태마다 더 넣는 속성(스토리의 parameters.dsStateArgs). 없으면 props.json으로 정한다 */
+  stateArgs?: Record<string, Record<string, unknown>>;
 };
 
 type Cell = { key: string; title: string; args: Record<string, unknown>; pseudo?: string };
 
-export function AllExamples({ name, component: Component, props, baseArgs }: Props) {
+export function AllExamples({ name, component: Component, props, baseArgs, stateArgs }: Props) {
   const enums = props.filter((p) => p.type === 'enum' && p.targets === 'both' && p.values);
   const [rowProp, tableProp] = enums;
   const stateProp = props.find((p) => p.name === 'state' && p.targets === 'figma' && p.values);
@@ -52,7 +54,11 @@ export function AllExamples({ name, component: Component, props, baseArgs }: Pro
     if (tableProp && table) args[tableProp.name] = table;
     let pseudo: string | undefined;
     if (boolProps.has(state)) args[state] = true;
-    else pseudo = PSEUDO[state];
+    if (stateArgs?.[state]) {
+      const { className, ...more } = stateArgs[state];
+      Object.assign(args, more);
+      pseudo = className as string | undefined;
+    } else if (!boolProps.has(state)) pseudo = PSEUDO[state];
     const title = [row, table, state].filter(Boolean).join(' · ');
     return { key: title, title, args, pseudo };
   };

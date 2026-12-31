@@ -20,6 +20,7 @@ export const PAGES: Page[] = [
   componentPage('button', 'Button'),
   componentPage('icon-button', 'IconButton'),
   componentPage('label', 'Label'),
+  componentPage('input', 'Input'),
   { id: 'contribute', title: '기여하기', path: 'contribute/', files: ['docs/contributing.md'] },
 ];
 

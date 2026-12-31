@@ -40,7 +40,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 | Figma         | 변수(Light · Dark), 텍스트 스타일 9개, Button 84개, IconButton 84개, 같은 틀로 정리한 화면(목록 · 비교 · 사용 예시 · 공통), 문서(Specs) 9개                        |
 | Button        | 4단계(명세 → 코드 → Figma → 비교)와 디자인 수정을 마침. 문서는 `review`. 스크린리더 확인은 "다음 과제"로 미룸                                                      |
 | IconButton    | 4단계를 마침. Button과 색 · 라인이 같은지 테스트로 비교. 문서는 `review`(스크린리더 확인 전)                                                                       |
-| Label         | 4단계를 마침. 문서는 `review`(스크린리더 확인 전)                                                                                                                  |
+| Label · Input | 4단계를 마침. 문서는 `review`(스크린리더 확인 전)                                                                                                                  |
 | Storybook     | md 문서, 실시간 코드, 전체 예시를 보여주는 공용 Docs 페이지 완료. 설치 안내는 패키지가 기본                                                                        |
 | 가이드 사이트 | 시작하기 · 테마 · 공통 규칙 · Button · IconButton · 기여하기. md 원본을 그대로 보여주고 실제 컴포넌트를 넣음. https://noah-eunsoo.github.io/design-source/ 에 공개 |
 | pilot         | 패키지의 Button과 IconButton만 사용. 복사본 없음                                                                                                                   |

@@ -120,6 +120,10 @@ export function ComponentDocsPage() {
           component={component}
           props={spec.props}
           baseArgs={(csfFile.meta.args ?? {}) as Record<string, unknown>}
+          stateArgs={
+            preparedMeta.parameters.dsStateArgs as
+              Record<string, Record<string, unknown>> | undefined
+          }
         />
       ) : (
         <p className={styles.placeholder}>props.json 또는 meta.component가 없습니다.</p>
