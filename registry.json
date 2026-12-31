@@ -37,6 +37,41 @@
         }
       ],
       "docs": "복사한 파일은 아직 Button입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:file",
+      "title": "IconButton (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 IconButton 소스. IconButton을 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.0.0"],
+      "files": [
+        {
+          "path": "components/icon-button/react/src/IconButton.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/icon-button/IconButton.tsx"
+        },
+        {
+          "path": "components/icon-button/react/src/icon-button.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/icon-button/icon-button.state.ts"
+        },
+        {
+          "path": "components/icon-button/react/src/IconButton.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/icon-button/IconButton.module.css"
+        },
+        {
+          "path": "components/icon-button/react/src/icon-button.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/icon-button/icon-button.props.gen.ts"
+        },
+        {
+          "path": "components/icon-button/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/icon-button/index.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 IconButton입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
     }
   ]
 }

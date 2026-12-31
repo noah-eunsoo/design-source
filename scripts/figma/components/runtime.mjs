@@ -23,13 +23,13 @@ for (const s of styles.values()) await figma.loadFontAsync(s.fontName);
 export const ICONS = `${HEAD}
 const out = {};
 let x = 0;
-for (const [name, paths] of Object.entries(ICON)) {
+for (const [name, { from, fill, d: paths }] of Object.entries(ICON)) {
   let c = pg.children.find((n) => n.type === 'COMPONENT' && n.name === 'icon/' + name);
   if (!c) {
-    const svg = figma.createNodeFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + paths.map((d) => '<path d="' + d + '"/>').join('') + '</svg>');
+    const svg = figma.createNodeFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="' + (fill ? '#000' : 'none') + '" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + paths.map((d) => '<path d="' + d + '"/>').join('') + '</svg>');
     c = figma.createComponent();
     c.name = 'icon/' + name; c.resize(24, 24); c.fills = [];
-    const shapes = svg.findAll((n) => n.type === 'VECTOR').map((v) => { const o = v.outlineStroke(); c.appendChild(o); return o; });
+    const shapes = svg.findAll((n) => n.type === 'VECTOR').map((v) => { const o = v.outlineStroke(); c.appendChild(o); if (!fill) return [o]; v.strokes = []; c.appendChild(v); return [o, v]; }).flat();
     const shape = figma.flatten(shapes, c);
     shape.name = 'shape';
     shape.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
@@ -38,7 +38,7 @@ for (const [name, paths] of Object.entries(ICON)) {
   c.x = x; c.y = 0; x += 64;
   const shape = c.children[0];
   shape.fills = [paint('color/text/default')];
-  c.description = 'Lucide ' + name + ' (https://lucide.dev/icons/' + name + ')';
+  c.description = 'Lucide ' + from + (fill ? ' (채움)' : '') + ' (https://lucide.dev/icons/' + from + ')';
   out[name] = [c.id, shape.x, shape.y, shape.width, shape.height].map((n) => (typeof n === 'number' ? +n.toFixed(2) : n));
 }
 let t = pg.children.find((n) => n.type === 'TEXT' && n.name === 'license');
@@ -55,7 +55,7 @@ const icon = (n) => iconPage.children.find((c) => c.type === 'COMPONENT' && c.na
 const part = (parent, name, make) => { let n = parent.children.find((c) => c.name === name); if (!n) { n = make(); n.name = name; parent.appendChild(n); } return n; };
 const auto = () => figma.createAutoLayout('HORIZONTAL');
 const setIcon = (n, size, color) => { bind(n, { width: size, height: size }); for (const s of n.findAll((c) => c.name === 'shape')) s.fills = [paint(color)]; };
-let set = pg.children.find((n) => n.type === 'COMPONENT_SET' && n.name === 'Button');
+let set = pg.children.find((n) => n.type === 'COMPONENT_SET' && n.name === B.name);
 const nodes = [], fresh = [];
 for (const variant of B.variants) for (const size of B.sizes) for (const state of B.states) {
   const name = 'variant=' + variant + ', size=' + size + ', state=' + state;
@@ -63,13 +63,17 @@ for (const variant of B.variants) for (const size of B.sizes) for (const state o
   let c = set && set.children.find((n) => n.name === name);
   if (!c) { c = figma.createComponent(); c.name = name; fresh.push(c); }
   c.layoutMode = 'HORIZONTAL'; c.primaryAxisAlignItems = 'CENTER'; c.counterAxisAlignItems = 'CENTER';
-  c.primaryAxisSizingMode = 'AUTO'; c.counterAxisSizingMode = 'FIXED'; c.clipsContent = false;
+  c.primaryAxisSizingMode = B.iconOnly ? 'FIXED' : 'AUTO'; c.counterAxisSizingMode = 'FIXED'; c.clipsContent = false;
   // 코드처럼 테두리 두께와 상관없이 너비가 같다: 테두리는 자리를 차지하지 않고, content가 기본 테두리만큼 여백을 갖는다
   c.strokeAlign = 'INSIDE'; c.strokesIncludedInLayout = false;
   c.fills = bg ? [paint(bg)] : [];
   // 테두리가 '없음'이면 투명하게 둔다. 빼면 너비가 코드보다 2px 줄고, 변수를 연결하면 투명도가 풀린다
   c.strokes = [bd ? paint(bd) : { type: 'SOLID', color: { r: 0, g: 0, b: 0 }, opacity: 0 }];
-  bind(c, { height: S.height, paddingLeft: S.padding, paddingRight: S.padding, strokeWeight: B.border[variant][size], topLeftRadius: S.radius, topRightRadius: S.radius, bottomLeftRadius: S.radius, bottomRightRadius: S.radius });
+  bind(c, { height: S.height, ...(B.iconOnly ? { width: S.height } : { paddingLeft: S.padding, paddingRight: S.padding }), strokeWeight: B.border[variant][size], topLeftRadius: S.radius, topRightRadius: S.radius, bottomLeftRadius: S.radius, bottomRightRadius: S.radius });
+  if (B.iconOnly) {
+    const i = part(c, 'icon', () => icon('plus').createInstance());
+    setIcon(i, S.icon, fg); i.opacity = state === 'loading' ? 0 : 1;
+  } else {
   const content = part(c, 'content', auto);
   content.counterAxisAlignItems = 'CENTER'; content.fills = [];
   content.clipsContent = false; // 줄 높이가 글자보다 낮아 g · y의 아래쪽이 잘린다 (코드의 .label과 같은 이유)
@@ -82,6 +86,7 @@ for (const variant of B.variants) for (const size of B.sizes) for (const state o
   if (fresh.includes(c)) { label.characters = B.label; a.visible = false; z.visible = false; }
   label.fills = [paint(fg)];
   setIcon(a, S.icon, fg); setIcon(z, S.icon, fg);
+  }
   if (state === 'loading') {
     const s = part(c, 'spinner', () => icon('loader-circle').createInstance());
     s.layoutPositioning = 'ABSOLUTE'; setIcon(s, S.icon, fg);
@@ -108,11 +113,15 @@ for (const variant of B.variants) for (const size of B.sizes) for (const state o
   nodes.push(c);
 }
 // 자리는 8번(화면)이 목록 카드의 이름표에 맞춰 정한다
-if (!set) { set = figma.combineAsVariants(nodes, pg); set.name = 'Button'; set.fills = []; set.strokes = []; }
+if (!set) { set = figma.combineAsVariants(nodes, pg); set.name = B.name; set.fills = []; set.strokes = []; }
 else for (const c of fresh) set.appendChild(c);
 set.description = B.description;
 const defs = () => Object.keys(set.componentPropertyDefinitions);
 const ensure = (name, type, value) => defs().find((k) => k.split('#')[0] === name) ?? set.addComponentProperty(name, type, value);
+if (B.iconOnly) {
+  const swap = ensure('icon', 'INSTANCE_SWAP', icon('plus').id);
+  for (const c of nodes) c.children.find((n) => n.name === 'icon').componentPropertyReferences = { mainComponent: swap };
+} else {
 const P = {
   label: ensure('label', 'TEXT', B.label),
   showStart: ensure('showIconStart', 'BOOLEAN', false), start: ensure('iconStart', 'INSTANCE_SWAP', icon('plus').id),
@@ -124,14 +133,14 @@ for (const c of nodes) {
   g('icon-start').componentPropertyReferences = { visible: P.showStart, mainComponent: P.start };
   g('icon-end').componentPropertyReferences = { visible: P.showEnd, mainComponent: P.end };
 }
+}
 return { set: set.id, variants: set.children.length, created: fresh.length, properties: defs(), default: set.defaultVariant.name };
 `;
 
 export const SCREENS = `${HEAD}
-const btnPage = figma.root.children.find((p) => p.name === 'Button');
-await btnPage.loadAsync();
-const set = btnPage.children.find((n) => n.type === 'COMPONENT_SET' && n.name === 'Button');
-const key = (n) => Object.keys(set.componentPropertyDefinitions).find((k) => k.split('#')[0] === n);
+const sets = {};
+for (const name of NEED) { const p = figma.root.children.find((x) => x.name === name); await p.loadAsync(); sets[name] = p.children.find((n) => n.type === 'COMPONENT_SET' && n.name === name); }
+const key = (set, n) => Object.keys(set.componentPropertyDefinitions).find((k) => k.split('#')[0] === n);
 const T = (x, w = 'fill', s = 'body/sm') => ({ x, s, c: 'text/default', w });
 const iconPage = figma.root.children.find((p) => p.name === 'Icons');
 await iconPage.loadAsync();
@@ -147,8 +156,11 @@ const draw = async (o, parent) => {
   if (typeof o === 'string') o = T(o);
   if (o.both) o = { d: 'h', g: 'lg', w: 'fill', n: '라이트 · 다크', k: ['Light', 'Dark'].map((mode) => ({ ...o.both, n: o.both.n + ' · ' + mode, mode })) };
   if (o.b) {
+    const set = sets[o.m ?? 'Button'];
     n = set.defaultVariant.createInstance(); parent.appendChild(n);
-    n.setProperties({ ...o.b, [key('label')]: o.l, ...(o.i === 'start' ? { [key('showIconStart')]: true } : {}), ...(o.i === 'end' ? { [key('showIconEnd')]: true } : {}) });
+    // 이미 들어 있는 아이콘으로 다시 지정하면 아이콘의 색과 투명도가 풀린다. 다를 때만 바꾼다
+    if (o.m) { const k = key(set, 'icon'), id = iconPage.children.find((c) => c.name === 'icon/' + o.ico).id; n.setProperties({ ...o.b, ...(n.componentProperties[k].value === id ? {} : { [k]: id }) }); }
+    else n.setProperties({ ...o.b, [key(set, 'label')]: o.l, ...(o.i === 'start' ? { [key(set, 'showIconStart')]: true } : {}), ...(o.i === 'end' ? { [key(set, 'showIconEnd')]: true } : {}) });
     if (o.rad) { const v = all.find((x) => x.name === o.rad); if (!v) throw new Error('변수 없음: ' + o.rad); for (const c of ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius']) n.setBoundVariable(c, v); }
   } else if (o.ic) {
     n = iconPage.children.find((c) => c.name === 'icon/' + o.ic).createInstance(); parent.appendChild(n);
@@ -185,7 +197,7 @@ const draw = async (o, parent) => {
   return n;
 };
 // 컴포넌트 묶음을 목록 카드 위에 올리고, 버튼을 이름표의 칸에 맞춘다. 버튼은 옮기기만 해서 인스턴스에 영향이 없다
-const place = (sheet) => {
+const place = (sheet, set) => {
   const at = (n) => n.absoluteBoundingBox;
   const head = sheet.findOne((n) => n.name === '머리글'), col = (s) => at(head.children.find((n) => n.name === s));
   const line = (v) => at(sheet.findOne((n) => n.name === v.variant + ' · ' + v.size));
@@ -198,17 +210,17 @@ const place = (sheet) => {
   return [set.id, set.x, set.y, set.width, set.height, set.defaultVariant.name];
 };
 const out = [];
-for (const s of TREES) { const n = await draw(s, pg); level(); if (s.list) out.push(place(n)); out.push([n.name, n.id, n.x, n.y, Math.round(n.width), Math.round(n.height)]); }
+for (const s of TREES) { const n = await draw(s, pg); level(); if (s.list) out.push(place(n, sets[s.list])); out.push([n.name, n.id, n.x, n.y, Math.round(n.width), Math.round(n.height)]); }
 return out;
 `;
 
 export const VERIFY = `
 figma.skipInvisibleInstanceChildren = false;
-const pg = figma.root.children.find((p) => p.name === 'Button');
+const pg = figma.root.children.find((p) => p.name === B.name);
 await figma.setCurrentPageAsync(pg);
 const byId = new Map((await figma.variables.getLocalVariablesAsync()).map((v) => [v.id, v.name]));
 const styleName = new Map((await figma.getLocalTextStylesAsync()).map((s) => [s.id, s.name]));
-const set = pg.children.find((n) => n.type === 'COMPONENT_SET' && n.name === 'Button');
+const set = pg.children.find((n) => n.type === 'COMPONENT_SET' && n.name === B.name);
 const bad = [], checks = {};
 const eq = (group, where, got, want) => { const c = (checks[group] ??= [0, 0]); c[1]++; if (JSON.stringify(got) === JSON.stringify(want)) c[0]++; else bad.push([group, where, got, want]); };
 const bound = (n, f) => { const b = n.boundVariables[f]; return b ? byId.get(b.id) : null; };
@@ -216,23 +228,28 @@ const ink = (p) => (p && p.length && p[0].opacity !== 0 ? byId.get(p[0].boundVar
 const defs = Object.entries(set.componentPropertyDefinitions).map(([k, d]) => [k.split('#')[0], d]);
 for (const [n, want] of Object.entries(PROPS)) { const d = defs.find(([k]) => k === n)?.[1]; eq('속성', n, d && [d.type, d.type === 'INSTANCE_SWAP' ? null : d.defaultValue, d.variantOptions ? [...d.variantOptions].sort() : null], want); }
 eq('속성', '목록', defs.map(([k]) => k).sort(), Object.keys(PROPS).sort());
-eq('Variant 수', 'Button', set.children.length, B.variants.length * B.sizes.length * B.states.length);
+eq('Variant 수', B.name, set.children.length, B.variants.length * B.sizes.length * B.states.length);
 for (const v of B.variants) for (const s of B.sizes) for (const t of B.states) {
   const w = [v, s, t].join(' ');
   const c = set.children.find((n) => n.name === 'variant=' + v + ', size=' + s + ', state=' + t);
   if (!c) { bad.push(['Variant 수', w, null, '있어야 함']); continue; }
-  const S = B.size[s], [bg, fg, bd] = B.color[v][t], k = c.children.find((n) => n.name === 'content'), g = (n) => k.children.find((x) => x.name === n);
-  eq('색', w + ' 배경', ink(c.fills), bg); eq('색', w + ' 테두리', ink(c.strokes), bd); eq('색', w + ' 글자', ink(g('label').fills), fg);
+  const S = B.size[s], [bg, fg, bd] = B.color[v][t], k = c.children.find((n) => n.name === (B.iconOnly ? 'icon' : 'content')), g = (n) => k.children.find((x) => x.name === n);
+  eq('색', w + ' 배경', ink(c.fills), bg); eq('색', w + ' 테두리', ink(c.strokes), bd); if (!B.iconOnly) eq('색', w + ' 글자', ink(g('label').fills), fg);
   const spin = c.children.find((n) => n.name === 'spinner'), ring = c.children.find((n) => n.name === 'focus-ring'), border = B.border[v][s];
-  for (const i of [g('icon-start'), g('icon-end'), ...(spin ? [spin] : [])]) { eq('색', w + ' ' + i.name, ink(i.children[0]?.fills), fg); eq('크기', w + ' ' + i.name, [bound(i, 'width'), bound(i, 'height'), i.width], [S.icon, S.icon, VALUE[S.icon]]); }
+  for (const i of [...(B.iconOnly ? [k] : [g('icon-start'), g('icon-end')]), ...(spin ? [spin] : [])]) { eq('색', w + ' ' + i.name, ink(i.children[0]?.fills), fg); eq('크기', w + ' ' + i.name, [bound(i, 'width'), bound(i, 'height'), i.width], [S.icon, S.icon, VALUE[S.icon]]); }
   eq('크기', w + ' 높이', [bound(c, 'height'), c.height], [S.height, VALUE[S.height]]);
+  if (B.iconOnly) {
+    eq('너비', w, [bound(c, 'width'), c.width], [S.height, VALUE[S.height]]);
+    for (const i of [k, ...(spin ? [spin] : [])]) eq('가운데', w + ' ' + i.name, [i.x + i.width / 2, i.y + i.height / 2], [c.width / 2, c.height / 2]);
+  } else {
   eq('여백과 간격', w + ' 여백', [bound(c, 'paddingLeft'), bound(c, 'paddingRight'), c.paddingLeft], [S.padding, S.padding, VALUE[S.padding]]);
   eq('여백과 간격', w + ' 간격', [bound(k, 'itemSpacing'), k.itemSpacing], [S.gap, VALUE[S.gap]]);
   eq('여백과 간격', w + ' 테두리 자리', [bound(k, 'paddingLeft'), bound(k, 'paddingRight'), c.strokesIncludedInLayout], [S.border, S.border, false]);
   eq('너비', w, c.width, set.children.find((n) => n.name === 'variant=' + B.variants[0] + ', size=' + s + ', state=' + t).width);
+  }
   eq('모서리와 테두리', w, [bound(c, 'topLeftRadius'), bound(c, 'bottomRightRadius'), c.topLeftRadius, bound(c, 'strokeTopWeight') ?? bound(c, 'strokeWeight'), c.strokeTopWeight], [S.radius, S.radius, VALUE[S.radius], border, VALUE[border]]);
-  eq('텍스트 스타일', w, styleName.get(g('label').textStyleId), S.font);
-  eq('레이어', w, [!!spin, !!ring, k.opacity, k.clipsContent], [t === 'loading', B.ring.states.includes(t), t === 'loading' ? 0 : 1, false]);
+  if (!B.iconOnly) eq('텍스트 스타일', w, styleName.get(g('label').textStyleId), S.font);
+  eq('레이어', w, [!!spin, !!ring, k.opacity, B.iconOnly ? false : k.clipsContent], [t === 'loading', B.ring.states.includes(t), t === 'loading' ? 0 : 1, false]);
   if (ring) {
     let r = ring, d = B.ring.bands.reduce((sum, [x]) => sum + VALUE[x], 0), at = -d;
     for (const [width, color] of B.ring.bands) {
@@ -271,7 +288,12 @@ for (const [pageName, frame, count, want, btns] of SCREEN_TEXT) {
   const f = p.children.find((x) => x.name === frame), t = f ? texts(f) : [];
   eq('화면 글자', frame, [t.length, hash(t.join('\\n'))], [count, want]);
   const got = [];
-  for (const i of f ? inst(f) : []) { const m = await i.getMainComponentAsync(), q = Object.fromEntries(Object.entries(i.componentProperties).map(([k, v]) => [k.split('#')[0], v.value])); got.push(m.parent?.id === set.id ? [q.variant, q.size, q.state, q.label, q.showIconStart, q.showIconEnd, i.layoutSizingHorizontal === 'FILL', bound(i, 'topLeftRadius')].join('|') : m.name); }
+  for (const i of f ? inst(f) : []) { const m = await i.getMainComponentAsync(), q = Object.fromEntries(Object.entries(i.componentProperties).map(([k, v]) => [k.split('#')[0], v.value])); if (m.parent?.name === 'IconButton') { got.push([q.variant, q.size, q.state, (await figma.getNodeByIdAsync(q.icon)).name, bound(i, 'topLeftRadius')].join('|'));
+    // 아이콘을 바꿔도 색 · 투명도 · 크기가 variant의 것이어야 한다
+    const k = i.children.find((c) => c.name !== 'spinner' && c.name !== 'focus-ring'), sp = i.children.find((c) => c.name === 'spinner'), fg = B.color?.[q.variant]?.[q.state]?.[1];
+    if (B.iconOnly) eq('화면 아이콘', frame + ' ' + [q.variant, q.size, q.state].join(' '), [ink(k.children[0].fills), k.opacity, k.width, sp ? ink(sp.children[0].fills) : null], [fg, q.state === 'loading' ? 0 : 1, VALUE[B.size[q.size].icon], q.state === 'loading' ? fg : null]);
+    continue; }
+ got.push(m.parent?.name === 'Button' ? [q.variant, q.size, q.state, q.label, q.showIconStart, q.showIconEnd, i.layoutSizingHorizontal === 'FILL', bound(i, 'topLeftRadius')].join('|') : m.name); }
   eq('화면 버튼 수', frame, got.length, btns.length);
   btns.forEach((b, i) => eq('화면 버튼', frame + ' ' + i, got[i], b));
 }

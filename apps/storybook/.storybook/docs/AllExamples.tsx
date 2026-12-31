@@ -4,7 +4,7 @@
 //   나머지는 pseudo-states 클래스로 화면에 고정한다(hover · pressed · focus).
 import { useState, type ComponentType } from 'react';
 import { Source } from '@storybook/addon-docs/blocks';
-import { importLine, jsxOf } from './code';
+import { importsFor, jsxOf } from './code';
 import type { PropSpec } from './source';
 import styles from './docs.module.css';
 
@@ -62,7 +62,8 @@ export function AllExamples({ name, component: Component, props, baseArgs }: Pro
     const note = PSEUDO_NOTE[state]
       ? `// ${state}: ${PSEUDO_NOTE[state]} — CSS 상태라 코드는 기본과 같다\n`
       : '';
-    return `${importLine(name)}\n\n${note}${jsxOf(name, cell.args, props)}`;
+    const jsx = jsxOf(name, cell.args, props);
+    return `${importsFor(name, jsx)}\n\n${note}${jsx}`;
   };
 
   return (

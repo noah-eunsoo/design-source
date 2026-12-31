@@ -9,7 +9,9 @@
 1. **패키지 그대로 쓰기.** 색은 `theme.css`로 입힙니다.
 2. **감싸기.** 패키지 컴포넌트를 감싸서 필요한 기능을 더합니다.
 3. **설치형 복사.** 1, 2로 안 될 때만 합니다. **[이슈](https://github.com/noah-eunsoo/design-source/issues)를 먼저 만듭니다.** 무엇이 필요한지, 왜 1, 2로 안 되는지 적습니다.
-4. **역기여.** 다른 서비스에도 필요하면 같은 이슈에서 원본에 넣을지 검토합니다.
+4. **역기여.** 다른 서비스에도 필요하면 같은 이슈에서 원본에 넣을지 검토합니다([기여하기](contributing.md)).
+
+복사할 수 있는 것은 `button`과 `icon-button`입니다. 만들려는 것과 더 가까운 쪽을 고릅니다. 새 이름은 패키지의 컴포넌트와 겹치지 않게 짓습니다.
 
 복사본은 서비스가 소유합니다. 원본이 업데이트돼도 자동으로 바뀌지 않습니다.
 
@@ -25,13 +27,13 @@ npx shadcn@4.23.0 add noah-eunsoo/design-source/button
 
 ## 2. 새 컴포넌트로 바꾸기
 
-자동으로 바꿔 주는 명령은 아직 없습니다. 직접 하거나 AI에게 이 문서를 주고 맡깁니다. `IconButton`을 만든다면:
+자동으로 바꿔 주는 명령은 아직 없습니다. 직접 하거나 AI에게 이 문서를 주고 맡깁니다. 눌린 상태를 유지하는 `ToggleButton`을 만든다면:
 
 | 무엇                       | 바꾸기 전                | 바꾼 뒤                                  |
 | -------------------------- | ------------------------ | ---------------------------------------- |
-| 폴더                       | `local/button/`          | `local/icon-button/`                     |
-| 파일과 컴포넌트, 타입 이름 | `Button.tsx`, `Button` … | `IconButton.tsx`, `IconButton` …         |
-| 루트 요소의 속성           | `data-ds="button"`       | `data-ds-local="icon-button"`            |
+| 폴더                       | `local/button/`          | `local/toggle-button/`                   |
+| 파일과 컴포넌트, 타입 이름 | `Button.tsx`, `Button` … | `ToggleButton.tsx`, `ToggleButton` …     |
+| 루트 요소의 속성           | `data-ds="button"`       | `data-ds-local="toggle-button"`          |
 | 파일 머리                  | 원본의 설명              | 아래 내용. 폴더의 코드 파일마다 적습니다 |
 
 ```ts

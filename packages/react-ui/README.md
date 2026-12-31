@@ -14,9 +14,10 @@ import '@noah-eunsoo/react-ui/tokens.css'; // CSS 변수 --ds-*
 import './theme.css'; // 서비스 테마. 반드시 마지막
 
 // 쓰는 곳 (컴포넌트의 CSS는 함께 불러와집니다)
-import { Button } from '@noah-eunsoo/react-ui';
+import { Button, IconButton } from '@noah-eunsoo/react-ui';
 
 <Button label="저장" onClick={save} />;
+<IconButton label="닫기" icon={<X />} onClick={close} />; // X는 lucide-react의 아이콘
 ```
 
 ## 이 패키지에 들어 있는 것

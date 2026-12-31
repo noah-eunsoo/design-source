@@ -77,7 +77,7 @@ status: review # draft | review | stable | deprecated
 ### 글자와 아이콘
 
 - `label`은 한 줄이다. 줄바꿈하지 않는다. 버튼 너비가 제한될 때(`fullWidth`, 부모 너비 제한) 넘치는 글자는 말줄임(`…`)으로 자른다.
-- `iconStart` · `iconEnd`는 장식용이다. 아이콘은 [Lucide](../../docs/icons.md)를 쓴다(React: `lucide-react`). 다른 아이콘 컴포넌트도 넣을 수 있지만 크기 · 색 규칙은 같다. 아이콘만 있는 버튼(글자 없음)은 이 컴포넌트에서 지원하지 않는다(별도 IconButton에서 `aria-label` 필수로 다룬다).
+- `iconStart` · `iconEnd`는 장식용이다. 아이콘은 [Lucide](../../docs/icons.md)를 쓴다(React: `lucide-react`). 다른 아이콘 컴포넌트도 넣을 수 있지만 크기 · 색 규칙은 같다. 아이콘만 있는 버튼(글자 없음)은 이 컴포넌트에서 지원하지 않는다. [IconButton](../icon-button/usage.md)을 쓴다.
 - 아이콘 크기는 버튼 크기에 따라 정해진다. 아이콘 색은 글자 색을 따른다(`currentColor`).
 - `spinner`는 Lucide `loader-circle` 아이콘을 회전시켜 쓴다.
 

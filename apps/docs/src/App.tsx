@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@noah-eunsoo/react-ui';
 import { REPO_URL, docsOf, frontmatter } from '../../storybook/.storybook/docs/source';
-import { ButtonDemo } from './ButtonDemo';
+import { ComponentDemo } from './ComponentDemo';
 import { Doc } from './Doc';
 import { PAGES, headingsOf, prefixOf, storybookUrl, visible, type Page } from './site';
 import styles from './docs.module.css';
@@ -10,6 +10,7 @@ const sources = import.meta.glob<string>(
   [
     '../../../docs/getting-started.md',
     '../../../docs/theming.md',
+    '../../../docs/contributing.md',
     '../../../docs/guidelines/common.md',
     '../../../components/*/*.md',
   ],
@@ -21,8 +22,8 @@ const sourceOf = (file: string) => {
   return visible(md);
 };
 
-const buttonFigma = frontmatter(docsOf('button').usage ?? '').figma;
-const libraryFigma = buttonFigma?.split('?')[0];
+const figmaOf = (name: string) => frontmatter(docsOf(name).usage ?? '').figma;
+const libraryFigma = figmaOf('button')?.split('?')[0];
 
 function ThemeToggle() {
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark');
@@ -84,16 +85,18 @@ export function App({ page }: { page: Page }) {
           ))}
         </nav>
         <main id="content" className={styles.content} tabIndex={-1}>
-          {page.id === 'button' ? (
+          {page.component ? (
             <>
-              <h1>Button</h1>
+              <h1>{page.title}</h1>
               <p>
-                <a href={buttonFigma}>Figma에서 보기</a> ·{' '}
-                <a href={`${storybookUrl(root)}?path=/docs/components-button--docs`}>
+                <a href={figmaOf(page.component)}>Figma에서 보기</a> ·{' '}
+                <a
+                  href={`${storybookUrl(root)}?path=/docs/components-${page.title.toLowerCase()}--docs`}
+                >
                   Storybook에서 보기
                 </a>
               </p>
-              <ButtonDemo />
+              <ComponentDemo name={page.component} />
             </>
           ) : null}
           {docs.map(({ file, md }) => (
