@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/props.schema.json",
+  "$comment": "Radio 속성 데이터. 규칙은 docs/vision.md의 \"props.json 규칙\".",
+  "component": "radio",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": "최신순",
+      "targets": "both",
+      "description": "보이는 이름(필수). 이름을 눌러도 선택된다"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "targets": "both",
+      "description": "원과 글자 크기. 원은 16 · 20 · 24px"
+    },
+    {
+      "name": "checked",
+      "type": "enum",
+      "values": ["unchecked", "checked"],
+      "default": "unchecked",
+      "targets": "figma",
+      "description": "선택 여부. 코드에서는 HTML 속성(checked · defaultChecked)으로 넣는다"
+    },
+    {
+      "name": "state",
+      "type": "enum",
+      "values": ["default", "hover", "focus", "invalid", "disabled"],
+      "default": "default",
+      "targets": "figma",
+      "description": "보이는 상태. 코드에서는 브라우저와 invalid · disabled로 정해진다"
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "꼭 골라야 하는데 고르지 않았는지. 테두리가 빨간색이 된다. 스크린리더에는 묶음(fieldset)의 aria-invalid로 알린다"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "비활성. 포커스를 받지 않고 폼과 함께 보내지 않는다"
+    }
+  ]
+}

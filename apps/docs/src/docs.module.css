@@ -233,3 +233,14 @@
   border: var(--ds-border-width-default) solid var(--ds-color-border-default);
   border-radius: var(--ds-radius-container);
 }
+
+/* 묶음 예시: 브라우저가 그리는 fieldset 테두리를 지운다 */
+.preview fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.preview legend {
+  padding: 0;
+  font-weight: var(--ds-font-label-md-weight);
+}

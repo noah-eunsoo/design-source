@@ -207,6 +207,41 @@
         }
       ],
       "docs": "복사한 파일은 아직 Checkbox입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "radio",
+      "type": "registry:file",
+      "title": "Radio (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Radio 소스. Radio을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/radio/react/src/Radio.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/Radio.module.css"
+        },
+        {
+          "path": "components/radio/react/src/Radio.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/Radio.tsx"
+        },
+        {
+          "path": "components/radio/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/index.ts"
+        },
+        {
+          "path": "components/radio/react/src/radio.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/radio.props.gen.ts"
+        },
+        {
+          "path": "components/radio/react/src/radio.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/radio/radio.state.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Radio입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
     }
   ]
 }

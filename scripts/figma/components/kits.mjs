@@ -5,8 +5,9 @@ import label from './kits/label.mjs';
 import input from './kits/input.mjs';
 import textarea from './kits/textarea.mjs';
 import checkbox from './kits/checkbox.mjs';
+import radio from './kits/radio.mjs';
 
-export const KITS = [label, input, textarea, checkbox].map((k) => ({
+export const KITS = [label, input, textarea, checkbox, radio].map((k) => ({
   id: k.id,
   page: k.name,
   sets: [k],

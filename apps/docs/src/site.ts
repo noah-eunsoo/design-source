@@ -23,6 +23,7 @@ export const PAGES: Page[] = [
   componentPage('input', 'Input'),
   componentPage('textarea', 'Textarea'),
   componentPage('checkbox', 'Checkbox'),
+  componentPage('radio', 'Radio'),
   { id: 'contribute', title: '기여하기', path: 'contribute/', files: ['docs/contributing.md'] },
 ];
 
