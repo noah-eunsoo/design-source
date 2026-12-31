@@ -1,0 +1,164 @@
+/*
+ * Select — 명세: components/select/design.md
+ * 색 · 테두리 · 포커스 라인은 Input 과 같게 유지한다.
+ * 의미 토큰 CSS 변수(--ds-*)만 쓴다. --_* 는 크기와 상태를 전달하는 내부 변수다.
+ * 값을 직접 쓰는 예외(CLAUDE.md "스타일"): 전환 시간, 고대비 모드의 시스템 색
+ */
+
+.root {
+  --_border: var(--ds-color-border-strong);
+  --_width: var(--ds-border-width-default);
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: var(--ds-color-text-default);
+}
+
+.sm {
+  --_height: var(--ds-size-control-sm);
+  --_inset: var(--ds-spacing-inset-sm);
+  --_icon: var(--ds-size-icon-sm);
+  font-family: var(--ds-font-label-sm-family);
+  font-size: var(--ds-font-label-sm-size);
+  font-weight: var(--ds-font-label-sm-weight);
+  line-height: var(--ds-font-label-sm-line-height);
+}
+
+.md {
+  --_height: var(--ds-size-control-md);
+  --_inset: var(--ds-spacing-inset-md);
+  --_icon: var(--ds-size-icon-md);
+  font-family: var(--ds-font-label-md-family);
+  font-size: var(--ds-font-label-md-size);
+  font-weight: var(--ds-font-label-md-weight);
+  line-height: var(--ds-font-label-md-line-height);
+}
+
+.lg {
+  --_height: var(--ds-size-control-lg);
+  --_inset: var(--ds-spacing-inset-lg);
+  --_icon: var(--ds-size-icon-lg);
+  font-family: var(--ds-font-label-lg-family);
+  font-size: var(--ds-font-label-lg-size);
+  font-weight: var(--ds-font-label-lg-weight);
+  line-height: var(--ds-font-label-lg-line-height);
+}
+
+.fullWidth {
+  display: block;
+  width: 100%;
+}
+
+/* 진짜 <select>. 닫힌 모양만 바꾸고, 펼친 목록은 브라우저와 운영체제가 그린다 */
+.select {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--_height);
+  margin: 0;
+  /* 오른쪽은 아이콘 자리까지 비운다 */
+  padding: 0 calc(var(--_inset) + var(--_icon) + var(--ds-spacing-gap-sm)) 0 var(--_inset);
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-color-background-default);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  /*
+   * 포커스 라인: 바깥으로 띠 → 선 → 띠, 모두 4px. 자리를 차지하지 않는다.
+   * 테두리는 안쪽 그림자로 그린다. 두께가 1px ↔ 2px로 바뀌어도 글자가 밀리지 않는다.
+   */
+  outline: var(--ds-border-width-focus) solid transparent;
+  outline-offset: var(--ds-border-width-focus-offset);
+  box-shadow:
+    inset 0 0 0 var(--_width) var(--_border),
+    0 0 0
+      calc(
+        var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+          var(--ds-border-width-focus-outer)
+      )
+      transparent;
+  /* 예외: 전환 시간. Figma에 시간 변수가 없어 토큰으로 만들지 않는다 */
+  transition:
+    outline-color 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+/* Windows의 Chrome은 펼친 목록에 이 색을 쓴다. 다크 모드에서 글자가 배경에 묻히지 않게 한다 */
+.select option,
+.select optgroup {
+  background-color: var(--ds-color-background-default);
+  color: var(--ds-color-text-default);
+}
+.select option:disabled {
+  color: var(--ds-color-text-disabled);
+}
+
+.icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--_inset);
+  width: var(--_icon);
+  height: var(--_icon);
+  margin-block: auto;
+  pointer-events: none;
+}
+
+/* ── 상태 ─────────────────────────────────────────────────────────────── */
+
+@media (hover: hover) {
+  .root:hover .select:enabled {
+    background-color: var(--ds-color-background-hover);
+  }
+}
+
+.root[data-ds-state='invalid'] {
+  --_border: var(--ds-color-status-danger);
+  --_width: var(--ds-border-width-strong);
+}
+
+/* fieldset 의 disabled 로 꺼진 것도 같은 모양이다 */
+.root:has(.select:disabled) {
+  --_border: var(--ds-color-border-disabled);
+  color: var(--ds-color-text-disabled);
+}
+.select:disabled {
+  background-color: var(--ds-color-background-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.select:focus-visible {
+  outline-color: var(--ds-color-border-focus);
+  box-shadow:
+    inset 0 0 0 var(--_width) var(--_border),
+    0 0 0
+      calc(
+        var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+          var(--ds-border-width-focus-outer)
+      )
+      var(--ds-color-border-focus-gap);
+}
+
+/* 고대비 모드: 그림자가 사라지므로 진짜 테두리를 켠다. 시스템 색은 사용자가 정한 색이라 토큰을 쓰지 않는다 */
+@media (forced-colors: active) {
+  .select {
+    border: var(--_width) solid;
+    outline-style: none;
+  }
+  .select:focus-visible {
+    outline-style: solid;
+  }
+  .root:has(.select:disabled) {
+    color: GrayText;
+  }
+  .select:disabled {
+    border-color: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select {
+    transition: none;
+  }
+}

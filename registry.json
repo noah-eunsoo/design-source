@@ -242,6 +242,41 @@
         }
       ],
       "docs": "복사한 파일은 아직 Radio입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
+    },
+    {
+      "name": "select",
+      "type": "registry:file",
+      "title": "Select (복사용)",
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Select 소스. Select을(를) 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^1.1.0"],
+      "files": [
+        {
+          "path": "components/select/react/src/Select.module.css",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/Select.module.css"
+        },
+        {
+          "path": "components/select/react/src/Select.tsx",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/Select.tsx"
+        },
+        {
+          "path": "components/select/react/src/index.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/index.ts"
+        },
+        {
+          "path": "components/select/react/src/select.props.gen.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/select.props.gen.ts"
+        },
+        {
+          "path": "components/select/react/src/select.state.ts",
+          "type": "registry:file",
+          "target": "~/src/design-system/local/select/select.state.ts"
+        }
+      ],
+      "docs": "복사한 파일은 아직 Select입니다. 다른 이름으로 바꾸고 파일 머리에 원본 · 이유 · 이슈를 적으세요. 방법: https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md"
     }
   ]
 }

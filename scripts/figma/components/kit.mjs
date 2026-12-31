@@ -229,7 +229,7 @@ function convert(node, code) {
   const open = node.openingElement ?? node;
   const tag = open.tagName.getText();
   if (READERS[tag]) return [READERS[tag](attributes(open), kids())].flat();
-  if (tag === 'p' || tag === 'span' || tag === 'legend') {
+  if (['p', 'span', 'legend', 'option'].includes(tag)) {
     const subtle = /subtle|hint/.test(open.getText());
     return kids().map((k) => ({ ...k, ...(subtle && { c: 'text/subtle' }) }));
   }
