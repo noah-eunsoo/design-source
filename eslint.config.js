@@ -23,7 +23,12 @@ export default defineConfig([
   },
   storybook.configs['flat/recommended'],
   {
-    files: ['**/*.config.{js,ts}', 'scripts/**/*.{js,mjs}', 'packages/*/*.mjs'],
+    files: [
+      '**/*.config.{js,ts}',
+      'scripts/**/*.{js,mjs}',
+      'packages/*/*.mjs',
+      'packages/*/bin/*.mjs',
+    ],
     languageOptions: { globals: globals.node },
   },
   {

@@ -27,6 +27,17 @@ import { Button, IconButton } from '@noah-eunsoo/react-ui';
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `docs/<컴포넌트>/` | 사용법(`usage.md`), 명세(`spec.md`), 디자인(`design.md`), 접근성(`a11y.md`), 개발(`development.md`), 퍼블리싱(`publishing.md`), 속성 데이터(`props.json`) |
 | `src/<컴포넌트>/`  | 원본 소스. **읽기만 하세요.** import할 수 없습니다                                                                                                        |
+| `bin/`             | 이름을 바꿔 복사하는 명령(아래)                                                                                                                           |
 | `dist/`            | 빌드 결과                                                                                                                                                 |
 
 **쓰기 전에 `docs/<컴포넌트>/usage.md`를 읽으세요.** 스타일을 맞추기 전에는 `publishing.md`의 "서비스에서 덮어써도 되는 것과 안 되는 것"을 읽으세요. 이 패키지의 코드를 고치지 마세요. 색은 `theme.css`에서 토큰을 바꾸고, 기능을 더하려면 감싸서 만드세요.
+
+## 복사해서 다른 컴포넌트 만들기
+
+그대로 쓰기와 감싸기로 해결되지 않을 때만 씁니다. [이슈](https://github.com/noah-eunsoo/design-source/issues)를 먼저 만들고, 새 이름으로 복사합니다. 파일과 컴포넌트, 타입의 이름이 함께 바뀌어 `src/design-system/local/`에 들어갑니다.
+
+```bash
+npx @noah-eunsoo/react-ui copy button ServiceButton --reason "눌린 상태를 유지해야 함" --issue "https://github.com/noah-eunsoo/design-source/issues/<번호>"
+```
+
+자세한 방법과 shadcn으로 복사하는 방법은 [개별 설치](https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md)에 있습니다.

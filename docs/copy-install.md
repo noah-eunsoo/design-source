@@ -16,43 +16,79 @@
 2. **감싸기.** 패키지 컴포넌트를 감싸서 필요한 기능을 더합니다.
 3. **개별 설치.** 1, 2로 안 될 때 합니다. **[이슈](https://github.com/noah-eunsoo/design-source/issues)를 먼저 만듭니다.** 서비스에서만 쓸 것이라도 만듭니다. 무엇이 필요한지, 왜 1, 2로 안 되는지 적습니다. 디자인 시스템 팀이 이유를 알아야 원본에 부족한 점을 찾을 수 있습니다.
 
-모든 컴포넌트를 복사할 수 있습니다. 명령의 이름은 `components/`의 폴더 이름과 같습니다(`button`, `icon-button`, `label` 등). 만들려는 것과 가장 가까운 것을 고릅니다. 새 이름은 패키지의 컴포넌트와 겹치지 않게 짓습니다.
+모든 컴포넌트를 복사할 수 있습니다. 만들려는 것과 가장 가까운 것을 고릅니다. 새 이름은 패키지의 컴포넌트와 겹치지 않게 짓습니다.
 
 복사본은 서비스가 소유합니다. 원본이 업데이트돼도 자동으로 바뀌지 않습니다.
 
-## 1. 복사
+## 복사하는 두 가지 방법
 
-[시작하기](getting-started.md)의 "패키지 설치"를 마친 프로젝트에서 실행합니다. TypeScript와 CSS Modules를 쓸 수 있어야 합니다.
+둘 다 소스를 서비스의 `src/design-system/local/`로 가져오고, 가져온 뒤에는 서비스가 소유합니다. 결과를 고쳐 쓰는 방법도 같습니다.
+
+|                    | 복사 명령 (추천)                  | shadcn 명령                         |
+| ------------------ | --------------------------------- | ----------------------------------- |
+| 실행하는 프로그램  | `react-ui` 패키지에 들어 있는 것  | shadcn이 만든 것                    |
+| 가져오는 곳        | 서비스에 **설치된 버전**의 소스   | GitHub 저장소의 최신 소스           |
+| 이름 바꾸기        | 새 이름을 적으면 **자동**         | 직접 바꿉니다                       |
+| 버전 · 이유 · 이슈 | 파일 머리에 **자동**으로 적습니다 | 직접 적습니다                       |
+| 이럴 때            | 대부분의 경우                     | 설치된 버전보다 새 소스가 필요할 때 |
+
+패키지를 설치하면 컴포넌트의 원본 소스도 `node_modules/@noah-eunsoo/react-ui/src/`에 함께 들어옵니다. 복사 명령은 이 파일을 옮기면서 이름을 바꿉니다. 그래서 shadcn이 없어도 됩니다.
+
+[시작하기](getting-started.md)의 "패키지 설치"를 마친 프로젝트에서 실행합니다. TypeScript와 CSS Modules를 쓸 수 있어야 합니다. 복사 명령은 `react-ui` 1.3.0부터 있습니다.
+
+## 1. 새 이름으로 복사
+
+```bash
+npx @noah-eunsoo/react-ui copy button ServiceButton --reason "눌린 상태를 유지해야 함" --issue "https://github.com/noah-eunsoo/design-source/issues/<번호>"
+```
+
+| 부분            | 적을 것                                                                     |
+| --------------- | --------------------------------------------------------------------------- |
+| `button`        | 복사할 컴포넌트. `components/`의 폴더 이름과 같습니다                       |
+| `ServiceButton` | 새 이름. 대문자로 시작하는 영문과 숫자. 패키지에 있는 이름은 쓸 수 없습니다 |
+| `--reason`      | 복사한 이유. 패키지와 감싸기로 안 된 이유를 적습니다                        |
+| `--issue`       | 먼저 만든 이슈의 주소                                                       |
+
+`src/design-system/local/service-button/`에 파일이 생깁니다. 이름은 이렇게 바뀝니다.
+
+| 무엇                       | 원본                     | 복사본                                 |
+| -------------------------- | ------------------------ | -------------------------------------- |
+| 폴더                       | `button/`                | `local/service-button/`                |
+| 파일과 컴포넌트, 타입 이름 | `Button.tsx`, `Button` … | `ServiceButton.tsx`, `ServiceButton` … |
+| 루트 요소의 속성           | `data-ds="button"`       | `data-ds-local="service-button"`       |
+
+코드 파일마다 머리에 아래 내용이 들어갑니다. 지우지 않습니다.
+
+```ts
+/**
+ * 원본: @noah-eunsoo/react-ui@1.3.0 Button
+ * 복사한 이유: 눌린 상태를 유지해야 함
+ * 이슈: https://github.com/noah-eunsoo/design-source/issues/<번호>
+ */
+```
+
+- 같은 이름의 폴더가 있으면 덮어쓰지 않고 멈춥니다. 이유나 이슈가 없어도 멈춥니다.
+- 색과 간격은 복사하지 않고 `@noah-eunsoo/react-ui`와 함께 설치된 토큰을 그대로 씁니다. 브랜드 색과 토큰 업데이트가 복사본에도 적용됩니다.
+- 화면 코드, CSS, 상태 로직, 타입이 모두 있어야 동작합니다. 하나만 골라 옮기지 않습니다. Accordion과 Tooltip은 `core/` 폴더도 함께 들어옵니다.
+
+쓰는 곳에서는 복사본을 불러옵니다. 경로는 파일의 위치에 맞게 적습니다.
+
+```tsx
+import { ServiceButton } from './design-system/local/service-button';
+```
+
+## 다른 방법: shadcn 명령
 
 ```bash
 npx shadcn@4.23.0 add noah-eunsoo/design-source/button
 ```
 
-`src/design-system/local/button/`에 파일 5개가 생깁니다. 화면 코드, CSS, 상태 로직, 타입이 모두 있어야 동작하므로 하나만 골라 복사하지 않습니다. Accordion처럼 상태를 기억하는 컴포넌트는 `react/src/`와 `core/` 두 폴더로 나뉘어 들어옵니다. 색과 간격은 복사하지 않고 `@noah-eunsoo/react-ui`와 함께 설치된 토큰을 그대로 써서, 브랜드 색과 토큰 업데이트가 복사본에도 적용됩니다.
+`src/design-system/local/button/`에 원본 이름 그대로 들어옵니다. **이름은 직접 바꿔야 합니다.** 위 표대로 폴더, 파일, 컴포넌트, 타입의 이름과 `data-ds`를 바꾸고, 파일 머리에 원본 버전 · 이유 · 이슈를 적습니다. AI에게 이 문서를 주고 맡겨도 됩니다.
 
-## 2. 다른 이름으로 바꾸기
-
-자동으로 바꿔 주는 명령은 아직 없습니다. 직접 하거나 AI에게 이 문서를 주고 맡깁니다. 눌린 상태를 유지하는 `ToggleButton`을 만든다면:
-
-| 무엇                       | 바꾸기 전                | 바꾼 뒤                                  |
-| -------------------------- | ------------------------ | ---------------------------------------- |
-| 폴더                       | `local/button/`          | `local/toggle-button/`                   |
-| 파일과 컴포넌트, 타입 이름 | `Button.tsx`, `Button` … | `ToggleButton.tsx`, `ToggleButton` …     |
-| 루트 요소의 속성           | `data-ds="button"`       | `data-ds-local="toggle-button"`          |
-| 파일 머리                  | 원본의 설명              | 아래 내용. 폴더의 코드 파일마다 적습니다 |
-
-```ts
-/**
- * 원본: @noah-eunsoo/react-ui@<버전>
- * 복사한 이유: <패키지와 감싸기로 해결되지 않은 이유>
- * 이슈: <design-source 이슈 주소>
- */
-```
-
-- 버전은 설치된 패키지의 버전을 적습니다. `npm ls @noah-eunsoo/react-ui`으로 확인합니다.
 - `data-ds`를 그대로 두면 서비스가 Button에 맞춘 스타일이 복사본에도 적용됩니다.
+- Accordion과 Tooltip은 `react/src/`와 `core/` 두 폴더로 나뉘어 들어옵니다.
 
-## 3. 스펙 가이드에 맞춰 고치기
+## 2. 스펙 가이드에 맞춰 고치기
 
 복사한 컴포넌트의 "기능 명세", "접근성", "퍼블리싱" 문서를 먼저 읽습니다. 가이드 사이트의 컴포넌트 페이지와 `node_modules/@noah-eunsoo/react-ui/docs/`에 있습니다.
 
@@ -61,6 +97,6 @@ npx shadcn@4.23.0 add noah-eunsoo/design-source/button
 - 색을 바꿨으면 글자와 배경의 대비를 라이트와 다크에서 다시 확인합니다.
 - 고친 이유는 이슈에도 남깁니다.
 
-## 4. 원본에 들어가면
+## 3. 원본에 들어가면
 
 원본에 반영된 버전이 나오면 `npm update @noah-eunsoo/react-ui`로 받고, import를 바꾼 뒤 `local/`의 복사본을 지웁니다.

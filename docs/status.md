@@ -29,7 +29,7 @@
 
 ## 어떤 프로젝트인가
 
-design-source는 여러 서비스가 설치해서 브랜드 색만 입혀 쓰는 디자인 시스템이다. 토큰 JSON, 컴포넌트 속성 파일(props.json), md 문서를 원본으로 두고, 여기서 Figma와 React 코드를 만든다. 사람이 결정하고 AI가 실행 · 검증하는 방식을 시험하는 실험이기도 하다.
+design-source는 여러 서비스가 설치해서 브랜드 색만 입혀 쓰는 디자인 시스템이다. 토큰 JSON, 컴포넌트 속성 파일(props.json), md 문서를 원본으로 두고, 타입 · 속성 표 · CSS 변수는 여기서 생성하고, React 코드는 AI가 명세를 읽고 작성한다. Figma도 이 원본으로 만든다. 사람이 결정하고 AI가 실행 · 검증하는 방식을 시험하는 실험이기도 하다.
 
 자세한 방향은 [vision.md](vision.md)에 있다.
 
@@ -139,7 +139,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 - [ ] `showsRing`을 서비스에 공개: 지금 포커스 라인이 보이는지 알려 주는 함수. 새 기능이라 다음 minor에 넣는다. 지금은 `click` 이벤트의 `detail`이 0인지로 키보드인지 구분한다([Dialog 사용법](../components/dialog/usage.md#연-버튼이-사라질-때))
 - [ ] 초기화 명령: 테마 템플릿 복사, 린트와 AI 규칙 연결을 한 번에
 - [ ] 서비스용 린트 패키지: HTML `<button>` 직접 사용, 값 하드코딩 막기
-- [ ] 복사 명령: 새 이름 · 이유 · 이슈를 받아 이름과 파일 머리, `data-ds-local`을 자동으로 바꾸기
+- [x] 복사 명령: 새 이름 · 이유 · 이슈를 받아 이름과 파일 머리, `data-ds-local`을 자동으로 바꾸기. `react-ui` 1.3.0에 넣는다
 - [ ] 버전 태그 자동화: 설치형의 메이저별 태그(`react-ui-v1`)를 배포할 때 옮기기
 - [x] IconButton 툴팁: 뜻을 알기 어려운 아이콘에 설명을 보여 주기. Tooltip 컴포넌트로 감싼다
 - [ ] 스크린리더로 컴포넌트 11개 확인: VoiceOver(macOS)와 NVDA(Windows). 아직 하나도 하지 않았다. VoiceOver까지 확인하면 그 컴포넌트의 문서를 `review`에서 `stable`로 바꾼다
@@ -163,7 +163,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 | 버전 PR의 CI               | Actions가 만든 PR의 CI는 승인을 기다린다(첫 배포에서 확인). 사람이 "Approve workflows to run"을 누른다. 별도 토큰은 만들지 않는다                                                                                   |
 | 복사본의 HTML `<button>`   | `local/`에 있고 머리 정보를 갖춘 파일만 허용. 나머지 린트 규칙은 똑같이 적용                                                                                                                                        |
 | 메이저별 고정 시점         | 태그(`react-ui-v1`)가 그 메이저의 마지막 배포를 가리킨다                                                                                                                                                            |
-| 복사본 머리 정보           | 원본 버전 · 이유 · 이슈를 적는다. 지금은 문서를 보고 직접 채운다. 자동 복사 명령은 다음 과제                                                                                                                        |
+| 복사본 머리 정보           | 원본 버전 · 이유 · 이슈를 적는다. 복사 명령이 채우고, 이유나 이슈가 없으면 멈춘다. shadcn으로 가져왔으면 직접 채운다                                                                                                |
 | Button 색                  | 배경 sky, 글자 · 포커스 navy. 단색만 쓴다. 서비스가 쓰던 `blue` 원색은 이름을 지키려고 남긴다                                                                                                                       |
 | Button 모양                | 알약 모양. `radius.pill`을 쓰고 `radius.control`(8px)은 바꾸지 않는다                                                                                                                                               |
 | 포커스 표시                | 모든 컴포넌트가 바깥 4px에 띠 → 선 → 띠로 그린다. 둘레에 4px 여유가 필요하다([common.md](guidelines/common.md))                                                                                                     |
@@ -179,6 +179,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 | IconButton                 | Button에 넣지 않고 새 컴포넌트로 추가. 이름 속성은 `label`(필수). 상태가 바뀌면 아이콘과 이름을 함께 바꾼다([이슈 #7](https://github.com/noah-eunsoo/design-source/issues/7))                                       |
 | Button과 IconButton의 코드 | 두 벌로 둔다. 폴더 하나만 복사해도 동작해야 하기 때문이다. 색과 라인이 어긋나면 테스트(`SameAsButton`)가 실패한다                                                                                                   |
 | 전환                       | 색은 누를 때 0.2초, 뗄 때 즉시. 라인은 0.1초. 동작 줄이기 설정에서는 끈다. 모든 컴포넌트가 따른다([common.md](guidelines/common.md#모션))                                                                           |
+| 개별 설치의 방법           | `react-ui`의 복사 명령을 먼저 안내하고 shadcn도 남긴다. shadcn은 이름을 바꿔 주지 못하고, 이미 쓰는 명령을 없애지 않기 위해서다                                                                                     |
 | 개별 설치의 조건           | 서비스에서만 쓰더라도 이슈를 먼저 만들고 다른 이름을 붙인다. 왜 복사했는지 디자인 시스템 팀이 알아야 한다                                                                                                           |
 | 쌓임 순서                  | `z-index` 토큰을 만들지 않는다. Dialog와 Tooltip은 브라우저의 맨 위 층에 그린다([common.md](guidelines/common.md#쌓임-순서))                                                                                        |
 

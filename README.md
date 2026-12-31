@@ -25,7 +25,7 @@ design-source/
 ├── CLAUDE.md              # AI 작업 규칙
 ├── README.md              # 이 문서
 ├── package.json           # npm workspaces 루트, 실행 명령
-├── registry.json          # 설치형(shadcn)으로 복사할 수 있는 컴포넌트
+├── registry.json          # shadcn 명령으로 복사할 수 있는 컴포넌트
 ├── tsconfig.base.json     # TypeScript 공통 설정 (strict)
 ├── eslint.config.js       # ESLint 설정
 ├── .prettierrc            # Prettier 설정
