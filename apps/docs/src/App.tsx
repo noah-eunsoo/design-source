@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@noah-eunsoo/react-button';
+import { Button } from '@noah-eunsoo/react-ui';
 import { REPO_URL, docsOf, frontmatter } from '../../storybook/.storybook/docs/source';
 import { ButtonDemo } from './ButtonDemo';
 import { Doc } from './Doc';

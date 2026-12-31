@@ -5,14 +5,14 @@ design-source는 "테마를 입힐 수 있는 원본"입니다. 서비스는 **C
 ## 설치와 불러오는 순서
 
 ```bash
-npm install @noah-eunsoo/tokens
-cp node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css   # 처음 한 번
+npm install @noah-eunsoo/react-ui
+cp node_modules/@noah-eunsoo/react-ui/dist/theme.example.css src/theme.css   # 처음 한 번
 ```
 
 ```ts
 // 앱 진입점 (예: src/main.tsx, Next.js는 app/layout.tsx)
-import '@noah-eunsoo/tokens/fonts.css';
-import '@noah-eunsoo/tokens/tokens.css';
+import '@noah-eunsoo/react-ui/fonts.css';
+import '@noah-eunsoo/react-ui/tokens.css';
 import './theme.css'; // 반드시 마지막
 ```
 
@@ -43,14 +43,14 @@ import './theme.css'; // 반드시 마지막
 ## 업데이트 (design-source가 토큰을 바꿨을 때)
 
 ```bash
-npm update @noah-eunsoo/tokens
+npm update @noah-eunsoo/react-ui
 ```
 
 - `theme.css`는 서비스의 파일이라 바뀌지 않습니다.
 - 템플릿에 새 변수가 생겼는지 보려면 비교하고, 필요한 줄만 옮깁니다.
 
   ```bash
-  diff node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css
+  diff node_modules/@noah-eunsoo/react-ui/dist/theme.example.css src/theme.css
   ```
 
 - 토큰 이름은 약속입니다. 이름을 바꾸거나 지우면 major 버전이 오르고, `npm update`로는 올라가지 않습니다. 패키지의 `CHANGELOG.md`를 보고 직접 올립니다.

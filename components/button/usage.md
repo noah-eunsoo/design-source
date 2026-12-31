@@ -39,14 +39,14 @@ status: review # draft | review | stable | deprecated
 ## 사용 예시
 
 ```bash
-npm install @noah-eunsoo/react-button @noah-eunsoo/tokens
+npm install @noah-eunsoo/react-ui
 ```
 
-Button의 CSS는 Button을 import할 때 함께 불러와진다. 앱 진입점에서 `@noah-eunsoo/tokens`의 `tokens.css`와 서비스의 `theme.css`를 불러온 상태여야 한다([docs/theming.md](../../docs/theming.md)).
+Button의 CSS는 Button을 import할 때 함께 불러와진다. 앱 진입점에서 `@noah-eunsoo/react-ui/tokens.css`와 서비스의 `theme.css`를 불러온 상태여야 한다([docs/theming.md](../../docs/theming.md)).
 
 ```tsx
 import { ArrowRight, Plus } from 'lucide-react';
-import { Button } from '@noah-eunsoo/react-button';
+import { Button } from '@noah-eunsoo/react-ui';
 
 // 주요 동작 (한 영역에 하나)
 <Button label="저장" onClick={save} />

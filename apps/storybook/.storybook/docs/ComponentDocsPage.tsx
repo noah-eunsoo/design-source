@@ -13,9 +13,9 @@ import {
   DOC_TITLES,
   docsOf,
   frontmatter,
+  INSTALL_COMMAND,
+  UI_PACKAGE,
   githubTree,
-  installCommand,
-  packageOf,
   prepareMarkdown,
   propsOf,
   purposeOf,
@@ -48,7 +48,6 @@ export function ComponentDocsPage() {
   const figma = DOC_KINDS.map((k) => frontmatter(docs[k] ?? '').figma).find(Boolean);
   const status = meta.status ?? 'draft';
   const purpose = purposeOf(docs.spec);
-  const pkg = packageOf(name);
   // 첫 번째 스토리(Playground)가 Controls · 코드 예시의 대상
   const playground = Object.values(csfFile.stories)[0]?.moduleExport;
   const component = preparedMeta.component as ComponentType<Record<string, unknown>> | undefined;
@@ -76,20 +75,12 @@ export function ComponentDocsPage() {
             GitHub 명세 (components/{name})
           </a>
         </div>
-        {pkg ? (
-          <>
-            <Source code={installCommand(pkg)} language="bash" />
-            <p className={styles.note}>
-              버전 {pkg.version}
-              {pkg.dependencies
-                ? ` · 함께 설치됨: ${Object.keys(pkg.dependencies).join(', ')}`
-                : null}
-              {pkg.peerDependencies?.react ? ` · React ${pkg.peerDependencies.react}` : null}
-            </p>
-          </>
-        ) : (
-          <p className={styles.placeholder}>components/{name}/react 패키지가 아직 없습니다.</p>
-        )}
+        <Source code={INSTALL_COMMAND} language="bash" />
+        <p className={styles.note}>
+          버전 {UI_PACKAGE.version} (모든 컴포넌트가 같은 버전) · 함께 설치됨:{' '}
+          {Object.keys(UI_PACKAGE.dependencies).join(', ')} · React{' '}
+          {UI_PACKAGE.peerDependencies.react}
+        </p>
       </header>
 
       {/* ── Playground: Controls를 바꾸면 코드도 바뀐다 ───────────────── */}

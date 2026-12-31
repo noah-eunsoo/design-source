@@ -23,7 +23,7 @@ status: draft # draft | review | stable | deprecated
 <!-- 설치 명령과 대표 사용 코드 -->
 
 ```bash
-npm install @noah-eunsoo/react-<component-name> @noah-eunsoo/tokens
+npm install @noah-eunsoo/react-ui
 ```
 
 ## 스타일 맞추기 (data 속성)

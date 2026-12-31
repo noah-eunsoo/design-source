@@ -11,7 +11,7 @@
     "test": "vitest run --project storybook --project storybook-dark"
   },
   "devDependencies": {
-    "@noah-eunsoo/react-button": "*",
+    "@noah-eunsoo/react-ui": "*",
     "@noah-eunsoo/tokens": "*",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",

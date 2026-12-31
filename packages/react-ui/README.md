@@ -1,0 +1,30 @@
+# @noah-eunsoo/react-ui
+
+design-source의 모든 React 컴포넌트입니다. React 18과 19에서 씁니다. 디자인 토큰(`@noah-eunsoo/tokens`)이 함께 설치됩니다.
+
+```bash
+npm install @noah-eunsoo/react-ui
+cp node_modules/@noah-eunsoo/react-ui/dist/theme.example.css src/theme.css   # 처음 한 번
+```
+
+```tsx
+// 앱 진입점에서 한 번
+import '@noah-eunsoo/react-ui/fonts.css'; // 기본 폰트 (Noto Sans KR)
+import '@noah-eunsoo/react-ui/tokens.css'; // CSS 변수 --ds-*
+import './theme.css'; // 서비스 테마. 반드시 마지막
+
+// 쓰는 곳 (컴포넌트의 CSS는 함께 불러와집니다)
+import { Button } from '@noah-eunsoo/react-ui';
+
+<Button label="저장" onClick={save} />;
+```
+
+## 이 패키지에 들어 있는 것
+
+| 폴더               | 내용                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| `docs/<컴포넌트>/` | 사용법(`usage.md`), 명세(`spec.md`), 디자인(`design.md`), 접근성(`a11y.md`), 속성 데이터(`props.json`) |
+| `src/<컴포넌트>/`  | 원본 소스. **읽기만 하세요.** import할 수 없습니다                                                     |
+| `dist/`            | 빌드 결과                                                                                              |
+
+**쓰기 전에 `docs/<컴포넌트>/usage.md`를 읽으세요.** 이 패키지의 코드를 고치지 마세요. 색은 `theme.css`에서 토큰을 바꾸고, 기능을 더하려면 감싸서 만드세요.

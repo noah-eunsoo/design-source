@@ -7,8 +7,8 @@
       "name": "button",
       "type": "registry:file",
       "title": "Button (복사용)",
-      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Button 소스. Button을 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-button을 설치한다.",
-      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/tokens@^1.1.0"],
+      "description": "패키지와 감싸기로 해결되지 않는 UI를 만들 때 출발점으로 쓰는 Button 소스. Button을 그대로 쓸 때는 npm 패키지 @noah-eunsoo/react-ui를 설치한다.",
+      "dependencies": ["lucide-react@^1.74.0", "@noah-eunsoo/react-ui@^0.0.0"],
       "files": [
         {
           "path": "components/button/react/src/Button.tsx",

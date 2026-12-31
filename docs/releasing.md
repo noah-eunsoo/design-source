@@ -6,7 +6,7 @@
 
 1. 패키지를 바꾸는 PR에 **변경 기록**을 함께 넣습니다(AI가 작성). 없으면 CI가 실패합니다.
 2. main에 머지하면 Actions가 **버전 PR**("chore: 패키지 버전 올리기")을 만들거나 갱신합니다. 이때는 배포하지 않습니다.
-   컴포넌트가 요구하는 `@noah-eunsoo/tokens`의 최소 버전(`peerDependencies`)도 이때 함께 배포하는 토큰 버전으로 올라갑니다.
+   `react-ui`가 요구하는 토큰의 최소 버전과 설치형(`registry.json`)이 요구하는 `react-ui` 버전도 이때 함께 올라갑니다.
 3. 버전 PR에서 사람이 **"Approve workflows to run"**을 눌러 CI를 실행합니다. Actions가 만든 PR은 승인을 기다리기 때문입니다.
 4. 버전 PR을 머지하면 전체 검사를 다시 돌린 뒤 **바뀐 패키지만 배포**합니다. 태그와 GitHub Release도 만듭니다.
 5. 배포한 패키지를 새 앱에 설치해서 빌드해 봅니다.
@@ -22,10 +22,10 @@
 
 ```md
 ---
-'@noah-eunsoo/react-button': minor
+'@noah-eunsoo/react-ui': minor
 ---
 
-`size="xl"`을 추가했습니다.
+Button: `size="xl"`을 추가했습니다.
 ```
 
 | 종류    | 언제                                                                                                       |
@@ -34,7 +34,7 @@
 | `minor` | 기능을 더할 때. 새 prop, 새 값, 새 토큰                                                                    |
 | `patch` | 버그 수정, 문서 수정, 값만 조정                                                                            |
 
-- 같은 컴포넌트의 코어와 연결부는 같은 번호로 올립니다. 코어가 생기면 `.changeset/config.json`의 `fixed`에 묶습니다.
+- **버전은 `react-ui` 전체에 하나입니다.** 어느 컴포넌트가 바뀌었는지 알 수 있게 설명을 컴포넌트 이름으로 시작합니다. 한 컴포넌트에서 이름을 지우면 패키지 전체가 `major`가 되므로, 그런 변경은 모아서 냅니다.
 - 패키지에 들어가지만 배포할 필요가 없는 변경(주석 정리 등)이면 `npx changeset --empty`로 빈 기록을 넣습니다.
 - **`npm run changeset:check`**가 확인합니다. 패키지 폴더 밖의 원본(`components/<이름>/*.md`, `tokens/`, 테마 템플릿)을 바꾼 것도 찾고, 토큰 이름을 지웠는데 `major`가 아니면 실패합니다.
 
@@ -52,5 +52,6 @@
 
 ## 알아 둘 것
 
-- `.changeset/config.json`의 `onlyUpdatePeerDependentsWhenOutOfRange`는 Changesets의 **실험 기능**입니다. 없으면 토큰에 기능만 추가해도 모든 컴포넌트가 major로 올라갑니다. Changesets를 업데이트할 때 이 동작을 다시 확인합니다.
+- **`react-button`은 1.2.0이 마지막입니다.** `react-ui`의 1.x를 따라가므로 새로 배포하지 않아도 됩니다. 그런데 `react-ui`를 2.0.0으로 올리면 Changesets가 `react-button`도 함께 올립니다. 그 버전 PR을 머지하기 전에 저장소에서 `packages/react-button`을 지웁니다. 이미 배포한 버전은 남습니다.
+- `.changeset/config.json`의 `onlyUpdatePeerDependentsWhenOutOfRange`는 Changesets의 **실험 기능**입니다. 지금은 우리 패키지끼리 `peerDependencies`를 쓰지 않아 영향이 없습니다.
 - Changesets 2와 `changesets/action` v1을 짝으로 씁니다. 3으로 올릴 때는 액션도 v2로 함께 올립니다.

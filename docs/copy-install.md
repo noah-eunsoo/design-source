@@ -21,7 +21,7 @@
 npx shadcn@4.23.0 add noah-eunsoo/design-source/button
 ```
 
-`src/design-system/local/button/`에 파일 5개가 생깁니다. 화면 코드, CSS, 상태 로직, 타입이 모두 있어야 동작하므로 하나만 골라 복사하지 않습니다. 색과 간격은 복사하지 않고 `@noah-eunsoo/tokens`를 그대로 써서, 브랜드 색과 토큰 업데이트가 복사본에도 적용됩니다.
+`src/design-system/local/button/`에 파일 5개가 생깁니다. 화면 코드, CSS, 상태 로직, 타입이 모두 있어야 동작하므로 하나만 골라 복사하지 않습니다. 색과 간격은 복사하지 않고 `@noah-eunsoo/react-ui`와 함께 설치된 토큰을 그대로 써서, 브랜드 색과 토큰 업데이트가 복사본에도 적용됩니다.
 
 ## 2. 새 컴포넌트로 바꾸기
 
@@ -36,17 +36,17 @@ npx shadcn@4.23.0 add noah-eunsoo/design-source/button
 
 ```ts
 /**
- * 원본: @noah-eunsoo/react-button@<버전>
+ * 원본: @noah-eunsoo/react-ui@<버전>
  * 복사한 이유: <패키지와 감싸기로 해결되지 않은 이유>
  * 이슈: <design-source 이슈 주소>
  */
 ```
 
-- 버전은 설치된 패키지의 버전을 적습니다. `npm ls @noah-eunsoo/react-button`으로 확인합니다.
+- 버전은 설치된 패키지의 버전을 적습니다. `npm ls @noah-eunsoo/react-ui`으로 확인합니다.
 - `data-ds`를 그대로 두면 서비스가 Button에 맞춘 스타일이 복사본에도 적용됩니다.
 - 필요 없는 prop과 코드는 지웁니다. 비활성, 처리 중, 포커스 라인의 동작은 남깁니다([공통 규칙](guidelines/common.md)).
 - 색과 크기는 의미 토큰(`--ds-*`)만 씁니다.
 
 ## 3. 원본에 들어가면
 
-원본에 반영된 버전이 나오면 패키지를 설치하고, import를 바꾼 뒤 `local/`의 복사본을 지웁니다.
+원본에 반영된 버전이 나오면 `npm update @noah-eunsoo/react-ui`로 받고, import를 바꾼 뒤 `local/`의 복사본을 지웁니다.

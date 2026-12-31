@@ -1,20 +1,19 @@
-// 컴포넌트 패키지의 공용 빌드 설정 (components/<이름>/<core|react>/vite.config.ts 가 쓴다)
+// 컴포넌트 하나의 빌드 설정. 원본(components/<이름>/)을 읽어 packages/react-ui/dist/<이름>/ 에 만든다.
 //
-// 연결부(react): CSS Modules를 미리 처리해 dist/index.css 로 만들고, dist/index.js 가 스스로 불러온다.
-//               서비스는 CSS Modules 설정 없이 컴포넌트만 import 하면 된다.
-// 코어(core):    순수 TypeScript. CSS도 React도 없다.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+// CSS Modules를 미리 처리해 index.css 로 만들고, index.js 가 스스로 불러온다. 서비스는 CSS Modules 설정이 필요 없다.
+// 컴포넌트마다 폴더를 나누므로, 서비스가 쓰지 않는 컴포넌트의 CSS는 서비스의 빌드 결과에 들어가지 않는다.
+// 코어(components/<이름>/core/)는 따로 배포하지 않고, 연결부가 쓰는 만큼 함께 묶인다 (docs/vision.md).
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import dts from 'vite-plugin-dts';
 
 const REPO_BLOB = 'https://github.com/noah-eunsoo/design-source/blob/main';
 const DOCS = ['spec', 'design', 'a11y', 'usage'];
 
-/** 원본 문서(components/<이름>/)를 패키지의 docs/ 로 복사한다. 원본은 고치지 않는다. */
-function copyDocs(root, name) {
-  const from = dirname(root);
-  const to = join(root, 'docs');
-  rmSync(to, { recursive: true, force: true });
+/** 원본 문서와 소스를 패키지의 docs/<이름>/ · src/<이름>/ 으로 복사한다. 원본은 고치지 않는다. */
+export function copySources(repo, pkg, name) {
+  const from = join(repo, 'components', name);
+  const to = join(pkg, 'docs', name);
   mkdirSync(to, { recursive: true });
   for (const doc of DOCS) {
     const text = readFileSync(join(from, `${doc}.md`), 'utf8');
@@ -28,32 +27,39 @@ function copyDocs(root, name) {
   const props = JSON.parse(readFileSync(join(from, `${name}.props.json`), 'utf8'));
   delete props.$schema; // 저장소 안의 경로라 패키지에서는 쓸 수 없다
   writeFileSync(join(to, 'props.json'), JSON.stringify(props, null, 2) + '\n');
+
+  cpSync(join(from, 'react/src'), join(pkg, 'src', name), { recursive: true });
+  if (existsSync(join(from, 'core')))
+    cpSync(join(from, 'core'), join(pkg, 'src', name, 'core'), { recursive: true });
 }
 
-export function componentBuild(root) {
-  const kind = basename(root); // core | react
-  const name = basename(dirname(root)); // button
-  const isReact = kind === 'react';
+export function componentBuild(repo, pkg, name) {
+  const root = join(repo, 'components', name, 'react');
   return {
     root,
+    configFile: false,
+    logLevel: 'warn',
     plugins: [
       dts({
-        tsconfigPath: join(root, 'tsconfig.json'),
-        include: ['src'],
+        tsconfigPath: join(pkg, 'tsconfig.json'),
+        entryRoot: join(root, 'src'),
+        outDirs: join(pkg, 'dist', name),
+        compilerOptions: { rootDir: repo },
+        include: [join(root, 'src')],
         // TypeScript 의 엄격한 모듈 설정(node16 · nodenext)에서도 읽히도록 상대 경로에 확장자를 붙인다
         beforeWriteFile: (filePath, content) => ({
           filePath,
           content: content.replace(/(from '\.\.?\/[^']+?)(?:\.js)?'/g, "$1.js'"),
         }),
       }),
-      { name: 'ds-docs', apply: 'build', closeBundle: () => copyDocs(root, name) },
     ],
     css: { modules: { generateScopedName: `ds-${name}-[local]` } },
     build: {
+      outDir: join(pkg, 'dist', name),
       emptyOutDir: true,
       minify: false, // 읽을 수 있게 둔다. 줄이는 일은 서비스의 빌드가 한다
       lib: {
-        entry: resolve(root, 'src/index.ts'),
+        entry: join(root, 'src/index.ts'),
         formats: ['es'],
         fileName: 'index',
         cssFileName: 'index',
@@ -61,15 +67,8 @@ export function componentBuild(root) {
       rolldownOptions: {
         // 상대 경로가 아닌 import는 모두 외부 의존성이다. package.json 에 선언했는지는 packages:check 가 본다
         external: (id) => !id.startsWith('.') && !id.startsWith('/') && !id.startsWith('\0'),
-        output: isReact ? { banner: `'use client';\nimport './index.css';` } : {},
+        output: { banner: `'use client';\nimport './index.css';` },
       },
     },
   };
-}
-
-/** 토큰 패키지: 배포할 파일을 dist/ 로 모은다 (tokens.css · tokens.json 은 Style Dictionary가 만든다) */
-export function collectTokens(repo, dist) {
-  mkdirSync(dist, { recursive: true });
-  for (const file of ['tokens/tokens.css', 'fonts/fonts.css', 'theme/theme.example.css'])
-    cpSync(join(repo, 'registry', file), join(dist, basename(file)));
 }

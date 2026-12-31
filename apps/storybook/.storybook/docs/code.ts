@@ -1,11 +1,10 @@
 // 코드 예시 만들기: props.json 의 기본값과 같은 prop은 빼고, import 줄을 붙인다.
-import type { PropSpec } from './source';
+import { UI_PACKAGE, type PropSpec } from './source';
 
 export const pascal = (s: string) =>
   s.replace(/(^|[-_])(\w)/g, (_, __, c: string) => c.toUpperCase());
 
-export const importLine = (name: string) =>
-  `import { ${pascal(name)} } from '@noah-eunsoo/react-${name}';`;
+export const importLine = (name: string) => `import { ${pascal(name)} } from '${UI_PACKAGE.name}';`;
 
 /** 기본값과 같은 prop 속성(문자열 · 불리언)을 JSX 코드에서 지운다 */
 export function stripDefaults(code: string, props: PropSpec[]): string {

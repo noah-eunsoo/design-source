@@ -2,4 +2,5 @@ dist
 storybook-static
 package-lock.json
 registry/tokens/tokens.css
-components/*/*/docs/
+packages/*/docs/
+packages/react-ui/src/
