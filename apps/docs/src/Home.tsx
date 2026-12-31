@@ -26,10 +26,10 @@ export function Home({ root }: { root: string }) {
         <h1>브랜드 색만 입혀 쓰는 디자인 시스템</h1>
         <p>설치하고 색을 바꾸면 됩니다. 동작과 접근성은 모든 서비스에서 같습니다.</p>
         <div className={styles.heroLinks}>
+          <a href={`${root}components/`}>컴포넌트 보기</a>
           <a className={styles.heroMain} href={`${root}start/`}>
             시작하기
           </a>
-          <a href={`${root}components/`}>컴포넌트 보기</a>
         </div>
         <div className={styles.command}>
           <code>{INSTALL_COMMAND}</code>

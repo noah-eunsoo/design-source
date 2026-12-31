@@ -33,7 +33,6 @@ function ThemeToggle() {
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark');
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    localStorage.setItem('ds-docs-theme', dark ? 'dark' : 'light');
   }, [dark]);
   const label = dark ? '라이트로 보기' : '다크로 보기';
   return (
@@ -42,7 +41,11 @@ function ThemeToggle() {
         variant="ghost"
         label={label}
         icon={dark ? <Sun /> : <Moon />}
-        onClick={() => setDark(!dark)}
+        onClick={() => {
+          setDark(!dark);
+          // 직접 바꿨을 때만 기억한다. 저절로 저장하면 나중에 기본값을 바꿔도 적용되지 않는다
+          localStorage.setItem('ds-docs-mode', dark ? 'light' : 'dark');
+        }}
       />
     </Tooltip>
   );

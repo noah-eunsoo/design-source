@@ -407,10 +407,10 @@
   font-size: var(--ds-font-body-lg-size);
   text-wrap: balance;
 }
+/* 두 칸의 너비를 긴 쪽에 맞춰 같게 한다 */
 .heroLinks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--ds-spacing-gap-md);
   margin-top: var(--ds-spacing-gap-md);
 }
@@ -776,6 +776,9 @@
   }
   .hero p {
     font-size: var(--ds-font-body-md-size);
+  }
+  .heroLinks a {
+    padding-inline: var(--ds-spacing-inset-lg);
   }
   .command code {
     font-size: var(--ds-font-label-sm-size);
