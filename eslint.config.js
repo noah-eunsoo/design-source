@@ -7,7 +7,13 @@ import tseslint from 'typescript-eslint';
 import { FRAMEWORK_IMPORT } from './scripts/packages/rules.mjs';
 
 export default defineConfig([
-  globalIgnores(['**/dist/', '**/storybook-static/', '**/node_modules/', 'scripts/figma/out/']),
+  globalIgnores([
+    '**/dist/',
+    '**/storybook-static/',
+    '**/node_modules/',
+    'scripts/figma/out/',
+    'packages/react-ui/src/',
+  ]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -21,7 +27,7 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
-    // 코어 패키지와 상태 로직은 화면 도구를 가져다 쓰지 않는다 (docs/vision.md "패키지와 폴더 구조")
+    // 코어와 상태 로직은 화면 도구를 가져다 쓰지 않는다 (docs/vision.md "패키지와 폴더 구조")
     files: ['components/*/core/**/*.ts', 'components/**/*.state.ts'],
     rules: {
       'no-restricted-imports': [

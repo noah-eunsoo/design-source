@@ -7,15 +7,14 @@
 ## 서비스 프로젝트에서 설치하기
 
 ```bash
-npm install @noah-eunsoo/tokens @noah-eunsoo/react-button
+npm install @noah-eunsoo/react-ui
 ```
 
-비공개 패키지라서 처음 한 번 읽기 토큰이 필요합니다. 준비부터 첫 버튼까지 [docs/getting-started.md](docs/getting-started.md)를 따라 하세요.
+모든 React 컴포넌트가 들어 있고, 디자인 토큰이 함께 설치됩니다. 비공개 패키지라서 처음 한 번 읽기 토큰이 필요합니다. 준비부터 첫 버튼까지 [docs/getting-started.md](docs/getting-started.md)를 따라 하세요.
 
 - **브랜드 색 입히기:** [docs/theming.md](docs/theming.md)
-- **Button 사용법:** [components/button/usage.md](components/button/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-button/docs/`에도 있습니다.
+- **Button 사용법:** [components/button/usage.md](components/button/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-ui/docs/`에도 있습니다.
 - **가이드 사이트로 보기:** https://noah-eunsoo.github.io/design-source/ (Storybook: https://noah-eunsoo.github.io/design-source/storybook/)
-
 - **패키지로 해결되지 않는 UI가 있을 때:** [설치형 복사](docs/copy-install.md)
 
 ## 폴더 구조
@@ -36,8 +35,8 @@ design-source/
 │   └── button/
 │       ├── button.props.json  # 속성 데이터 (프레임워크 무관)
 │       ├── spec.md · design.md · usage.md · a11y.md
-│       └── react/         # npm 패키지 @noah-eunsoo/react-button (src/, stories/)
-│                          # 상태가 있는 컴포넌트는 core/ 가 더 있다 (@noah-eunsoo/core-<이름>)
+│       └── react/         # React 코드 (src/)와 스토리 · 테스트 (stories/)
+│                          # 상태를 기억하는 컴포넌트는 core/ (React를 쓰지 않는 코드)가 더 있다
 ├── schemas/               # props.json 형식 (JSON Schema)
 ├── registry/              # 토큰 패키지에 넣는 파일의 원본 (설치형 항목이 아님)
 │   ├── tokens/tokens.css  # 생성 파일 (npm run tokens, 커밋함)
@@ -58,13 +57,15 @@ design-source/
 │   └── templates/         # 컴포넌트 문서 4종과 스토리의 템플릿
 ├── scripts/               # 생성 · 빌드 · 검사 스크립트 (props, packages, registry, figma, release, owner)
 ├── packages/
-│   └── tokens/            # npm 패키지 @noah-eunsoo/tokens (Style Dictionary로 생성)
+│   ├── tokens/            # npm 패키지 @noah-eunsoo/tokens (Style Dictionary로 생성)
+│   ├── react-ui/          # npm 패키지 @noah-eunsoo/react-ui: components/ 를 모아 하나로 빌드
+│   └── react-button/      # 더 이상 쓰지 않음. react-ui 의 Button을 그대로 내보낸다
 └── apps/
     ├── docs/              # 가이드 사이트. md 원본을 그대로 보여준다 (npm에 배포 안 함)
     └── storybook/         # Storybook과 컴포넌트 테스트 (배포 안 함)
 ```
 
-`[원본]` 폴더가 단일 원본입니다. 패키지의 빌드 결과물(`dist/`, `docs/`)은 git에 올리지 않습니다. 단, `registry/tokens/tokens.css`는 PR에서 값이 어떻게 바뀌는지 볼 수 있게 생성 파일이지만 커밋하고, `npm run tokens:check`로 `tokens/`와 일치하는지 확인합니다.
+`[원본]` 폴더가 단일 원본입니다. 패키지의 빌드 결과물(`dist/`, `docs/`, `react-ui`의 `src/`)은 git에 올리지 않습니다. 단, `registry/tokens/tokens.css`는 PR에서 값이 어떻게 바뀌는지 볼 수 있게 생성 파일이지만 커밋하고, `npm run tokens:check`로 `tokens/`와 일치하는지 확인합니다.
 
 ## 시작하기
 
@@ -78,7 +79,7 @@ npm install
 
 기본 폰트는 **Noto Sans KR**입니다. 따로 설치할 필요가 없습니다.
 
-- **코드:** `@noah-eunsoo/tokens`가 웹폰트(`@fontsource-variable/noto-sans-kr`)를 함께 설치합니다. 이 저장소의 Storybook도 같은 `registry/fonts/fonts.css`를 씁니다.
+- **코드:** `@noah-eunsoo/react-ui`와 함께 설치되는 `@noah-eunsoo/tokens`가 웹폰트(`@fontsource-variable/noto-sans-kr`)를 함께 설치합니다. 이 저장소의 Storybook도 같은 `registry/fonts/fonts.css`를 씁니다.
 - **Figma:** Noto Sans KR은 Figma 기본 폰트라 데스크톱 앱과 Figma MCP 모두에서 바로 씁니다.
 
 ## 실행 명령
@@ -91,7 +92,7 @@ npm install
 | `npm run tokens:check`     | `registry/tokens/tokens.css`가 `tokens/`와 일치하는지 검사                                                                                                        |
 | `npm run dev`              | 토큰을 생성한 뒤 Storybook 실행 (http://localhost:6006)                                                                                                           |
 | `npm run dev:docs`         | 가이드 사이트 실행 (http://localhost:5180). Storybook 링크는 `npm run dev`를 함께 켜야 열림                                                                       |
-| `npm run build`            | 토큰 생성 + 컴포넌트 패키지 빌드 + 가이드 사이트 빌드(문서의 깨진 링크 검사)                                                                                      |
+| `npm run build`            | 토큰 생성 + npm 패키지 빌드 + 가이드 사이트 빌드(문서의 깨진 링크 검사)                                                                                           |
 | `npm run pages:build`      | GitHub Pages에 올릴 가이드 사이트와 Storybook 빌드 (결과: `apps/docs/dist/`, [docs/releasing.md](docs/releasing.md))                                              |
 | `npm run figma:variables`  | `tokens/` → Figma 변수 동기화 코드 생성 ([scripts/figma/README.md](scripts/figma/README.md))                                                                      |
 | `npm run figma:components` | 컴포넌트 문서와 props.json → Figma 컴포넌트 · 화면 · Specs를 만드는 코드 생성 ([scripts/figma/README.md](scripts/figma/README.md))                                |
@@ -112,6 +113,7 @@ npm install
 1. `components/<name>/` 폴더를 만들고 `docs/templates/`의 문서 4종을 복사한다.
 2. 명세: `<name>.props.json`, `spec.md`, `design.md`, `a11y.md`를 쓴다. 각 문서의 frontmatter를 채운다.
 3. 코드: React 컴포넌트 + Storybook 스토리 + `registry.json`의 설치형 항목을 만든다. `usage.md`를 쓴다.
+   - `components/<name>/react/src/index.ts`가 있으면 `@noah-eunsoo/react-ui`에 자동으로 들어간다. 패키지를 따로 만들지 않는다. 새 npm 의존성은 `packages/react-ui/package.json`에 적는다.
    - 코드는 `components/<name>/react/src/`, 스토리와 테스트는 `components/<name>/react/stories/`에 둔다.
    - 스토리는 [docs/templates/component.stories.tsx](docs/templates/component.stories.tsx)로 시작한다. `tags: ['autodocs']`와 `parameters.dsComponent`만 있으면 **Docs 페이지**(머리말 · Playground와 실시간 코드 · md 문서 4종 · 전체 예시)가 자동으로 만들어진다.
    - 동작 테스트는 `<Name>.test.stories.tsx`(사이드바 `Components/<Name>/Tests`)에 play 함수로 쓴다.

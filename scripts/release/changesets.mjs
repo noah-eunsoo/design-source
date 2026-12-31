@@ -3,7 +3,11 @@
 // Changesets의 기본 검사(changeset status)는 패키지 폴더 안의 변경만 본다. 우리 패키지에는 폴더 밖의 원본
 // (components/<이름>/의 문서, tokens/, 테마 템플릿)도 들어가므로 원본의 위치까지 보고 판단한다.
 
-const TOKEN_SOURCES = /^(packages\/tokens|tokens|registry\/(tokens|fonts|theme))\//;
+const SOURCES = {
+  tokens: /^(tokens|registry\/(tokens|fonts|theme))\//,
+  // 컴포넌트의 문서 · props.json, React 코드, 코어. 스토리와 다른 프레임워크의 연결부는 들어가지 않는다
+  'react-ui': /^(components\/[^/]+\/([^/]+|(react\/src|core)\/.+)|registry\/theme\/.+)$/,
+};
 const NOT_SHIPPED = /(^|\/)(CHANGELOG\.md|stories\/.*|check\.mjs)$/;
 
 /** 바뀐 파일 → 내용이 바뀌는 패키지. packages: [{ name(패키지 이름), dir }] */
@@ -16,16 +20,9 @@ export function affectedPackages(files, packages) {
   for (const file of files) {
     if (NOT_SHIPPED.test(file)) continue;
     for (const pkg of packages) {
-      const component = /^components\/[^/]+(?=\/)/.exec(pkg.dir)?.[0];
       const inside = file.startsWith(`${pkg.dir}/`);
-      // 컴포넌트 폴더 바로 아래의 원본 문서와 props.json 은 그 컴포넌트의 모든 패키지에 들어간다
-      const source =
-        component &&
-        file.startsWith(`${component}/`) &&
-        !file.slice(component.length + 1).includes('/');
-      const tokens = pkg.dir === 'packages/tokens' && TOKEN_SOURCES.test(file);
-      const build = component && file === 'scripts/packages/component-build.mjs';
-      if (inside || source || tokens || build) add(pkg, file);
+      const source = SOURCES[pkg.dir.replace('packages/', '')]?.test(file);
+      if (inside || source) add(pkg, file);
     }
   }
   return affected;

@@ -2,8 +2,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, listPackages } from './list.mjs';
-import { checkPackage, checkVersions } from './rules.mjs';
+import { ROOT, filesIn, listComponents, listPackages } from './list.mjs';
+import { checkFrameworkFree, checkPackage } from './rules.mjs';
 
 const tokens = new Set(
   [
@@ -12,9 +12,12 @@ const tokens = new Set(
     ),
   ].map(([, name]) => name),
 );
-const packages = listPackages();
-const problems = checkVersions(packages);
-for (const pkg of packages) {
+const components = listComponents();
+const problems = filesIn(join(ROOT, 'components'))
+  .map((file) => `components/${file}`)
+  .filter((file) => /\/core\/.*\.ts$|\.state\.ts$/.test(file))
+  .flatMap((file) => checkFrameworkFree(file, readFileSync(join(ROOT, file), 'utf8')));
+for (const pkg of listPackages()) {
   const cwd = join(ROOT, pkg.dir);
   const [packed] = JSON.parse(
     execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
@@ -27,6 +30,7 @@ for (const pkg of packages) {
   const found = checkPackage({
     ...pkg,
     files,
+    components,
     tokens,
     read: (file) => readFileSync(join(cwd, file), 'utf8'),
   });

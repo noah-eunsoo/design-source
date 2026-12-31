@@ -1,5 +1,8 @@
-// 배포할 파일을 dist/ 로 모은다. 원본은 registry/ 한 곳이다
-import { join } from 'node:path';
-import { collectTokens } from '../../scripts/packages/component-build.mjs';
+// 배포할 파일을 dist/ 로 모은다 (tokens.css · tokens.json 은 Style Dictionary가 만든다). 원본은 registry/ 한 곳이다
+import { cpSync, mkdirSync } from 'node:fs';
+import { basename, join } from 'node:path';
 
-collectTokens(join(import.meta.dirname, '..', '..'), join(import.meta.dirname, 'dist'));
+const dist = join(import.meta.dirname, 'dist');
+mkdirSync(dist, { recursive: true });
+for (const file of ['tokens/tokens.css', 'fonts/fonts.css', 'theme/theme.example.css'])
+  cpSync(join(import.meta.dirname, '../../registry', file), join(dist, basename(file)));

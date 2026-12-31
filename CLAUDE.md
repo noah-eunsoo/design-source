@@ -48,7 +48,7 @@
 
 ### 작성 규칙 (패키지로 배포돼도, 복사돼도 그대로 동작하도록)
 
-- 컴포넌트는 자기 폴더 밖의 저장소 내부 경로(`@design-source/...`, `packages/...`, 상대 경로로 폴더 밖 참조)에 의존하지 않는다. 필요한 것은 npm 의존성(`package.json`의 `dependencies` · `peerDependencies`)으로 선언한다. 같은 코드가 npm 패키지와 설치형으로 모두 나간다.
+- 컴포넌트는 자기 폴더 밖의 저장소 내부 경로(`@design-source/...`, `packages/...`, 상대 경로로 폴더 밖 참조)에 의존하지 않는다. 필요한 것은 npm 의존성(`packages/react-ui/package.json`)으로 선언한다. 같은 코드가 npm 패키지와 설치형으로 모두 나간다.
 - 컴포넌트 파일은 토큰·폰트 CSS를 import하지 않는다. CSS 변수(`var(--ds-...)`)만 쓴다. 불러오기는 서비스 앱 진입점이 맡는다.
 - **컴포넌트는 의미 토큰만 쓴다.** 원색 토큰(`--ds-color-sky-400` 등)과 값을 직접 쓰지 않는다.
   - 필요한 의미 토큰이 없으면(간격·모서리·타이포 포함) 먼저 `tokens/semantic/`에 추가한 뒤 쓴다.
@@ -59,9 +59,11 @@
   - `data-state`는 쓰지 않는다. Radix 같은 라이브러리가 쓰는 이름이라, 서비스가 넘기면 그대로 통과시킨다.
   - **설치형 복사본은 `data-ds` 대신 `data-ds-local="<이름>"`을 쓴다**(예: `data-ds-local="icon-button"`).
 - **상태 로직은 화면 코드와 파일을 분리한다.** `<이름>.state.ts`에 두고 React를 import하지 않는다(예: `button.state.ts`).
-  - 상태를 기억하는 컴포넌트(아코디언 등)는 **순수 TypeScript 코어 패키지**(`core-<이름>`)와 연결부(`react-<이름>`)로 나눈다. 코어는 상태 · 동작 · 접근성 속성 · 변경 알림을 맡는다.
-  - 계산만 하는 로직은 코어 패키지로 빼지 않고 연결부 안에 파일로 둔다.
-  - **코어와 `*.state.ts`는 React · Angular · CSS를 가져다 쓰지 않는다.** 연결부가 코어를 쓰고, 반대는 막는다.
+  - 상태를 기억하는 컴포넌트(아코디언 등)는 상태 · 동작 · 접근성 속성 · 변경 알림을 **코어**(`components/<이름>/core/`, 순수 TypeScript)로 나눈다. 계산만 하는 로직은 연결부(`react/src/`) 안에 파일로 둔다.
+  - **코어는 지금 따로 배포하지 않고 `react-ui`에 포함한다.** Angular를 시작할 때 `@noah-eunsoo/core` 하나로 배포한다.
+    - 이유: 지금 코어를 쓰는 곳은 React뿐이라, 패키지를 나누면 버전을 맞추고 배포할 것만 늘어난다. 폴더와 검사로 나눠 두면 나중에 옮기기 쉽다.
+    - 단점: 설치형으로 복사하면 코어도 함께 복사되어, 이후의 동작 · 접근성 수정을 `npm update`로 받지 못한다.
+  - **코어와 `*.state.ts`는 React · Angular · CSS를 가져다 쓰지 않는다.** 연결부가 코어를 쓰고, 반대는 막는다. 코어는 `core/` 폴더 밖을 import하지 않는다. ESLint와 `packages:check`가 검사한다.
 - **토큰과 CSS는 React와 무관하게 유지한다.** 다른 프레임워크에서도 그대로 쓸 수 있어야 한다.
 - React 18 · 19에서 같은 코드로 동작하게 쓴다(React 19 전용 기능 금지, `forwardRef` 사용).
 - 패키지에는 원본 소스(`src`, 읽기 쉬운 형태)가 함께 들어가 서비스 쪽 AI가 읽는다. 주석과 이름을 읽는 사람 기준으로 쓴다.
@@ -69,7 +71,7 @@
 ### 작업 순서
 
 1. **명세:** `props.json` + `spec.md` + `design.md` + `a11y.md` (`usage.md`는 코드 완성 후)
-2. **코드:** React 컴포넌트 + Storybook 스토리 + 동작 테스트 + 배포 설정(컴포넌트 패키지 + `registry.json`의 설치형 항목)
+2. **코드:** React 컴포넌트 + Storybook 스토리 + 동작 테스트 + `registry.json`의 설치형 항목 (npm 패키지에는 자동으로 들어간다)
 3. **Figma:** 같은 `props.json`과 `design.md`로 Figma 컴포넌트 생성
 4. **비교:** Storybook과 Figma를 나란히 비교하고 차이를 고친다. 접근성 확인(a11y.md 체크리스트)까지 마치면 md 4종의 frontmatter `status`를 `stable`로 바꾼다. NVDA처럼 지금 환경에서 할 수 없는 항목은 "확인 전"으로 적어 두고 넘어갈 수 있다
 
@@ -86,25 +88,28 @@
 
 - 저장소는 하나이고, **같은 원본을 두 가지로 포장해** 내보낸다. 구조와 이유는 [docs/vision.md](docs/vision.md) "5. 배포 구조".
 - **기본은 npm 패키지(GitHub Packages, 비공개)다.** 서비스는 그대로 쓰거나 감싸서 쓴다.
-  - 컴포넌트 패키지(컴포넌트별): `src`(읽기 전용), `dist`(CSS Modules를 미리 처리한 일반 CSS 포함), `props.json`, md 4종, `CHANGELOG`. `exports`로 정해진 입구만 연다.
-  - **소유자는 개인 계정 `@noah-eunsoo`다. 이름에 프레임워크나 `core`를 표시한다**(예: `@noah-eunsoo/react-button`, `@noah-eunsoo/core-accordion`). 토큰 패키지처럼 둘 다와 무관한 것은 표시하지 않는다.
+  - **React 컴포넌트는 모두 `@noah-eunsoo/react-ui` 하나에 넣는다.** 컴포넌트마다 패키지를 만들지 않는다. 원본은 `components/<이름>/`에 두고 `packages/react-ui`가 모아서 빌드한다. 이유와 단점은 [docs/vision.md](docs/vision.md) "왜 패키지 하나인가".
+  - 들어가는 것: 컴포넌트마다 `src`(읽기 전용), `dist`(CSS Modules를 미리 처리한 일반 CSS 포함), `props.json`, md 4종. `CHANGELOG`는 패키지에 하나. `exports`로 정해진 입구만 연다.
+  - `@noah-eunsoo/tokens`는 별도 패키지이고 `react-ui`의 `dependencies`라서 함께 설치된다. 서비스는 토큰 CSS · 폰트 · 테마 템플릿을 `@noah-eunsoo/react-ui/…`로 불러온다.
+  - `@noah-eunsoo/react-button`은 더 이상 쓰지 않는다. 1.2.0이 마지막이고 `react-ui`의 Button을 그대로 내보낸다. 코드를 넣지 않는다.
+  - **소유자는 개인 계정 `@noah-eunsoo`다. 이름에 프레임워크를 표시한다**(예: `@noah-eunsoo/react-ui`). 토큰 패키지처럼 프레임워크와 무관한 것은 표시하지 않는다.
   - 소유자나 저장소 이름은 손으로 바꾸지 않는다. `npm run rename-owner`를 쓴다([docs/moving.md](docs/moving.md)). 지금 이름의 기준은 루트 `package.json`의 `repository`다.
   - 패키지 목록과 폴더 구조는 [docs/vision.md](docs/vision.md) "패키지와 폴더 구조"를 따른다.
-  - **버전:** Changesets. 1.0.0에서 시작한다. 바뀐 패키지만 버전이 오르고, 같은 컴포넌트의 코어와 연결부는 같은 번호로 올린다. 패키지를 바꾸는 PR에는 AI가 변경 기록(changeset)을 함께 쓴다. 쓰는 법과 배포 흐름은 [docs/releasing.md](docs/releasing.md)(토큰 · data 속성 이름 변경 · 삭제는 major).
+  - **버전:** Changesets. 1.0.0에서 시작한다. 바뀐 패키지만 버전이 오른다. `react-ui`는 모든 컴포넌트가 같은 번호를 쓰므로, 변경 기록은 컴포넌트 이름으로 시작한다. 패키지를 바꾸는 PR에는 AI가 변경 기록(changeset)을 함께 쓴다. 쓰는 법과 배포 흐름은 [docs/releasing.md](docs/releasing.md)(토큰 · data 속성 이름 변경 · 삭제는 major).
   - **버전 PR을 머지하면 실제로 배포된다.** 배포한 버전은 되돌릴 수 없다고 본다.
   - 빌드와 배포는 CI가 같은 커밋에서 한다. 사람이 패키지 결과물에 손대지 않는다.
 - **비상구는 설치형(shadcn 레지스트리)이다.** 패키지로 해결되지 않는 **비공통 UI**에만 쓴다. 레지스트리는 제거하지 않고 이 역할로 바꾼다.
-  - 메이저 버전별로 고정해서 제공한다. 태그(예: `react-button-v1`)는 그 메이저의 마지막 배포를 가리킨다. (태그는 다음 과제. 지금은 `main`의 소스를 복사한다)
-  - 연결부 소스는 **빠짐없이** 복사한다(화면 코드, CSS, `*.state.ts`, `*.props.gen.ts`). 코어는 복사하지 않고 npm 패키지를 쓴다.
+  - 메이저 버전별로 고정해서 제공한다. 태그(예: `react-ui-v1`)는 그 메이저의 마지막 배포를 가리킨다. (태그는 다음 과제. 지금은 `main`의 소스를 복사한다)
+  - 연결부 소스는 **빠짐없이** 복사한다(화면 코드, CSS, `*.state.ts`, `*.props.gen.ts`). 코어가 있으면 함께 복사한다.
   - 복사본은 서비스의 `src/design-system/local/`에 두고, 패키지 컴포넌트와 다른 이름을 쓴다(예: `IconButton`).
   - 복사본 파일 머리에 원본 패키지와 버전, 복사한 이유, 관련 이슈를 남긴다.
-  - 복사본도 토큰은 npm 패키지를 쓰고, 같은 린트 규칙을 적용한다. 예외는 `local/`에 있고 머리 정보를 갖춘 파일의 HTML `<button>` 하나다.
+  - 복사본도 토큰은 `react-ui`와 함께 설치된 npm 패키지를 쓰고, 같은 린트 규칙을 적용한다. 예외는 `local/`에 있고 머리 정보를 갖춘 파일의 HTML `<button>` 하나다.
 - **서비스용 AI 규칙에는 이 순서를 명시한다:** 패키지 그대로 → 감싸기 → 설치형 복사(이슈 필수) → 역기여.
 - **역기여:** 서비스의 좋은 변형은 이 저장소에 이슈로 받는다.
   - 기존 컴포넌트에 추가 / 새 컴포넌트로 추가 / 서비스 전용으로 유지 중 무엇으로 할지는 **사람(디자인 시스템 팀)이 결정한다.**
   - 받기로 하면 **복사본을 붙여 넣지 않는다.** 명세 → 코드 → Figma → 비교 순서로 다시 만들고 패키지 버전을 올린다.
-  - 서비스는 `npm update`로 새 버전을 받은 뒤 복사본을 지운다. 새 컴포넌트로 추가했다면 `npm install`로 받는다.
-- 설치형 항목은 `registry.json`에 **컴포넌트만** 둔다. 토큰 · 폰트 · 테마 템플릿(`theme.example.css`)은 `@noah-eunsoo/tokens` 패키지로만 준다. 복사하고 이름을 바꾸는 방법은 [docs/copy-install.md](docs/copy-install.md).
+  - 서비스는 `npm update`로 새 버전을 받은 뒤 복사본을 지운다. 새 컴포넌트로 추가해도 같은 패키지라서 방법이 같다.
+- 설치형 항목은 `registry.json`에 **컴포넌트만** 둔다. 토큰 · 폰트 · 테마 템플릿(`theme.example.css`)은 npm 패키지로만 준다. 복사하고 이름을 바꾸는 방법은 [docs/copy-install.md](docs/copy-install.md).
   - 컴포넌트의 소스 파일이나 의존성을 바꾸면 항목도 함께 고친다. 빠지면 `npm run registry:check`가 실패한다.
 - **저장소는 공개, 패키지는 비공개다.** 커밋 · PR · 이슈 · Actions 기록이 모두 공개되므로 토큰, 개인 정보, 내부 주소를 적지 않는다.
 - 가이드 사이트와 Storybook은 패키지를 배포한 뒤 GitHub Pages에 올린다(`pages.yml`). 배포하지 않은 버전을 설명하는 사이트를 먼저 공개하지 않는다.
@@ -153,9 +158,9 @@
 - `npm run test`: Storybook 스토리를 테스트로 라이트 · 다크로 한 번씩 실행(play 함수 + axe 접근성 검사). 로컬은 설치된 Google Chrome, CI는 Playwright Chromium
 - `npm run dev`: 토큰 생성 후 Storybook 실행 (http://localhost:6006)
 - `npm run dev:docs`: 가이드 사이트 실행 (http://localhost:5180). 문서는 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다
-- `npm run build`: 토큰 생성 + 컴포넌트 패키지 빌드(코어 → 연결부) + Storybook과 가이드 사이트 타입 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
+- `npm run build`: 토큰 생성 + 패키지 빌드(`react-ui` → `react-button`) + Storybook과 가이드 사이트 타입 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
 - `npm run pages:build`: GitHub Pages에 올릴 가이드 사이트(루트)와 Storybook(`/storybook`) 빌드. 결과는 `apps/docs/dist/`
-- `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 문서, 의존성, 토큰 이름)와 코어의 React 금지 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
+- `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 빠진 컴포넌트, 문서, 의존성, 토큰 이름)와 코어의 React 금지 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
 - `npm run figma:variables`: Figma 변수 동기화 코드 생성
 - `npm run figma:components`: 컴포넌트 문서와 props.json → Figma 컴포넌트 · 비교 화면 · "사용 예시" 화면 · Specs(md 원문)를 만드는 코드 생성. 문서를 바꾸면 다시 실행한다([scripts/figma/README.md](scripts/figma/README.md))
 - `npm run changeset:check`: 패키지에 들어가는 내용을 바꿨는데 변경 기록이 없으면 실패. 토큰 이름을 지웠는데 major가 아니어도 실패
@@ -175,4 +180,4 @@
   - `0`, `100%`, `transparent`, `none` 같은 키워드 · 단위 없는 값.
 - 컴포넌트 안에서 variant · size를 전달하는 내부 CSS 변수는 `--_` 접두사를 쓴다(예: `--_bg`). 서비스 테마 API가 아니다.
 - 컴포넌트에 특정 프레임워크 전용 스타일 도구(CSS-in-JS, Tailwind 등)를 쓰지 않는다. Tailwind 프로젝트용 연결은 나중에 별도 선택 항목으로 제공한다.
-- 패키지의 `dist/`와 `docs/`, `registry/tokens/tokens.css`, `*.props.gen.ts`, usage.md의 prop 표는 생성 결과물이다. 손으로 고치지 않는다.
+- 패키지의 `dist/`와 `docs/`, `packages/react-ui/src/`, `registry/tokens/tokens.css`, `*.props.gen.ts`, usage.md의 prop 표는 생성 결과물이다. 손으로 고치지 않는다.

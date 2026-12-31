@@ -22,20 +22,20 @@ npm run rename-owner -- --owner <소유자> --repo <소유자>/<저장소> --wri
 
 ### 스크립트가 바꾸는 곳
 
-| 무엇                        | 어디                                                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| 패키지 이름과 서로의 의존성 | `packages/*/package.json`, `components/*/*/package.json`, `apps/storybook/package.json`, 루트 `package.json`의 명령 |
-| 저장소 주소                 | 위 `package.json`의 `repository`, 루트 `package.json`                                                               |
-| import와 설치 예시          | `components/*/usage.md`, 패키지의 `README.md`, `docs/`, 테마 템플릿의 주석                                          |
-| Storybook Docs              | 설치 명령, 코드 예시, GitHub 링크 (`apps/storybook/.storybook/docs/`)                                               |
-| 설치형(shadcn) 주소         | `registry.json`                                                                                                     |
-| 배포                        | `.github/workflows/release.yml`, `.changeset/`의 변경 기록                                                          |
-| 검사와 빌드                 | `scripts/packages/`의 소유자 이름, 문서 링크 주소                                                                   |
-| 잠금 파일                   | `package-lock.json` (npm이 다시 만듦)                                                                               |
+| 무엇                        | 어디                                                                                                                  |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 패키지 이름과 서로의 의존성 | `packages/*/package.json`(`react-button`의 `deprecated` 안내 포함), `apps/*/package.json`, 루트 `package.json`의 명령 |
+| 저장소 주소                 | 위 `package.json`의 `repository`, 루트 `package.json`                                                                 |
+| import와 설치 예시          | `components/*/usage.md`, 패키지의 `README.md`, `docs/`, 테마 템플릿의 주석                                            |
+| Storybook Docs              | 설치 명령, 코드 예시, GitHub 링크 (`apps/storybook/.storybook/docs/`)                                                 |
+| 설치형(shadcn) 주소         | `registry.json`                                                                                                       |
+| 배포                        | `.github/workflows/release.yml`, `.changeset/`의 변경 기록                                                            |
+| 검사와 빌드                 | `scripts/packages/`의 소유자 이름, `packages/react-ui/`와 `packages/react-button/`의 빌드 스크립트                    |
+| 잠금 파일                   | `package-lock.json` (npm이 다시 만듦)                                                                                 |
 
 ### 바꾸지 않는 것
 
-- **패키지의 뒷부분 이름** (`react-button`, `tokens`)
+- **패키지의 뒷부분 이름** (`react-ui`, `tokens`, `react-button`)
 - **CSS 변수(`--ds-*`)와 data 속성(`data-ds`)**: 소유자와 상관없는 약속입니다. 서비스의 `theme.css`는 고치지 않아도 됩니다.
 - **프로젝트 이름** `design-source`: 문서 제목 등은 필요하면 직접 고칩니다.
 - **변경 이력(`CHANGELOG.md`)의 옛 저장소 링크**: 그때의 기록이라 남깁니다. 패키지 이름은 바꿉니다.

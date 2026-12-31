@@ -10,8 +10,7 @@
     "build": "vite build"
   },
   "devDependencies": {
-    "@noah-eunsoo/react-button": "*",
-    "@noah-eunsoo/tokens": "*",
+    "@noah-eunsoo/react-ui": "*",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",

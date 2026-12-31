@@ -8,8 +8,6 @@
   "type": "module",
   "workspaces": [
     "packages/*",
-    "components/*/core",
-    "components/*/react",
     "apps/*"
   ],
   "scripts": {
@@ -31,7 +29,7 @@
     "figma:variables": "node scripts/figma/build-variables.mjs",
     "figma:components": "npm run tokens && node scripts/figma/build-components.mjs",
     "rename-owner": "node scripts/owner/rename.mjs",
-    "release:version": "changeset version && node scripts/release/sync-peers.mjs && npm install --package-lock-only --no-audit --no-fund && npm run format",
+    "release:version": "changeset version && node scripts/release/sync-deps.mjs && npm install --package-lock-only --no-audit --no-fund && npm run format",
     "release:publish": "npm run build && npm run packages:check && changeset publish",
     "test": "npm run test -w @design-source/storybook"
   },

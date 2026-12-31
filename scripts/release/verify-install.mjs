@@ -3,7 +3,15 @@
 //   PUBLISHED='[{"name":"…","version":"…"}]' node scripts/release/verify-install.mjs   배포한 패키지 (Release CI)
 //   node scripts/release/verify-install.mjs --local                                    배포 전 미리 확인 (먼저 npm run build)
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ROOT, listPackages } from '../packages/list.mjs';
@@ -14,7 +22,7 @@ const run = (command, args, cwd = app) => execFileSync(command, args, { cwd, std
 const packages = listPackages();
 const scope = packages[0].manifest.name.split('/')[0];
 
-/** 배포하지 않은 패키지는 지금 버전으로, 방금 배포한 것은 그 버전으로 설치한다 */
+/** 패키지마다 설치할 버전. 방금 배포한 것은 그 버전, 나머지는 지금 버전 */
 function versions() {
   if (local) {
     return Object.fromEntries(
@@ -38,8 +46,9 @@ function versions() {
 }
 
 try {
-  const dependencies = versions();
-  console.log('설치할 패키지:', dependencies);
+  // 토큰은 직접 설치하지 않는다. react-ui 와 함께 들어오는지 확인하기 위해서다
+  const { [`${scope}/tokens`]: tokens, ...dependencies } = versions();
+  console.log('설치할 패키지:', dependencies, '함께 설치되어야 할 토큰:', tokens);
   mkdirSync(join(app, 'src'));
   const write = (file, text) => writeFileSync(join(app, file), text);
   write(
@@ -53,6 +62,13 @@ try {
       private: true,
       type: 'module',
       dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0', ...dependencies },
+      // 배포 전 확인(--local)에서는 아직 없는 버전 대신 방금 묶은 파일을 쓴다
+      ...(local && {
+        overrides: {
+          [`${scope}/tokens`]: tokens,
+          [`${scope}/react-ui`]: `$${scope}/react-ui`,
+        },
+      }),
       devDependencies: {
         '@types/react': '^19.0.0',
         '@types/react-dom': '^19.0.0',
@@ -79,13 +95,21 @@ try {
   write(
     'src/main.tsx',
     `import { createRoot } from 'react-dom/client';
-import '${scope}/tokens/fonts.css';
-import '${scope}/tokens/tokens.css';
-import { Button } from '${scope}/react-button';
-createRoot(document.getElementById('root')!).render(<Button label="저장" loading />);
+import '${scope}/react-ui/fonts.css';
+import '${scope}/react-ui/tokens.css';
+import './theme.css';
+import { Button } from '${scope}/react-ui';
+import { Button as OldButton, type ButtonProps } from '${scope}/react-button'; // 옛 이름도 같은 Button이다
+const props: ButtonProps = { label: '저장', loading: true };
+if (OldButton !== Button) throw new Error('react-button 이 다른 Button입니다');
+createRoot(document.getElementById('root')!).render(<Button {...props} />);
 `,
   );
   run('npm', ['install', '--no-audit', '--no-fund']);
+  cpSync(
+    join(app, 'node_modules', scope, 'react-ui/dist/theme.example.css'),
+    join(app, 'src/theme.css'),
+  );
   run('npx', ['tsc', '--noEmit']);
   run('npx', ['vite', 'build', '--logLevel', 'warn']);
 

@@ -2,6 +2,8 @@
 
 design-source의 디자인 토큰입니다. 프레임워크와 상관없이 씁니다.
 
+**React 서비스는 이 패키지를 직접 설치하지 않습니다.** `@noah-eunsoo/react-ui`를 설치하면 함께 들어오고, `@noah-eunsoo/react-ui/tokens.css`로 불러옵니다. 아래는 React를 쓰지 않을 때의 방법입니다.
+
 ```bash
 npm install @noah-eunsoo/tokens
 cp node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css   # 처음 한 번

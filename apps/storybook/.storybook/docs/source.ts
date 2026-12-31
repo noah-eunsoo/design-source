@@ -1,6 +1,7 @@
-// 문서 페이지가 쓰는 원본 데이터: components/<name>/ 의 md · props.json, 패키지의 package.json
+// 문서 페이지가 쓰는 원본 데이터: components/<name>/ 의 md · props.json, react-ui 의 package.json
 // Storybook용으로 따로 쓰지 않고 저장소의 파일을 그대로 읽는다 (단일 원본).
 import { repository } from '../../../../package.json';
+import ui from '../../../../packages/react-ui/package.json';
 
 export type PropSpec = {
   name: string;
@@ -53,26 +54,9 @@ export function propsOf(name: string): PropsJson | undefined {
 /** 저장소 주소의 기준은 루트 package.json 이다 (docs/moving.md) */
 export const REPO_URL = repository.url.replace(/^git\+|\.git$/g, '');
 
-type Manifest = {
-  name: string;
-  version: string;
-  dependencies?: Record<string, string>;
-  peerDependencies?: Record<string, string>;
-};
-const manifests = import.meta.glob<Manifest>('../../../../components/*/react/package.json', {
-  import: 'default',
-  eager: true,
-});
-
-/** 컴포넌트의 npm 패키지 (components/<name>/react/package.json) */
-export function packageOf(name: string): Manifest | undefined {
-  return Object.entries(manifests).find(
-    ([path]) => fileOf(path) === `${name}/react/package.json`,
-  )?.[1];
-}
-/** 서비스가 직접 설치해야 하는 우리 패키지(토큰)까지 한 줄로 */
-export const installCommand = (pkg: Manifest) =>
-  `npm install ${[pkg.name, ...Object.keys(pkg.peerDependencies ?? {}).filter((d) => d.startsWith('@noah-eunsoo/'))].join(' ')}`;
+/** 모든 컴포넌트가 들어 있는 npm 패키지. 토큰은 함께 설치된다 */
+export const UI_PACKAGE = ui;
+export const INSTALL_COMMAND = `npm install ${ui.name}`;
 export const githubTree = (name: string) => `${REPO_URL}/tree/main/components/${name}`;
 export const githubBlob = (path: string) => `${REPO_URL}/blob/main/${path}`;
 

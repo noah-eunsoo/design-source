@@ -23,27 +23,24 @@
 ## 2. 설치
 
 ```bash
-npm install @noah-eunsoo/tokens @noah-eunsoo/react-button
+npm install @noah-eunsoo/react-ui
 ```
 
-| 패키지                      | 내용                                        |
-| --------------------------- | ------------------------------------------- |
-| `@noah-eunsoo/tokens`       | CSS 변수(`--ds-*`), 기본 폰트, 테마 템플릿  |
-| `@noah-eunsoo/react-button` | Button. CSS는 import할 때 함께 불러와집니다 |
+이 패키지 하나에 모든 React 컴포넌트가 들어 있습니다. 디자인 토큰(`@noah-eunsoo/tokens`: CSS 변수, 기본 폰트, 테마 템플릿)은 함께 설치되므로 따로 설치하지 않습니다.
 
 ## 3. 테마 파일 만들기 (처음 한 번)
 
-테마 템플릿 `theme.example.css`는 `@noah-eunsoo/tokens` 패키지에 들어 있습니다. 따로 내려받지 않고, 설치한 패키지에서 `src/theme.css`로 복사합니다.
+테마 템플릿 `theme.example.css`는 `@noah-eunsoo/react-ui` 패키지에 들어 있습니다. 따로 내려받지 않고, 설치한 패키지에서 `src/theme.css`로 복사합니다.
 
 ```bash
-cp node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css
+cp node_modules/@noah-eunsoo/react-ui/dist/theme.example.css src/theme.css
 ```
 
 - `src/theme.css`는 서비스의 파일이라 패키지를 업데이트해도 바뀌지 않습니다. 브랜드 색은 이 파일에서 바꿉니다.
 - 업데이트한 뒤 템플릿에 새 변수가 생겼는지는 두 파일을 비교해서 봅니다.
 
   ```bash
-  diff node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css
+  diff node_modules/@noah-eunsoo/react-ui/dist/theme.example.css src/theme.css
   ```
 
 ## 4. 앱에서 불러오기
@@ -51,20 +48,23 @@ cp node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css
 앱 진입점(예: `src/main.tsx`, Next.js는 `app/layout.tsx`)에서 아래 순서로 불러옵니다.
 
 ```ts
-import '@noah-eunsoo/tokens/fonts.css'; // 기본 폰트 (다른 폰트를 쓰면 빼도 됨)
-import '@noah-eunsoo/tokens/tokens.css';
+import '@noah-eunsoo/react-ui/fonts.css'; // 기본 폰트 (다른 폰트를 쓰면 빼도 됨)
+import '@noah-eunsoo/react-ui/tokens.css';
 import './theme.css'; // 서비스 테마. 반드시 마지막
 ```
 
-`theme.css`를 찾을 수 없다는 오류가 나면 3번의 복사를 먼저 하세요.
+- `theme.css`를 찾을 수 없다는 오류가 나면 3번의 복사를 먼저 하세요.
+- `@noah-eunsoo/tokens/tokens.css`로 직접 불러오지 마세요. pnpm에서는 직접 설치하지 않은 패키지를 불러올 수 없어 빌드가 실패합니다.
 
 ## 5. 첫 버튼
 
 ```tsx
-import { Button } from '@noah-eunsoo/react-button';
+import { Button } from '@noah-eunsoo/react-ui';
 
 <Button label="저장" onClick={save} />;
 ```
+
+컴포넌트의 CSS는 import할 때 함께 불러와집니다. 쓰지 않는 컴포넌트의 CSS는 빌드 결과에 들어가지 않습니다.
 
 ## 다음에 볼 것
 
@@ -76,10 +76,23 @@ import { Button } from '@noah-eunsoo/react-button';
 ## 업데이트
 
 ```bash
-npm update @noah-eunsoo/tokens @noah-eunsoo/react-button
+npm update @noah-eunsoo/react-ui
 ```
 
+버전은 패키지 전체에 하나입니다. 쓰지 않는 컴포넌트만 바뀌어도 번호가 올라가니, 무엇이 바뀌었는지는 `CHANGELOG.md`에서 봅니다.
+
 이름이 바뀌거나 없어지는 변경은 major 버전에만 있고, `npm update`로는 올라가지 않습니다. 패키지의 `CHANGELOG.md`를 보고 직접 올립니다.
+
+## `react-button`에서 옮기기
+
+`@noah-eunsoo/react-button`은 **더 이상 쓰지 않습니다.** 모양과 동작은 같으므로 이름만 바꿉니다.
+
+```bash
+npm uninstall @noah-eunsoo/react-button @noah-eunsoo/tokens
+npm install @noah-eunsoo/react-ui
+```
+
+코드의 `@noah-eunsoo/react-button`과 CSS의 `@noah-eunsoo/tokens/`를 `@noah-eunsoo/react-ui`로 바꿉니다. `theme.css`와 `data-ds` 선택자는 고치지 않습니다.
 
 ## 확인한 환경
 

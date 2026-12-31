@@ -1,6 +1,6 @@
 // Button 페이지 맨 위의 실제 버튼. 값은 props.json 에서 읽는다
 import type { ComponentProps } from 'react';
-import { Button } from '@noah-eunsoo/react-button';
+import { Button } from '@noah-eunsoo/react-ui';
 import { ArrowRight, Plus } from 'lucide-react';
 import { propsOf } from '../../storybook/.storybook/docs/source';
 import styles from './docs.module.css';
