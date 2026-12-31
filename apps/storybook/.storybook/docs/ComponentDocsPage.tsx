@@ -15,6 +15,7 @@ import {
   frontmatter,
   INSTALL_COMMAND,
   UI_PACKAGE,
+  githubBlob,
   githubTree,
   prepareMarkdown,
   propsOf,
@@ -75,11 +76,19 @@ export function ComponentDocsPage() {
             GitHub 명세 (components/{name})
           </a>
         </div>
+        <h2 id="install">설치</h2>
         <Source code={INSTALL_COMMAND} language="bash" />
         <p className={styles.note}>
           버전 {UI_PACKAGE.version} (모든 컴포넌트가 같은 버전) · 함께 설치됨:{' '}
           {Object.keys(UI_PACKAGE.dependencies).join(', ')} · React{' '}
           {UI_PACKAGE.peerDependencies.react}
+        </p>
+        <p className={styles.note}>
+          패키지를 그대로 쓰거나 감싸서 해결되지 않을 때만{' '}
+          <a href={githubBlob('docs/copy-install.md')} target="_blank" rel="noreferrer">
+            설치형 복사 안내
+          </a>
+          를 보세요.
         </p>
       </header>
 

@@ -9,6 +9,8 @@ export const button = (props, label, icon, fill) => ({
   ...(icon ? { i: icon } : {}),
   ...(fill ? { w: 'fill' } : {}),
 });
+/** IconButton. ico: Icons 페이지의 아이콘 이름 */
+export const iconButton = (props, ico = 'plus') => ({ b: props, m: 'IconButton', ico });
 /** Icons 페이지의 아이콘 */
 export const icon = (name, c) => ({ ic: name, c });
 

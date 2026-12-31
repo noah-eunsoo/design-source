@@ -13,9 +13,10 @@ npm install @noah-eunsoo/react-ui
 모든 React 컴포넌트가 들어 있고, 디자인 토큰이 함께 설치됩니다. 비공개 패키지라서 처음 한 번 읽기 토큰이 필요합니다. 준비부터 첫 버튼까지 [docs/getting-started.md](docs/getting-started.md)를 따라 하세요.
 
 - **브랜드 색 입히기:** [docs/theming.md](docs/theming.md)
-- **Button 사용법:** [components/button/usage.md](components/button/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-ui/docs/`에도 있습니다.
+- **컴포넌트 사용법:** [Button](components/button/usage.md), [IconButton](components/icon-button/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-ui/docs/`에도 있습니다.
 - **가이드 사이트로 보기:** https://noah-eunsoo.github.io/design-source/ (Storybook: https://noah-eunsoo.github.io/design-source/storybook/)
 - **패키지로 해결되지 않는 UI가 있을 때:** [설치형 복사](docs/copy-install.md)
+- **서비스에서 만든 변형을 원본에 넣자고 제안할 때:** [기여하기](docs/contributing.md)
 
 ## 폴더 구조
 
@@ -32,7 +33,7 @@ design-source/
 │   ├── primitive/         # 원색: color, spacing, radius, border-width, typography
 │   └── semantic/          # 의미: color.light.json · color.dark.json, 간격 · 크기 · 모서리 등 (원색만 참조)
 ├── components/            # [원본] 컴포넌트별 속성 데이터, 문서, 코드
-│   └── button/
+│   └── button/ · icon-button/   # 폴더마다 구성이 같다
 │       ├── button.props.json  # 속성 데이터 (프레임워크 무관)
 │       ├── spec.md · design.md · usage.md · a11y.md
 │       └── react/         # React 코드 (src/)와 스토리 · 테스트 (stories/)
@@ -48,6 +49,7 @@ design-source/
 │   ├── guidelines/        # 모든 컴포넌트의 공통 규칙 (common.md)
 │   ├── getting-started.md # 서비스에서 설치하고 첫 버튼 띄우기
 │   ├── copy-install.md    # 설치형 복사로 새 컴포넌트 만들기
+│   ├── contributing.md    # 서비스의 변형을 원본에 넣는 과정 (단계, 담당, 결정 기준)
 │   ├── theming.md         # 테마 API (서비스 색 입히기)
 │   ├── naming.md          # 토큰 이름 규칙 (토큰 경로 · CSS 변수 · Figma 변수)
 │   ├── icons.md           # 아이콘 (Lucide) 출처 · 라이선스 · 사용 규칙

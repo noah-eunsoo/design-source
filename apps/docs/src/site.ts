@@ -1,19 +1,25 @@
 // 사이트의 페이지 목록과 md 다루기. 화면(React)과 빌드의 링크 검사(vite.config.ts)가 함께 쓴다.
 // 문서는 저장소의 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다.
 
-export type Page = { id: string; title: string; path: string; files: string[] };
+/** component: 컴포넌트 페이지면 components/ 의 폴더 이름. 문서 위에 실제 컴포넌트를 보여준다 */
+export type Page = { id: string; title: string; path: string; files: string[]; component?: string };
+
+const componentPage = (name: string, title: string): Page => ({
+  id: name,
+  title,
+  path: `${name}/`,
+  files: ['usage', 'design', 'a11y', 'spec'].map((doc) => `components/${name}/${doc}.md`),
+  component: name,
+});
 
 /** 페이지를 더하려면 여기에 적고, 같은 이름의 폴더에 index.html 을 둔다 */
 export const PAGES: Page[] = [
   { id: 'start', title: '시작하기', path: '', files: ['docs/getting-started.md'] },
   { id: 'theme', title: '테마', path: 'theme/', files: ['docs/theming.md'] },
   { id: 'common', title: '공통 규칙', path: 'common/', files: ['docs/guidelines/common.md'] },
-  {
-    id: 'button',
-    title: 'Button',
-    path: 'button/',
-    files: ['usage', 'design', 'a11y', 'spec'].map((doc) => `components/button/${doc}.md`),
-  },
+  componentPage('button', 'Button'),
+  componentPage('icon-button', 'IconButton'),
+  { id: 'contribute', title: '기여하기', path: 'contribute/', files: ['docs/contributing.md'] },
 ];
 
 /**

@@ -158,7 +158,7 @@ apps/storybook/        Storybook과 테스트 (배포하지 않음)
 - **메이저 버전별로 고정**해서 제공하고, 버전 태그로 구분한다. 태그는 그 메이저의 마지막 배포를 가리킨다(예: `react-ui-v1`은 1.x의 마지막 배포).
 - **복사하는 것:** 컴포넌트의 React 소스 전부. 화면 코드와 CSS뿐 아니라 상태 로직(`button.state.ts`)과 생성된 타입(`button.props.gen.ts`)도 포함한다. 하나라도 빠지면 동작하지 않는다. 코어가 있으면 코어도 함께 복사한다(위 "코어 규칙"의 단점).
 - **복사하지 않는 것:** 토큰. `react-ui`와 함께 설치된 것을 그대로 쓴다.
-- 복사본은 서비스의 `src/design-system/local/`에 두고, 패키지 컴포넌트와 **다른 이름**을 쓴다(예: `Button`을 복사해 만든 `IconButton`).
+- 복사본은 서비스의 `src/design-system/local/`에 두고, 패키지 컴포넌트와 **다른 이름**을 쓴다(예: `Button`을 복사해 만든 `ToggleButton`).
 - 새 이름을 붙이고, 파일 머리에 아래 내용을 채우고, `data-ds`를 `data-ds-local`로 바꾼다. 지금은 [copy-install.md](copy-install.md)를 보고 직접 하고, 자동으로 해 주는 복사 명령은 다음 과제다.
 
   ```ts
@@ -169,11 +169,13 @@ apps/storybook/        Storybook과 테스트 (배포하지 않음)
    */
   ```
 
-- 복사본은 루트의 `data-ds` 대신 **`data-ds-local="<이름>"`**을 쓴다(예: `data-ds-local="icon-button"`). `data-ds`를 그대로 두면 서비스가 원본 컴포넌트에 맞춘 스타일이 복사본에도 적용된다.
+- 복사본은 루트의 `data-ds` 대신 **`data-ds-local="<이름>"`**을 쓴다(예: `data-ds-local="toggle-button"`). `data-ds`를 그대로 두면 서비스가 원본 컴포넌트에 맞춘 스타일이 복사본에도 적용된다.
 - 복사본도 **토큰은 npm 패키지**를 쓴다. 그래서 브랜드 색과 토큰 업데이트는 복사본에도 반영된다.
 - 복사본에도 **같은 린트 규칙**을 적용한다. 예외는 하나다: `local/`에 있고 머리 정보를 갖춘 파일에서는 HTML `<button>`을 직접 쓸 수 있다.
 
 ### 역기여: 좋은 변형을 원본으로
+
+단계별 담당과 결정 기준은 [contributing.md](contributing.md)에 있다.
 
 1. 서비스가 변형을 design-source에 **이슈**로 올린다.
 2. 디자인 시스템 팀이 검토해서 셋 중 하나로 **결정한다**.

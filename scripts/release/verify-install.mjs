@@ -98,11 +98,16 @@ try {
 import '${scope}/react-ui/fonts.css';
 import '${scope}/react-ui/tokens.css';
 import './theme.css';
-import { Button } from '${scope}/react-ui';
+import { Button, IconButton } from '${scope}/react-ui';
 import { Button as OldButton, type ButtonProps } from '${scope}/react-button'; // 옛 이름도 같은 Button이다
 const props: ButtonProps = { label: '저장', loading: true };
 if (OldButton !== Button) throw new Error('react-button 이 다른 Button입니다');
-createRoot(document.getElementById('root')!).render(<Button {...props} />);
+createRoot(document.getElementById('root')!).render(
+  <>
+    <Button {...props} />
+    <IconButton label="추가" icon={<i />} />
+  </>,
+);
 `,
   );
   run('npm', ['install', '--no-audit', '--no-fund']);
@@ -121,6 +126,7 @@ createRoot(document.getElementById('root')!).render(<Button {...props} />);
   for (const text of [
     '--ds-color-primary',
     '.ds-button-root',
+    '.ds-icon-button-root',
     'data-ds-state',
     'Noto Sans KR Variable',
   ])

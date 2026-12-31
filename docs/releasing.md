@@ -52,6 +52,7 @@ Button: `size="xl"`을 추가했습니다.
 
 ## 알아 둘 것
 
+- **GitHub Packages는 "더 이상 쓰지 않음" 표시(`deprecated`)를 저장하지 않습니다.** `react-button` 1.2.0을 설치해도 경고가 나오지 않습니다(2026-12-31 확인). 패키지 설명과 README에 적은 안내는 보입니다. 앞으로도 경고에 기대지 말고, 옮기는 방법을 문서와 변경 기록으로 알립니다.
 - **`react-button`은 1.2.0이 마지막입니다.** `react-ui`의 1.x를 따라가므로 새로 배포하지 않아도 됩니다. 그런데 `react-ui`를 2.0.0으로 올리면 Changesets가 `react-button`도 함께 올립니다. 그 버전 PR을 머지하기 전에 저장소에서 `packages/react-button`을 지웁니다. 이미 배포한 버전은 남습니다.
 - `.changeset/config.json`의 `onlyUpdatePeerDependentsWhenOutOfRange`는 Changesets의 **실험 기능**입니다. 지금은 우리 패키지끼리 `peerDependencies`를 쓰지 않아 영향이 없습니다.
 - Changesets 2와 `changesets/action` v1을 짝으로 씁니다. 3으로 올릴 때는 액션도 v2로 함께 올립니다.
