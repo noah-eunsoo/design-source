@@ -8,9 +8,12 @@ import checkbox from './kits/checkbox.mjs';
 import radio from './kits/radio.mjs';
 import select from './kits/select.mjs';
 import accordion from './kits/accordion.mjs';
+import dialog from './kits/dialog.mjs';
 
-export const KITS = [label, input, textarea, checkbox, radio, select, accordion].map((k) => ({
-  id: k.id,
-  page: k.page ?? k.name,
-  sets: [k],
-}));
+export const KITS = [label, input, textarea, checkbox, radio, select, accordion, dialog].map(
+  (k) => ({
+    id: k.id,
+    page: k.page ?? k.name,
+    sets: [k],
+  }),
+);

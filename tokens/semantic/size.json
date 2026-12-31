@@ -25,6 +25,15 @@
       "lg": {
         "$value": "{spacing.6}"
       }
+    },
+    "dialog": {
+      "$description": "대화 상자의 최대 너비",
+      "sm": {
+        "$value": "{spacing.100}"
+      },
+      "md": {
+        "$value": "{spacing.140}"
+      }
     }
   }
 }

@@ -26,6 +26,7 @@ export const PAGES: Page[] = [
   componentPage('radio', 'Radio'),
   componentPage('select', 'Select'),
   componentPage('accordion', 'Accordion'),
+  componentPage('dialog', 'Dialog'),
   { id: 'contribute', title: '기여하기', path: 'contribute/', files: ['docs/contributing.md'] },
 ];
 

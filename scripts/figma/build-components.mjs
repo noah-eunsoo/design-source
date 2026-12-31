@@ -158,8 +158,14 @@ const job = ({ id, page, sets }) => {
   const names = sets.map(({ name }) => name);
   const used = [
     ...new Set(
-      usage
-        .flatMap(([, shown]) => shown.flatMap(buttons))
+      // 예시에 나오는 것과, 컴포넌트가 안에 품는 것(Dialog의 Button)
+      [
+        ...usage.flatMap(([, shown]) => shown),
+        ...sets.map(({ values, draw }) =>
+          draw(Object.fromEntries(values.map(([k, [first]]) => [k, first]))),
+        ),
+      ]
+        .flatMap(buttons)
         .flatMap(({ ic, m }) => (ic ? [] : [m ?? 'Button'])),
     ),
   ];
