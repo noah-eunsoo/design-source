@@ -1,0 +1,26 @@
+{
+  "border-width": {
+    "$type": "dimension",
+    "$description": "의미 테두리 두께. 원색만 참조한다. 모드와 상관없이 같은 값.",
+    "default": {
+      "$value": "{border-width.1}",
+      "$description": "기본 테두리 (입력창, 카드, 구분선)"
+    },
+    "strong": {
+      "$value": "{border-width.2}",
+      "$description": "꼭 보여야 하는 테두리 (secondary 버튼)"
+    },
+    "focus": {
+      "$value": "{border-width.1}",
+      "$description": "포커스 선 두께"
+    },
+    "focus-offset": {
+      "$value": "{border-width.2}",
+      "$description": "요소와 포커스 선 사이의 띠 두께"
+    },
+    "focus-outer": {
+      "$value": "{border-width.1}",
+      "$description": "포커스 선 바깥쪽 띠 두께"
+    }
+  }
+}

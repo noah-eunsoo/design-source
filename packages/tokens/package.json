@@ -1,0 +1,40 @@
+{
+  "name": "@noah-eunsoo/tokens",
+  "version": "1.0.0",
+  "description": "design-source 디자인 토큰: CSS 변수, 폰트, 테마 템플릿",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noah-eunsoo/design-source.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./theme.example.css": "./dist/theme.example.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs && node collect.mjs",
+    "check": "node check.mjs && node --test modes.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^5.3.1"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.8.0"
+  }
+}

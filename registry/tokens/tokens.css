@@ -1,0 +1,238 @@
+/**
+ * design-source 디자인 토큰 (CSS 변수)
+ * 생성 파일: tokens/*.json 에서 npm run tokens 로 만든다. 직접 고치지 않는다.
+ * 서비스 색은 이 파일이 아니라 theme.css 에서 변수를 덮어써서 입힌다.
+ * 다크 모드는 data-theme='dark' 를 붙인 요소와 그 안에서 켜진다.
+ */
+
+:root {
+  --ds-border-width-0: 0px;
+  --ds-border-width-1: 1px;
+  --ds-border-width-2: 2px;
+  --ds-color-white: #ffffff;
+  --ds-color-gray-50: #f9fafb;
+  --ds-color-gray-100: #f3f4f6;
+  --ds-color-gray-200: #e5e7eb;
+  --ds-color-gray-300: #d1d5db;
+  --ds-color-gray-400: #9ca3af;
+  --ds-color-gray-500: #6b7280;
+  --ds-color-gray-600: #4b5563;
+  --ds-color-gray-700: #374151;
+  --ds-color-gray-800: #1f2937;
+  --ds-color-gray-900: #111827;
+  --ds-color-sky-50: #eff9fe;
+  --ds-color-sky-100: #daf1fe;
+  --ds-color-sky-200: #b5e4fe;
+  --ds-color-sky-300: #89d2f8;
+  --ds-color-sky-400: #57bbeb;
+  --ds-color-sky-500: #41acde;
+  --ds-color-sky-600: #339bc9;
+  --ds-color-sky-700: #147298;
+  --ds-color-sky-800: #0c5775;
+  --ds-color-sky-900: #0a4057;
+  --ds-color-navy-50: #f2f5fc;
+  --ds-color-navy-100: #dfe6f6;
+  --ds-color-navy-200: #c4d1ec;
+  --ds-color-navy-300: #9db1db;
+  --ds-color-navy-400: #758ec7;
+  --ds-color-navy-500: #4e6cb1;
+  --ds-color-navy-600: #304f9f;
+  --ds-color-navy-700: #1b3788;
+  --ds-color-navy-800: #0b2371;
+  --ds-color-navy-900: #051766;
+  --ds-color-midnight-600: #2c3757;
+  --ds-color-midnight-700: #1e2742;
+  --ds-color-midnight-800: #141b31;
+  --ds-color-midnight-900: #0b1020;
+  --ds-color-blue-50: #eff6ff;
+  --ds-color-blue-100: #dbeafe;
+  --ds-color-blue-200: #bfdbfe;
+  --ds-color-blue-300: #93c5fd;
+  --ds-color-blue-400: #60a5fa;
+  --ds-color-blue-500: #3b82f6;
+  --ds-color-blue-600: #2563eb;
+  --ds-color-blue-700: #1d4ed8;
+  --ds-color-blue-800: #1e40af;
+  --ds-color-blue-900: #1e3a8a;
+  --ds-color-red-50: #fef2f2;
+  --ds-color-red-100: #fee2e2;
+  --ds-color-red-200: #fecaca;
+  --ds-color-red-300: #fca5a5;
+  --ds-color-red-400: #f87171;
+  --ds-color-red-500: #ef4444;
+  --ds-color-red-600: #dc2626;
+  --ds-color-red-700: #b91c1c;
+  --ds-color-red-800: #991b1b;
+  --ds-color-red-900: #7f1d1d;
+  --ds-color-green-50: #f0fdf4;
+  --ds-color-green-100: #dcfce7;
+  --ds-color-green-200: #bbf7d0;
+  --ds-color-green-300: #86efac;
+  --ds-color-green-400: #4ade80;
+  --ds-color-green-500: #22c55e;
+  --ds-color-green-600: #16a34a;
+  --ds-color-green-700: #15803d;
+  --ds-color-green-800: #166534;
+  --ds-color-green-900: #14532d;
+  --ds-color-yellow-50: #fefce8;
+  --ds-color-yellow-100: #fef9c3;
+  --ds-color-yellow-200: #fef08a;
+  --ds-color-yellow-300: #fde047;
+  --ds-color-yellow-400: #facc15;
+  --ds-color-yellow-500: #eab308;
+  --ds-color-yellow-600: #ca8a04;
+  --ds-color-yellow-700: #a16207;
+  --ds-color-yellow-800: #854d0e;
+  --ds-color-yellow-900: #713f12;
+  --ds-radius-none: 0px;
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-full: 9999px;
+  --ds-spacing-0: 0px;
+  --ds-spacing-1: 4px;
+  --ds-spacing-2: 8px;
+  --ds-spacing-3: 12px;
+  --ds-spacing-4: 16px;
+  --ds-spacing-5: 20px;
+  --ds-spacing-6: 24px;
+  --ds-spacing-8: 32px;
+  --ds-spacing-10: 40px;
+  --ds-spacing-12: 48px;
+  --ds-spacing-16: 64px;
+  --ds-font-family-base: 'Noto Sans KR', 'Noto Sans KR Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif; /** 첫 번째 이름이 Figma 변수 값이 된다. "Noto Sans KR Variable"은 레지스트리 항목 fonts(registry/fonts/fonts.css)가 배포하는 웹폰트 이름. */
+  --ds-font-size-xs: 12px;
+  --ds-font-size-sm: 14px;
+  --ds-font-size-md: 16px;
+  --ds-font-size-lg: 18px;
+  --ds-font-size-xl: 20px;
+  --ds-font-size-2xl: 24px;
+  --ds-font-size-3xl: 28px;
+  --ds-font-size-4xl: 32px;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-bold: 700;
+  --ds-line-height-tight: 1.25;
+  --ds-line-height-normal: 1.5;
+  --ds-line-height-relaxed: 1.75;
+  --ds-border-width-default: var(--ds-border-width-1); /** 기본 테두리 (입력창, 카드, 구분선) */
+  --ds-border-width-strong: var(--ds-border-width-2); /** 꼭 보여야 하는 테두리 (secondary 버튼) */
+  --ds-border-width-focus: var(--ds-border-width-1); /** 포커스 선 두께 */
+  --ds-border-width-focus-offset: var(--ds-border-width-2); /** 요소와 포커스 선 사이의 띠 두께 */
+  --ds-border-width-focus-outer: var(--ds-border-width-1); /** 포커스 선 바깥쪽 띠 두께 */
+  --ds-color-primary: var(--ds-color-sky-400); /** 주요 동작 배경. 밝은 색이라 흰 배경 위 글자색으로 쓰지 않는다 */
+  --ds-color-primary-hover: var(--ds-color-sky-500);
+  --ds-color-primary-pressed: var(--ds-color-navy-600); /** primary 버튼을 누르는 동안 */
+  --ds-color-danger: var(--ds-color-red-600); /** 위험 동작(삭제 등) 버튼 배경. 글자·아이콘의 오류 색은 status.danger */
+  --ds-color-danger-hover: var(--ds-color-red-700); /** danger 위에 마우스 */
+  --ds-color-danger-pressed: var(--ds-color-red-800); /** danger 버튼을 누르는 동안 */
+  --ds-color-text-default: var(--ds-color-navy-900);
+  --ds-color-text-subtle: var(--ds-color-gray-600);
+  --ds-color-text-disabled: var(--ds-color-gray-400); /** 비활성(disabled) 글자 */
+  --ds-color-text-aria-disabled: var(--ds-color-gray-600); /** 포커스를 받는 비활성(aria-disabled) 글자. 읽어야 하므로 대비 4.5:1 이상 */
+  --ds-color-text-on-primary: var(--ds-color-navy-900);
+  --ds-color-text-on-pressed: var(--ds-color-white); /** 누르는 동안(primary-pressed · background.pressed) 위 글자 */
+  --ds-color-text-on-danger: var(--ds-color-white); /** danger 위 글자 */
+  --ds-color-background-default: var(--ds-color-white);
+  --ds-color-background-subtle: var(--ds-color-gray-50);
+  --ds-color-background-hover: var(--ds-color-sky-100); /** 중립 버튼(secondary·ghost) 위에 마우스 */
+  --ds-color-background-pressed: var(--ds-color-navy-600); /** 중립 버튼(secondary·ghost)을 누르는 동안 */
+  --ds-color-background-disabled: var(--ds-color-gray-200); /** 비활성 컨트롤 배경 */
+  --ds-color-border-default: var(--ds-color-navy-100);
+  --ds-color-border-strong: var(--ds-color-navy-900);
+  --ds-color-border-disabled: var(--ds-color-gray-300); /** 비활성 컨트롤 테두리 */
+  --ds-color-border-focus: var(--ds-color-navy-900); /** 포커스 표시의 선 */
+  --ds-color-border-focus-gap: var(--ds-color-white); /** 포커스 선의 안쪽과 바깥쪽 띠. 어떤 배경에서도 선이 보이게 한다 */
+  --ds-color-status-danger: var(--ds-color-red-600);
+  --ds-color-status-success: var(--ds-color-green-700);
+  --ds-color-status-warning: var(--ds-color-yellow-700);
+  --ds-radius-control: var(--ds-radius-md); /** 입력창 등 컨트롤 */
+  --ds-radius-container: var(--ds-radius-lg); /** 카드, 패널 */
+  --ds-radius-pill: var(--ds-radius-full); /** 버튼, 배지 (알약 모양) */
+  --ds-spacing-inset-xs: var(--ds-spacing-1);
+  --ds-spacing-inset-sm: var(--ds-spacing-2);
+  --ds-spacing-inset-md: var(--ds-spacing-3);
+  --ds-spacing-inset-lg: var(--ds-spacing-4);
+  --ds-spacing-inset-xl: var(--ds-spacing-6);
+  --ds-spacing-gap-xs: var(--ds-spacing-1);
+  --ds-spacing-gap-sm: var(--ds-spacing-2);
+  --ds-spacing-gap-md: var(--ds-spacing-3);
+  --ds-spacing-gap-lg: var(--ds-spacing-4);
+  --ds-spacing-gap-xl: var(--ds-spacing-6);
+  --ds-spacing-layout-sm: var(--ds-spacing-8);
+  --ds-spacing-layout-md: var(--ds-spacing-10);
+  --ds-spacing-layout-lg: var(--ds-spacing-12);
+  --ds-spacing-layout-xl: var(--ds-spacing-16);
+  --ds-size-control-sm: var(--ds-spacing-8);
+  --ds-size-control-md: var(--ds-spacing-10);
+  --ds-size-control-lg: var(--ds-spacing-12);
+  --ds-size-icon-sm: var(--ds-spacing-4);
+  --ds-size-icon-md: var(--ds-spacing-5);
+  --ds-size-icon-lg: var(--ds-spacing-6);
+  --ds-font-body-sm-size: var(--ds-font-size-sm);
+  --ds-font-body-sm-weight: var(--ds-font-weight-regular);
+  --ds-font-body-sm-line-height: var(--ds-line-height-normal);
+  --ds-font-body-sm-family: var(--ds-font-family-base);
+  --ds-font-body-md-size: var(--ds-font-size-md);
+  --ds-font-body-md-weight: var(--ds-font-weight-regular);
+  --ds-font-body-md-line-height: var(--ds-line-height-normal);
+  --ds-font-body-md-family: var(--ds-font-family-base);
+  --ds-font-body-lg-size: var(--ds-font-size-lg);
+  --ds-font-body-lg-weight: var(--ds-font-weight-regular);
+  --ds-font-body-lg-line-height: var(--ds-line-height-normal);
+  --ds-font-body-lg-family: var(--ds-font-family-base);
+  --ds-font-label-sm-size: var(--ds-font-size-xs);
+  --ds-font-label-sm-weight: var(--ds-font-weight-regular);
+  --ds-font-label-sm-line-height: var(--ds-line-height-tight);
+  --ds-font-label-sm-family: var(--ds-font-family-base);
+  --ds-font-label-md-size: var(--ds-font-size-sm);
+  --ds-font-label-md-weight: var(--ds-font-weight-regular);
+  --ds-font-label-md-line-height: var(--ds-line-height-tight);
+  --ds-font-label-md-family: var(--ds-font-family-base);
+  --ds-font-label-lg-size: var(--ds-font-size-md);
+  --ds-font-label-lg-weight: var(--ds-font-weight-regular);
+  --ds-font-label-lg-line-height: var(--ds-line-height-tight);
+  --ds-font-label-lg-family: var(--ds-font-family-base);
+  --ds-font-heading-sm-size: var(--ds-font-size-xl);
+  --ds-font-heading-sm-weight: var(--ds-font-weight-bold);
+  --ds-font-heading-sm-line-height: var(--ds-line-height-tight);
+  --ds-font-heading-sm-family: var(--ds-font-family-base);
+  --ds-font-heading-md-size: var(--ds-font-size-2xl);
+  --ds-font-heading-md-weight: var(--ds-font-weight-bold);
+  --ds-font-heading-md-line-height: var(--ds-line-height-tight);
+  --ds-font-heading-md-family: var(--ds-font-family-base);
+  --ds-font-heading-lg-size: var(--ds-font-size-4xl);
+  --ds-font-heading-lg-weight: var(--ds-font-weight-bold);
+  --ds-font-heading-lg-line-height: var(--ds-line-height-tight);
+  --ds-font-heading-lg-family: var(--ds-font-family-base);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ds-color-primary: var(--ds-color-sky-400);
+  --ds-color-primary-hover: var(--ds-color-sky-500);
+  --ds-color-primary-pressed: var(--ds-color-navy-600); /** 누르는 동안. 라이트와 같은 색 */
+  --ds-color-danger: var(--ds-color-red-600);
+  --ds-color-danger-hover: var(--ds-color-red-700);
+  --ds-color-danger-pressed: var(--ds-color-red-800);
+  --ds-color-text-default: var(--ds-color-gray-50);
+  --ds-color-text-subtle: var(--ds-color-gray-300);
+  --ds-color-text-disabled: var(--ds-color-gray-400);
+  --ds-color-text-aria-disabled: var(--ds-color-gray-200); /** 포커스를 받는 비활성(aria-disabled) 글자. 읽어야 하므로 대비 4.5:1 이상 */
+  --ds-color-text-on-primary: var(--ds-color-navy-900);
+  --ds-color-text-on-pressed: var(--ds-color-white);
+  --ds-color-text-on-danger: var(--ds-color-white);
+  --ds-color-background-default: var(--ds-color-midnight-900); /** 페이지 배경 */
+  --ds-color-background-subtle: var(--ds-color-midnight-800); /** 페이지 위에 올라가는 면 (카드 등) */
+  --ds-color-background-hover: var(--ds-color-midnight-700);
+  --ds-color-background-pressed: var(--ds-color-navy-600);
+  --ds-color-background-disabled: var(--ds-color-gray-800);
+  --ds-color-border-default: var(--ds-color-midnight-600);
+  --ds-color-border-strong: var(--ds-color-gray-50);
+  --ds-color-border-disabled: var(--ds-color-gray-700);
+  --ds-color-border-focus: var(--ds-color-white);
+  --ds-color-border-focus-gap: var(--ds-color-midnight-900); /** 포커스 선의 안쪽과 바깥쪽 띠. 페이지 배경과 같은 색 */
+  --ds-color-status-danger: var(--ds-color-red-400);
+  --ds-color-status-success: var(--ds-color-green-400);
+  --ds-color-status-warning: var(--ds-color-yellow-400);
+}

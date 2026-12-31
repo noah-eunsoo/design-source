@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schemas/props.schema.json",
+  "$comment": "Button 속성 데이터. 규칙은 docs/vision.md의 \"props.json 규칙\". Figma 컴포넌트 속성, 코드 타입, usage.md의 prop 표는 이 파일에서 만든다.",
+  "component": "button",
+  "props": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["primary", "secondary", "ghost", "danger"],
+      "default": "primary",
+      "targets": "both",
+      "description": "강조 정도. primary 주요 동작, secondary 보조 동작, ghost 낮은 강조, danger 되돌리기 어려운 동작"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "targets": "both",
+      "description": "높이 · 여백 · 글자 크기. 글자는 font.label.{sm,md,lg}"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "버튼",
+      "targets": "both",
+      "description": "버튼 글자(필수). 한 줄. 접근 가능한 이름(accessible name)이 된다. default는 Figma 텍스트 속성의 자리표시 글자",
+      "required": true
+    },
+    {
+      "name": "iconStart",
+      "type": "slot",
+      "default": null,
+      "targets": "both",
+      "description": "글자 앞 아이콘. Lucide 아이콘 권장(docs/icons.md). 장식용(스크린리더에서 숨김)"
+    },
+    {
+      "name": "iconEnd",
+      "type": "slot",
+      "default": null,
+      "targets": "both",
+      "description": "글자 뒤 아이콘. Lucide 아이콘 권장(docs/icons.md). 장식용(스크린리더에서 숨김)"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "비활성. 누를 수 없고 포커스도 받지 않는다. Figma에서는 state=disabled"
+    },
+    {
+      "name": "ariaDisabled",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "비활성이지만 포커스를 받는다. 누르기 · 폼 제출 · 부모로 가는 클릭을 막는다. 왜 누를 수 없는지 알려야 할 때 쓴다. Figma에서는 state=aria-disabled"
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "처리 중. 스피너(Lucide loader-circle)를 보이고 누를 수 없지만 포커스는 유지한다(aria-disabled, 동작은 코드에서 막음). Figma에서는 state=loading"
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "default": "처리 중",
+      "targets": "code",
+      "description": "loading일 때 스크린리더에 읽히는 상태 문구 (화면에는 보이지 않음)"
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "targets": "code",
+      "description": "부모 너비를 꽉 채운다. Figma에서는 레이어 너비를 Fill container로 지정"
+    },
+    {
+      "name": "type",
+      "type": "enum",
+      "values": ["button", "submit", "reset"],
+      "default": "button",
+      "targets": "code",
+      "description": "HTML button type. 기본값 button (폼 안에서 의도치 않은 제출 방지)"
+    },
+    {
+      "name": "click",
+      "type": "event",
+      "targets": "code",
+      "description": "눌렀을 때. disabled · aria-disabled · loading이면 호출되지 않는다"
+    },
+    {
+      "name": "disabledClick",
+      "type": "event",
+      "targets": "code",
+      "description": "aria-disabled 버튼을 눌렀을 때. 비활성 이유를 안내하는 용도. disabled · loading이면 호출되지 않는다"
+    },
+    {
+      "name": "state",
+      "type": "enum",
+      "values": ["default", "hover", "pressed", "focus", "disabled", "aria-disabled", "loading"],
+      "default": "default",
+      "targets": "figma",
+      "description": "Figma 전용 상태 Variant. 코드에서는 CSS 상태(:hover · :active · :focus-visible)와 disabled · aria-disabled · loading prop으로 처리"
+    }
+  ]
+}

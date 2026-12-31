@@ -1,0 +1,176 @@
+{
+  "font": {
+    "$description": "용도별 타이포 묶음. 묶음마다 size·weight·line-height·family를 원색 참조로 가진다. Figma에서는 같은 이름의 텍스트 스타일(font/body/md 등)로 만든다.",
+    "body": {
+      "$description": "본문",
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.sm}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.regular}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.normal}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      },
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.md}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.regular}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.normal}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      },
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.lg}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.regular}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.normal}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      }
+    },
+    "label": {
+      "$description": "버튼·입력창·탭 등 컨트롤 글자",
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.xs}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.regular}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.tight}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      },
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.sm}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.regular}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.tight}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      },
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.md}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.regular}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.tight}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      }
+    },
+    "heading": {
+      "$description": "제목",
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.xl}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.bold}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.tight}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      },
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.2xl}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.bold}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.tight}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      },
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{font-size.4xl}"
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.bold}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.tight}"
+        },
+        "family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.base}"
+        }
+      }
+    }
+  }
+}

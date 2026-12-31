@@ -1,0 +1,21 @@
+---
+'@noah-eunsoo/tokens': minor
+'@noah-eunsoo/react-button': minor
+---
+
+기본 색과 Button 모양을 바꿨습니다.
+
+- 새 원색 `sky`, `navy`(50~900)를 추가했습니다. primary 배경은 하늘색, 글자와 포커스는 남색입니다. `--ds-color-text-default`도 남색이 되어 이 토큰을 쓰는 다른 글자도 함께 바뀝니다.
+- `--ds-color-blue-*`는 남아 있지만 의미 토큰이 더는 참조하지 않습니다. `theme.css`에서 `blue`를 바꿔 브랜드를 입혔다면 `sky`와 `navy`를 바꾸세요. `--ds-color-primary`만 어두운 색으로 바꿨다면 `--ds-color-text-on-primary`도 확인하세요.
+- Button이 알약 모양이 됐습니다. 모서리는 `--ds-radius-control`이 아니라 `--ds-radius-pill`을 따릅니다.
+- 마우스를 올리거나 키보드로 포커스하면 Button **바깥 4px**에 라인이 나옵니다. `overflow: hidden` 영역에서는 padding을 4px 이상 두세요. hover에 배경색이 바뀌지 않아 `--ds-color-primary-hover`, `--ds-color-danger-hover`, `--ds-color-background-hover`는 Button이 쓰지 않습니다.
+- 누르는 동안 primary · secondary · ghost는 남색(#304F9F) 배경에 흰 글자입니다(새 토큰 `--ds-color-text-on-pressed`). danger는 진한 빨강 그대로입니다.
+- 누르면 색이 0.2초 동안 바뀌고, 떼면 바로 돌아옵니다. 라인은 0.1초로 바뀝니다. 동작 줄이기 설정에서는 즉시 바뀝니다.
+- 비활성이 회색이 됐습니다. `aria-disabled`는 `disabled`보다 글자가 진하고 포커스를 받습니다.
+- `aria-disabled`와 `loading`일 때 클릭이 **부모 요소로도 전달되지 않습니다.**
+- 선택 prop `onDisabledClick`을 추가했습니다. `aria-disabled` 버튼을 눌렀을 때 이유를 안내할 수 있습니다.
+- Button 글자가 보통 굵기(400)가 됐습니다. `--ds-font-label-*-weight` 값이 500에서 400으로 바뀌어 이 토큰을 쓰는 다른 글자도 함께 바뀝니다.
+- `secondary` 테두리가 글자와 같은 남색 2px이 됐습니다. 버튼 크기는 그대로입니다.
+- 새 토큰: `--ds-color-border-focus-gap`, `--ds-color-border-disabled`, `--ds-color-text-aria-disabled`, `--ds-border-width-strong`, `--ds-border-width-focus-outer`. `--ds-border-width-focus`는 2px에서 1px이 됐습니다.
+- 영문 `g`, `y`의 아래쪽이 잘리던 문제를 고쳤습니다.
+- Figma `state`에 `aria-disabled`를 추가했습니다(Button 84개).

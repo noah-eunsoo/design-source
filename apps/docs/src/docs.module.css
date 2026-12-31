@@ -1,0 +1,224 @@
+/*
+ * 가이드 사이트 화면. 의미 토큰(--ds-*)만 쓴다.
+ * 값을 직접 쓰는 예외: 화면 너비 기준(@media 에는 CSS 변수를 쓸 수 없다), 글줄 길이(ch), 코드 글꼴(고정폭 폰트 토큰이 없다)
+ */
+:global(html) {
+  scroll-padding-top: calc(var(--ds-size-control-lg) + var(--ds-spacing-inset-xl));
+}
+:global(body) {
+  margin: 0;
+  background: var(--ds-color-background-default);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-body-md-family);
+  font-size: var(--ds-font-body-md-size);
+  font-weight: var(--ds-font-body-md-weight);
+  line-height: var(--ds-font-body-md-line-height);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:where(:global(#root)) a {
+  color: inherit;
+  text-underline-offset: var(--ds-spacing-gap-xs);
+}
+:global(#root) :is(a, pre, [role='region']):focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+  outline-offset: var(--ds-border-width-focus-offset);
+}
+
+.skip {
+  position: absolute;
+  z-index: 2;
+  padding: var(--ds-spacing-inset-sm);
+  background: var(--ds-color-background-default);
+}
+.skip:not(:focus) {
+  transform: translateY(-100%);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-spacing-gap-sm) var(--ds-spacing-gap-lg);
+  padding: var(--ds-spacing-inset-md) var(--ds-spacing-inset-xl);
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  background: var(--ds-color-background-default);
+}
+.brand {
+  font-weight: var(--ds-font-heading-sm-weight);
+  text-decoration: none;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-spacing-gap-lg);
+  font-size: var(--ds-font-body-sm-size);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: calc(var(--ds-spacing-layout-xl) * 3) minmax(0, 1fr) calc(
+      var(--ds-spacing-layout-xl) * 3.5
+    );
+  gap: var(--ds-spacing-layout-md);
+  max-width: calc(var(--ds-spacing-layout-xl) * 22);
+  margin: 0 auto;
+  padding: var(--ds-spacing-layout-sm) var(--ds-spacing-inset-xl) var(--ds-spacing-layout-xl);
+}
+.nav,
+.toc {
+  position: sticky;
+  top: calc(var(--ds-size-control-lg) + var(--ds-spacing-layout-md));
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: var(--ds-spacing-gap-xs);
+  max-height: calc(100vh - var(--ds-size-control-lg) - var(--ds-spacing-layout-xl));
+  overflow-y: auto;
+  padding: var(--ds-spacing-inset-xs);
+}
+.nav a,
+.toc a {
+  text-decoration: none;
+}
+.nav a {
+  padding: var(--ds-spacing-inset-sm) var(--ds-spacing-inset-md);
+  border-radius: var(--ds-radius-control);
+}
+.nav a:is(:hover, [aria-current='page']) {
+  background: var(--ds-color-background-subtle);
+}
+.nav a[aria-current='page'] {
+  font-weight: var(--ds-font-heading-sm-weight);
+}
+.toc a {
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-body-sm-size);
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+.toc .tocGroup {
+  margin-top: var(--ds-spacing-gap-md);
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-heading-sm-weight);
+}
+
+.content {
+  min-width: 0;
+  outline: none;
+}
+.content :is(p, li, blockquote) {
+  max-width: 72ch;
+}
+.content :is(h1, h2, h3, h4) {
+  line-height: var(--ds-font-heading-md-line-height);
+  font-weight: var(--ds-font-heading-md-weight);
+}
+.content h1 {
+  margin: 0 0 var(--ds-spacing-gap-lg);
+  font-size: var(--ds-font-heading-lg-size);
+}
+.content h2 {
+  margin: var(--ds-spacing-layout-md) 0 var(--ds-spacing-gap-md);
+  font-size: var(--ds-font-heading-md-size);
+}
+.content h3 {
+  margin: var(--ds-spacing-layout-sm) 0 var(--ds-spacing-gap-sm);
+  font-size: var(--ds-font-heading-sm-size);
+}
+.content h4 {
+  margin: var(--ds-spacing-gap-xl) 0 var(--ds-spacing-gap-sm);
+  font-size: var(--ds-font-body-lg-size);
+}
+.content article + article {
+  margin-top: var(--ds-spacing-layout-xl);
+  border-top: var(--ds-border-width-default) solid var(--ds-color-border-default);
+}
+.content blockquote {
+  margin: var(--ds-spacing-gap-lg) 0;
+  padding: var(--ds-spacing-inset-xs) var(--ds-spacing-inset-lg);
+  border-left: var(--ds-border-width-strong) solid var(--ds-color-border-strong);
+  color: var(--ds-color-text-subtle);
+}
+.content :is(code, pre) {
+  background: var(--ds-color-background-subtle);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: var(--ds-font-body-sm-size);
+}
+.content code {
+  padding: 0 var(--ds-spacing-inset-xs);
+  border-radius: var(--ds-spacing-inset-xs);
+}
+.content pre {
+  overflow-x: auto;
+  padding: var(--ds-spacing-inset-lg);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-container);
+}
+.content pre code {
+  padding: 0;
+  background: none;
+}
+
+.scroll {
+  overflow-x: auto;
+  margin: var(--ds-spacing-gap-lg) 0;
+}
+.scroll table {
+  border-collapse: collapse;
+  font-size: var(--ds-font-body-sm-size);
+}
+.scroll :is(th, td) {
+  min-width: calc(var(--ds-spacing-layout-xl) * 1.25);
+  padding: var(--ds-spacing-inset-sm) var(--ds-spacing-inset-md);
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  text-align: left;
+  vertical-align: top;
+}
+.scroll thead th {
+  color: var(--ds-color-text-subtle);
+  white-space: nowrap;
+}
+.scroll td code {
+  overflow-wrap: normal;
+}
+.scroll .demo :is(th, td) {
+  vertical-align: middle;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-spacing-gap-md);
+  padding: var(--ds-spacing-inset-xs);
+}
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: calc(var(--ds-spacing-layout-xl) * 3) minmax(0, 1fr);
+  }
+  .toc {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .header {
+    position: static;
+  }
+  .layout {
+    display: block;
+    padding-inline: var(--ds-spacing-inset-lg);
+  }
+  .nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: var(--ds-spacing-gap-xl);
+  }
+}

@@ -1,0 +1,164 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-12);
+  padding: var(--ds-spacing-8);
+  font-family: var(--ds-font-family-base);
+  color: var(--ds-color-text-default);
+  background: var(--ds-color-background-default);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-4);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--ds-font-size-2xl);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-tight);
+}
+
+.subheading {
+  margin: 0;
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-text-subtle);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--ds-spacing-16), 1fr));
+  gap: var(--ds-spacing-3);
+}
+
+.semanticGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--ds-spacing-16) * 3), 1fr));
+  gap: var(--ds-spacing-4);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-1);
+  font-size: var(--ds-font-size-xs);
+}
+
+.chips {
+  display: flex;
+  gap: var(--ds-spacing-1);
+}
+
+.chip {
+  flex: 1;
+  height: var(--ds-spacing-12);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-md);
+}
+
+.name {
+  font-weight: var(--ds-font-weight-medium);
+  word-break: break-all;
+}
+
+.meta {
+  color: var(--ds-color-text-subtle);
+  font-family: ui-monospace, monospace;
+}
+
+.table {
+  border-collapse: collapse;
+  font-size: var(--ds-font-size-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--ds-spacing-2) var(--ds-spacing-3);
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  color: var(--ds-color-text-subtle);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.sample {
+  padding: var(--ds-spacing-1) var(--ds-spacing-3);
+  border-radius: var(--ds-radius-sm);
+  font-weight: var(--ds-font-weight-medium);
+  white-space: nowrap;
+}
+
+.pass {
+  color: var(--ds-color-status-success);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.fail {
+  color: var(--ds-color-status-danger);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.exempt {
+  color: var(--ds-color-text-subtle);
+}
+
+.bar {
+  height: var(--ds-spacing-4);
+  background: var(--ds-color-primary);
+  border-radius: var(--ds-radius-sm);
+}
+
+.radiusBox {
+  width: var(--ds-spacing-16);
+  height: var(--ds-spacing-16);
+  background: var(--ds-color-background-subtle);
+  border: var(--ds-border-width-focus) solid var(--ds-color-border-strong);
+}
+
+.borderBox {
+  width: var(--ds-spacing-16);
+  height: var(--ds-spacing-12);
+  background: var(--ds-color-background-subtle);
+  border-style: solid;
+  border-color: var(--ds-color-border-strong);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-6);
+  align-items: flex-end;
+}
+
+.mono {
+  font-family: ui-monospace, monospace;
+}
+
+.fill {
+  width: 100%;
+}
+
+.narrow {
+  max-width: calc(var(--ds-spacing-16) * 4);
+}
+
+.table .meta {
+  white-space: nowrap;
+}
+
+/* 두 모드의 표를 한 화면에서 비교한다 */
+.themed {
+  background: var(--ds-color-background-default);
+  color: var(--ds-color-text-default);
+}

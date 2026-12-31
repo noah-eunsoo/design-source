@@ -1,0 +1,7 @@
+/*
+ * design-source 기본 폰트: Noto Sans KR (가변 폰트, 100~900)
+ * "Noto Sans KR Variable" 이름으로 웹폰트를 불러온다. tokens.css 의 --ds-font-family-base 가 이 이름을 쓴다.
+ * npm 의존성 @fontsource-variable/noto-sans-kr 이 함께 설치된다
+ * 라이선스: SIL Open Font License 1.1
+ */
+@import '@fontsource-variable/noto-sans-kr';

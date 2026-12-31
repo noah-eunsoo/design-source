@@ -1,0 +1,97 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "의미 색상 (다크 모드). color.light.json과 이름이 모두 같고 값만 다르다. 원색만 참조한다.",
+    "primary": {
+      "$value": "{color.sky.400}"
+    },
+    "primary-hover": {
+      "$value": "{color.sky.500}"
+    },
+    "primary-pressed": {
+      "$value": "{color.navy.600}",
+      "$description": "누르는 동안. 라이트와 같은 색"
+    },
+    "danger": {
+      "$value": "{color.red.600}"
+    },
+    "danger-hover": {
+      "$value": "{color.red.700}"
+    },
+    "danger-pressed": {
+      "$value": "{color.red.800}"
+    },
+    "text": {
+      "default": {
+        "$value": "{color.gray.50}"
+      },
+      "subtle": {
+        "$value": "{color.gray.300}"
+      },
+      "disabled": {
+        "$value": "{color.gray.400}"
+      },
+      "aria-disabled": {
+        "$value": "{color.gray.200}",
+        "$description": "포커스를 받는 비활성(aria-disabled) 글자. 읽어야 하므로 대비 4.5:1 이상"
+      },
+      "on-primary": {
+        "$value": "{color.navy.900}"
+      },
+      "on-pressed": {
+        "$value": "{color.white}"
+      },
+      "on-danger": {
+        "$value": "{color.white}"
+      }
+    },
+    "background": {
+      "default": {
+        "$value": "{color.midnight.900}",
+        "$description": "페이지 배경"
+      },
+      "subtle": {
+        "$value": "{color.midnight.800}",
+        "$description": "페이지 위에 올라가는 면 (카드 등)"
+      },
+      "hover": {
+        "$value": "{color.midnight.700}"
+      },
+      "pressed": {
+        "$value": "{color.navy.600}"
+      },
+      "disabled": {
+        "$value": "{color.gray.800}"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.midnight.600}"
+      },
+      "strong": {
+        "$value": "{color.gray.50}"
+      },
+      "disabled": {
+        "$value": "{color.gray.700}"
+      },
+      "focus": {
+        "$value": "{color.white}"
+      },
+      "focus-gap": {
+        "$value": "{color.midnight.900}",
+        "$description": "포커스 선의 안쪽과 바깥쪽 띠. 페이지 배경과 같은 색"
+      }
+    },
+    "status": {
+      "danger": {
+        "$value": "{color.red.400}"
+      },
+      "success": {
+        "$value": "{color.green.400}"
+      },
+      "warning": {
+        "$value": "{color.yellow.400}"
+      }
+    }
+  }
+}

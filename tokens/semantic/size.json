@@ -1,0 +1,30 @@
+{
+  "size": {
+    "$type": "dimension",
+    "$description": "의미 크기. 원색(spacing)만 참조한다. 모드와 상관없이 같은 값.",
+    "control": {
+      "$description": "버튼·입력창 등 컨트롤 높이",
+      "sm": {
+        "$value": "{spacing.8}"
+      },
+      "md": {
+        "$value": "{spacing.10}"
+      },
+      "lg": {
+        "$value": "{spacing.12}"
+      }
+    },
+    "icon": {
+      "$description": "아이콘·스피너 크기 (가로 = 세로)",
+      "sm": {
+        "$value": "{spacing.4}"
+      },
+      "md": {
+        "$value": "{spacing.5}"
+      },
+      "lg": {
+        "$value": "{spacing.6}"
+      }
+    }
+  }
+}

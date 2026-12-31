@@ -1,0 +1,141 @@
+/* 문서 페이지 스타일 (Storybook 전용, 배포하지 않음). 의미 토큰을 쓴다. */
+
+.page {
+  font-family: var(--ds-font-body-md-family);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-gap-md);
+  margin-bottom: var(--ds-spacing-layout-sm);
+  padding-bottom: var(--ds-spacing-inset-xl);
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-default);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-gap-md);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--ds-font-heading-lg-family);
+  font-size: var(--ds-font-heading-lg-size);
+  font-weight: var(--ds-font-heading-lg-weight);
+  line-height: var(--ds-font-heading-lg-line-height);
+}
+
+.badge {
+  padding: var(--ds-spacing-inset-xs) var(--ds-spacing-inset-sm);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-background-hover);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-label-sm-family);
+  font-size: var(--ds-font-label-sm-size);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-font-label-sm-line-height);
+}
+.status_stable {
+  background: var(--ds-color-status-success);
+  color: var(--ds-color-background-default);
+}
+.status_review {
+  background: var(--ds-color-primary);
+  color: var(--ds-color-text-on-primary);
+}
+.status_deprecated {
+  background: var(--ds-color-status-danger);
+  color: var(--ds-color-text-on-danger);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-gap-lg);
+  font-size: var(--ds-font-body-sm-size);
+}
+
+.placeholder,
+.note {
+  margin: 0;
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-body-sm-size);
+}
+
+.mdSection {
+  margin-top: var(--ds-spacing-layout-sm);
+  padding-top: var(--ds-spacing-inset-xl);
+  border-top: var(--ds-border-width-default) solid var(--ds-color-border-default);
+}
+
+.mdSource {
+  margin: 0;
+  color: var(--ds-color-text-subtle);
+  font-family: ui-monospace, monospace;
+  font-size: var(--ds-font-body-sm-size);
+}
+
+/* ── 전체 예시 ── */
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-layout-sm);
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.matrix {
+  border-collapse: separate;
+  border-spacing: var(--ds-spacing-gap-sm);
+}
+.matrix th {
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-body-sm-size);
+  font-weight: var(--ds-font-weight-medium);
+  text-align: left;
+  white-space: nowrap;
+}
+.matrix td {
+  padding: var(--ds-spacing-inset-sm);
+  border: var(--ds-border-width-default) solid transparent;
+  border-radius: var(--ds-radius-control);
+  text-align: center;
+  vertical-align: top;
+}
+.matrix td.selectedCell {
+  border-color: var(--ds-color-border-focus);
+}
+
+.cell {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--ds-spacing-gap-xs);
+}
+
+.codeToggle {
+  padding: 0 var(--ds-spacing-inset-xs);
+  border: 0;
+  background: none;
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-label-sm-size);
+  cursor: pointer;
+}
+.codeToggle[aria-pressed='true'] {
+  color: var(--ds-color-text-default);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.codePanel {
+  margin-top: var(--ds-spacing-gap-sm);
+}
+
+.codeTitle {
+  margin: 0;
+  font-size: var(--ds-font-body-sm-size);
+  font-weight: var(--ds-font-weight-medium);
+}

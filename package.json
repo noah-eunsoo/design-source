@@ -1,0 +1,54 @@
+{
+  "name": "design-source",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noah-eunsoo/design-source.git"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "components/*/core",
+    "components/*/react",
+    "apps/*"
+  ],
+  "scripts": {
+    "tokens": "npm run build -w @noah-eunsoo/tokens",
+    "tokens:check": "npm run check -w @noah-eunsoo/tokens",
+    "props": "node scripts/props/build-props.mjs",
+    "props:check": "node scripts/props/build-props.mjs --check && node --test scripts/props/validate.test.mjs",
+    "dev": "npm run tokens && npm run storybook -w @design-source/storybook",
+    "dev:docs": "npm run tokens && node scripts/packages/build.mjs && npm run dev -w @design-source/docs",
+    "build": "npm run tokens && node scripts/packages/build.mjs && npm run typecheck -w @design-source/storybook && npm run typecheck -w @design-source/docs && npm run build -w @design-source/docs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "registry:check": "npx -y shadcn@4.23.0 build -o node_modules/.cache/registry-check",
+    "packages:check": "node scripts/packages/check.mjs && node --test scripts/packages/check.test.mjs scripts/owner/rename.test.mjs",
+    "changeset:check": "node scripts/release/changeset-check.mjs && node --test scripts/release/changeset-check.test.mjs",
+    "check": "npm run tokens:check && npm run props:check && npm run build && npm run packages:check && npm run changeset:check && npm run lint && npm run format:check && npm run registry:check && npm run test",
+    "figma:variables": "node scripts/figma/build-variables.mjs",
+    "figma:components": "npm run tokens && node scripts/figma/build-components.mjs",
+    "rename-owner": "node scripts/owner/rename.mjs",
+    "release:version": "changeset version && node scripts/release/sync-peers.mjs && npm install --package-lock-only --no-audit --no-fund && npm run format",
+    "release:publish": "npm run build && npm run packages:check && changeset publish",
+    "test": "npm run test -w @design-source/storybook"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "2.31.1",
+    "@eslint/js": "^10.0.1",
+    "ajv": "^8.21.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-storybook": "^10.6.7",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "^8.3.8",
+    "vite-plugin-dts": "^5.1.2"
+  }
+}

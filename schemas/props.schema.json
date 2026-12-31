@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "컴포넌트 속성 (props.json)",
+  "description": "components/<이름>/<이름>.props.json 의 형식. 특정 프레임워크에 묶인 정보를 넣지 않는다. 설명은 docs/vision.md \"props.json 규칙\".",
+  "type": "object",
+  "required": ["component", "props"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string", "description": "이 스키마의 경로 (편집기 자동 완성용)" },
+    "$comment": { "type": "string" },
+    "component": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "description": "컴포넌트 이름(소문자와 하이픈). 폴더 이름, data-ds 값과 같다"
+    },
+    "props": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/prop" } }
+  },
+  "$defs": {
+    "prop": {
+      "type": "object",
+      "required": ["name", "type", "targets", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "description": "속성 이름(camelCase). Figma와 코드에서 같게 쓴다"
+        },
+        "type": {
+          "enum": ["enum", "boolean", "string", "slot", "event"],
+          "description": "enum 정해진 값 중 하나 · boolean 참/거짓 · string 글자 · slot 아이콘 등 끼워 넣는 영역 · event 사용자 동작"
+        },
+        "values": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 2,
+          "uniqueItems": true,
+          "description": "type 이 enum 일 때 고를 수 있는 값"
+        },
+        "default": { "description": "기본값. type 에 맞는 값을 쓴다" },
+        "required": {
+          "type": "boolean",
+          "description": "코드에서 반드시 넘겨야 하는지. true 면 default 는 Figma 자리표시 값이다"
+        },
+        "targets": {
+          "enum": ["figma", "code", "both"],
+          "description": "figma Figma 전용(hover 같은 상태 Variant) · code 코드 전용 · both 양쪽"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "문서의 prop 표와 코드 주석에 쓰인다"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "enum" } } },
+          "then": { "required": ["values"], "properties": { "default": { "type": "string" } } },
+          "else": { "properties": { "values": false } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "boolean" } } },
+          "then": { "properties": { "default": { "type": "boolean" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "string" } } },
+          "then": { "properties": { "default": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "slot" } } },
+          "then": { "properties": { "default": { "type": "null" } } }
+        },
+        {
+          "$comment": "event 이름은 프레임워크 중립으로 쓴다(click). onClick · (click) · @click 같은 표기는 생성기가 만든다",
+          "if": { "properties": { "type": { "const": "event" } } },
+          "then": {
+            "properties": {
+              "name": { "not": { "pattern": "^on[A-Z]" } },
+              "targets": { "const": "code" },
+              "default": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

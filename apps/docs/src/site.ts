@@ -1,0 +1,75 @@
+// 사이트의 페이지 목록과 md 다루기. 화면(React)과 빌드의 링크 검사(vite.config.ts)가 함께 쓴다.
+// 문서는 저장소의 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다.
+
+export type Page = { id: string; title: string; path: string; files: string[] };
+
+/** 페이지를 더하려면 여기에 적고, 같은 이름의 폴더에 index.html 을 둔다 */
+export const PAGES: Page[] = [
+  { id: 'start', title: '시작하기', path: '', files: ['docs/getting-started.md'] },
+  { id: 'theme', title: '테마', path: 'theme/', files: ['docs/theming.md'] },
+  { id: 'common', title: '공통 규칙', path: 'common/', files: ['docs/guidelines/common.md'] },
+  {
+    id: 'button',
+    title: 'Button',
+    path: 'button/',
+    files: ['usage', 'design', 'a11y', 'spec'].map((doc) => `components/button/${doc}.md`),
+  },
+];
+
+/** Storybook 주소. 배포할 때 환경 변수로 넘긴다 (docs/moving.md) */
+export const storybookUrl = () => import.meta.env.VITE_STORYBOOK_URL ?? 'http://localhost:6006/';
+
+/** 여러 문서를 한 페이지에 두면, 제목 주소 앞에 문서 이름을 붙여 겹치지 않게 한다 (예: a11y-포커스) */
+export const prefixOf = (file: string) => {
+  const page = PAGES.find(({ files }) => files.includes(file));
+  return page && page.files.length > 1 ? (file.match(/([\w-]+)\.md$/)?.[1] ?? '') : '';
+};
+
+/** 서비스 개발자에게 필요 없는 작업용 내용을 화면에서만 뺀다. md 파일은 그대로 둔다 */
+export function visible(md: string): string {
+  return md
+    .replace(/^---\n[\s\S]*?\n---\n/, '') // 머리 정보 (담당자 등)
+    .replace(/^> 작업 순서.*\n(>\n)?/m, '')
+    .replace(/^## 완료 기준 체크리스트\n[\s\S]*?(?=^## |$(?![\s\S]))/m, '');
+}
+
+/** GitHub과 같은 방법으로 제목 주소를 만든다. md 안의 링크가 GitHub과 사이트에서 모두 맞는다 */
+export const slug = (text: string) =>
+  text
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .replace(/\s/g, '-');
+
+const withoutCode = (md: string) => md.replace(/^( *)```[\s\S]*?^\1```/gm, '');
+const plain = (text: string) => text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '');
+
+export const headingsOf = (md: string) =>
+  [...withoutCode(md).matchAll(/^(#{1,6}) (.+)$/gm)].map(([, marks = '', text = '']) => ({
+    level: marks.length,
+    text: plain(text),
+    id: slug(plain(text)),
+  }));
+
+export const linksOf = (md: string) =>
+  [...withoutCode(md).matchAll(/\]\(([^)\s]+)\)/g)].map(([, href = '']) => href);
+
+/** md 안의 상대 링크가 가리키는 저장소 파일과 제목. 바깥 주소면 file 이 없다 */
+export function resolveLink(from: string, href: string): { file?: string; hash?: string } {
+  if (/^[a-z]+:/i.test(href)) return {};
+  const [path = '', hash = ''] = href.split('#');
+  const file = path
+    ? decodeURIComponent(new URL(path, `https://x/${from}`).pathname.slice(1))
+    : from;
+  return { file, hash: decodeURIComponent(hash) };
+}
+
+/** 사이트에 있는 문서면 그 페이지로, 없으면 GitHub으로 */
+export function hrefOf(from: string, href: string, root: string, repo: string): string {
+  const { file, hash } = resolveLink(from, href);
+  if (!file) return href;
+  const page = PAGES.find(({ files }) => files.includes(file));
+  if (!page) return `${repo}/blob/main/${file}${hash ? `#${hash}` : ''}`;
+  const id = [prefixOf(file), hash].filter(Boolean).join('-');
+  return `${root}${page.path}${id ? `#${id}` : ''}`;
+}

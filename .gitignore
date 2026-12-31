@@ -1,0 +1,8 @@
+node_modules/
+dist/
+storybook-static/
+*.log
+.DS_Store
+scripts/figma/out/
+# 빌드할 때 원본에서 복사하는 패키지 문서
+components/*/*/docs/

@@ -1,0 +1,70 @@
+# PR마다 저장소 검사(npm run check 와 같은 9가지)를 실행한다. (CLAUDE.md "변경 절차" 참고)
+# 로컬에서는 npm run check 로 같은 검사를 돌린다.
+name: CI
+
+on:
+  pull_request:
+  # main 에 머지되면 release.yml 이 배포 전에 이 검사를 불러 다시 실행한다
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 변경 기록 검사가 main 과 비교한다
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # 커밋된 registry/tokens/tokens.css 가 tokens/ 와 같은지 (build 가 다시 생성하기 전에 검사)
+      - name: tokens:check
+        run: npm run tokens:check
+
+      - name: props:check
+        run: npm run props:check
+
+      - name: build
+        run: npm run build
+
+      # 배포될 파일 기준으로 패키지 검사, 코어가 React를 쓰지 않는지 확인
+      - name: packages:check
+        run: npm run packages:check
+
+      # 패키지에 들어가는 내용을 바꿨으면 변경 기록이 있어야 한다
+      - name: changeset:check
+        if: github.event_name == 'pull_request'
+        run: npm run changeset:check
+        env:
+          CHANGESET_BASE: origin/${{ github.base_ref }}
+
+      - name: lint
+        run: npm run lint
+
+      - name: format:check
+        run: npm run format:check
+
+      - name: registry:check (shadcn build)
+        run: npm run registry:check
+
+      # 스토리를 테스트로 실행 (play 함수 + axe 접근성 검사)
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: test (Storybook + Vitest)
+        run: npm run test

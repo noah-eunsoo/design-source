@@ -1,0 +1,289 @@
+/*
+ * Button — 명세: components/button/design.md
+ * 의미 토큰 CSS 변수(--ds-*)만 쓴다. 이 파일 안의 --_* 는 variant · size 를 전달하는 내부 변수다.
+ * 값을 직접 쓰는 예외(CLAUDE.md "스타일"): 전환 · 스피너 회전 시간, 고대비 모드의 시스템 색, 스크린리더 전용 텍스트 숨김(.srOnly)
+ */
+
+.root {
+  --_border-width: var(--ds-border-width-default);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--_height);
+  margin: 0;
+  /* 테두리가 두꺼워진 만큼 여백을 줄여, 테두리 두께와 상관없이 너비가 같다 */
+  padding: 0 calc(var(--_padding-x) + var(--ds-border-width-default) - var(--_border-width));
+  border: var(--_border-width) solid var(--_border);
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--_bg);
+  /*
+   * hover · focus 라인. 버튼 바깥으로 띠 → 선 → 띠, 모두 4px. 자리를 차지하지 않는다.
+   * 평소에는 투명하게 두고 색만 바꿔야 부드럽게 나타난다. 띠(box-shadow) 위에 선(outline)이 그려진다.
+   */
+  outline: var(--ds-border-width-focus) solid transparent;
+  outline-offset: var(--ds-border-width-focus-offset);
+  box-shadow: 0 0 0
+    calc(
+      var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+        var(--ds-border-width-focus-outer)
+    )
+    transparent;
+  color: var(--_fg);
+  font-family: var(--_font-family);
+  font-size: var(--_font-size);
+  font-weight: var(--_font-weight);
+  line-height: var(--_line-height);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /*
+   * 예외: 전환 시간. Figma에 시간 변수가 없어 토큰으로 만들지 않는다.
+   * 색은 손을 떼면 바로 돌아온다(0s). 누르는 동안의 시간은 아래 :active 에서 정한다.
+   */
+  transition:
+    background-color 0s ease,
+    color 0s ease,
+    border-color 0s ease,
+    outline-color 0.1s ease,
+    box-shadow 0.1s ease;
+}
+/* 누를 때는 색이 부드럽게 바뀐다 */
+.root:active {
+  transition-duration: 0.2s, 0.2s, 0.2s, 0.1s, 0.1s;
+}
+
+/* ── 크기 ─────────────────────────────────────────────────────────────── */
+
+.sm {
+  --_height: var(--ds-size-control-sm);
+  --_padding-x: var(--ds-spacing-inset-md);
+  --_gap: var(--ds-spacing-gap-xs);
+  --_icon: var(--ds-size-icon-sm);
+  --_font-family: var(--ds-font-label-sm-family);
+  --_font-size: var(--ds-font-label-sm-size);
+  --_font-weight: var(--ds-font-label-sm-weight);
+  --_line-height: var(--ds-font-label-sm-line-height);
+}
+
+.md {
+  --_height: var(--ds-size-control-md);
+  --_padding-x: var(--ds-spacing-inset-lg);
+  --_gap: var(--ds-spacing-gap-sm);
+  --_icon: var(--ds-size-icon-sm);
+  --_font-family: var(--ds-font-label-md-family);
+  --_font-size: var(--ds-font-label-md-size);
+  --_font-weight: var(--ds-font-label-md-weight);
+  --_line-height: var(--ds-font-label-md-line-height);
+}
+
+.lg {
+  --_height: var(--ds-size-control-lg);
+  --_padding-x: var(--ds-spacing-inset-xl);
+  --_gap: var(--ds-spacing-gap-sm);
+  --_icon: var(--ds-size-icon-md);
+  --_font-family: var(--ds-font-label-lg-family);
+  --_font-size: var(--ds-font-label-lg-size);
+  --_font-weight: var(--ds-font-label-lg-weight);
+  --_line-height: var(--ds-font-label-lg-line-height);
+}
+
+/* ── variant (기본 · pressed) ───────────────────────────────────────────
+ * pressed 는 disabled · loading(aria-disabled) 이 아닐 때만 바뀐다. hover 는 아래 "hover · focus" 에 있다.
+ */
+
+.primary {
+  --_bg: var(--ds-color-primary);
+  --_fg: var(--ds-color-text-on-primary);
+  --_border: var(--ds-color-primary);
+}
+.primary:not(:disabled, [aria-disabled='true']):active {
+  --_bg: var(--ds-color-primary-pressed);
+  --_fg: var(--ds-color-text-on-pressed);
+  --_border: var(--ds-color-primary-pressed);
+}
+
+.secondary {
+  --_border-width: var(--ds-border-width-strong);
+  --_bg: var(--ds-color-background-default);
+  --_fg: var(--ds-color-text-default);
+  --_border: var(--ds-color-border-strong);
+}
+.secondary:not(:disabled, [aria-disabled='true']):active {
+  --_bg: var(--ds-color-background-pressed);
+  --_fg: var(--ds-color-text-on-pressed);
+  --_border: var(--ds-color-background-pressed);
+}
+
+.ghost {
+  --_bg: transparent;
+  --_fg: var(--ds-color-text-default);
+  --_border: transparent;
+}
+.ghost:not(:disabled, [aria-disabled='true']):active {
+  --_bg: var(--ds-color-background-pressed);
+  --_fg: var(--ds-color-text-on-pressed);
+  --_border: var(--ds-color-background-pressed);
+}
+
+.danger {
+  --_bg: var(--ds-color-danger);
+  --_fg: var(--ds-color-text-on-danger);
+  --_border: var(--ds-color-danger);
+}
+.danger:not(:disabled, [aria-disabled='true']):active {
+  --_bg: var(--ds-color-danger-pressed);
+  --_border: var(--ds-color-danger-pressed);
+}
+
+/* ── disabled · aria-disabled ───────────────────────────────────────────
+ * loading 도 aria-disabled 를 쓰지만 aria-busy 로 구분해 variant 색을 유지한다.
+ */
+
+.root:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
+  --_bg: var(--ds-color-background-disabled);
+  --_fg: var(--ds-color-text-disabled);
+  --_border: var(--ds-color-background-disabled);
+}
+/* 포커스를 받아 읽는 버튼이므로 글자를 더 진하게 */
+.root[aria-disabled='true']:not([aria-busy='true']) {
+  --_fg: var(--ds-color-text-aria-disabled);
+}
+.secondary:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
+  --_border: var(--ds-color-border-disabled);
+}
+.ghost:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
+  --_bg: transparent;
+  --_border: transparent;
+}
+.root:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+/* ── hover · focus (같은 라인) ─────────────────────────────────────────── */
+
+.root:focus-visible {
+  outline-color: var(--ds-color-border-focus);
+  box-shadow: 0 0 0
+    calc(
+      var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+        var(--ds-border-width-focus-outer)
+    )
+    var(--ds-color-border-focus-gap);
+}
+/* 터치 기기는 누른 뒤에도 :hover 가 남으므로, 마우스를 쓰는 기기에만 적용한다 */
+@media (hover: hover) {
+  .root:not(:disabled, [aria-disabled='true']):hover {
+    outline-color: var(--ds-color-border-focus);
+    box-shadow: 0 0 0
+      calc(
+        var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+          var(--ds-border-width-focus-outer)
+      )
+      var(--ds-color-border-focus-gap);
+  }
+}
+
+/* 고대비 모드는 투명한 outline 도 그리고 띠(box-shadow)는 지운다. 그래서 필요할 때만 선을 켠다 */
+@media (forced-colors: active) {
+  .root {
+    outline-style: none;
+  }
+  .root:focus-visible,
+  .root:not(:disabled, [aria-disabled='true']):hover {
+    outline-style: solid;
+  }
+  .root:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
+    --_fg: GrayText;
+    --_border: GrayText;
+  }
+}
+
+/* 동작 줄이기: 전환 없이 바로 바뀐다 */
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}
+
+/* ── loading ──────────────────────────────────────────────────────────── */
+
+/* 글자 · 아이콘은 감추되 자리를 유지한다(너비 고정). opacity 라서 접근 가능한 이름에는 남는다. */
+.root[aria-busy='true'] .content {
+  opacity: 0;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.spinner svg {
+  width: var(--_icon);
+  height: var(--_icon);
+  /* 예외: 회전 시간. Figma에 시간 변수가 없어 토큰으로 만들지 않는다 */
+  animation: spin 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner svg {
+    animation-duration: 2.4s;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ── 내용 ─────────────────────────────────────────────────────────────── */
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+  min-width: 0;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 줄 높이가 글자보다 낮아 g · y 의 아래쪽이 잘리지 않도록, 가로만 자른다 */
+@supports (overflow: clip) {
+  .label {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+.icon svg {
+  width: var(--_icon);
+  height: var(--_icon);
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+/* 예외: 스크린리더 전용 텍스트를 화면에서 숨기는 표준 기법 (디자인 값이 아님) */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

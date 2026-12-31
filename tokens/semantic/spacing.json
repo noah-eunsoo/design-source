@@ -1,0 +1,57 @@
+{
+  "spacing": {
+    "$type": "dimension",
+    "$description": "의미 간격. 원색만 참조한다. 모드와 상관없이 같은 값.",
+    "inset": {
+      "$description": "요소 안쪽 여백 (padding)",
+      "xs": {
+        "$value": "{spacing.1}"
+      },
+      "sm": {
+        "$value": "{spacing.2}"
+      },
+      "md": {
+        "$value": "{spacing.3}"
+      },
+      "lg": {
+        "$value": "{spacing.4}"
+      },
+      "xl": {
+        "$value": "{spacing.6}"
+      }
+    },
+    "gap": {
+      "$description": "요소 사이 간격 (gap)",
+      "xs": {
+        "$value": "{spacing.1}"
+      },
+      "sm": {
+        "$value": "{spacing.2}"
+      },
+      "md": {
+        "$value": "{spacing.3}"
+      },
+      "lg": {
+        "$value": "{spacing.4}"
+      },
+      "xl": {
+        "$value": "{spacing.6}"
+      }
+    },
+    "layout": {
+      "$description": "레이아웃용 큰 간격 (구역, 페이지 여백)",
+      "sm": {
+        "$value": "{spacing.8}"
+      },
+      "md": {
+        "$value": "{spacing.10}"
+      },
+      "lg": {
+        "$value": "{spacing.12}"
+      },
+      "xl": {
+        "$value": "{spacing.16}"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$description": "의미 모서리. 원색만 참조한다. 모드와 상관없이 같은 값.",
+    "control": {
+      "$value": "{radius.md}",
+      "$description": "입력창 등 컨트롤"
+    },
+    "container": {
+      "$value": "{radius.lg}",
+      "$description": "카드, 패널"
+    },
+    "pill": {
+      "$value": "{radius.full}",
+      "$description": "버튼, 배지 (알약 모양)"
+    }
+  }
+}
