@@ -242,8 +242,6 @@ apps/storybook/        Storybook과 테스트 (배포하지 않음)
 
 ## 10. 현재 단계
 
-- 완료: 저장소 구조, React + TypeScript 개발 환경, 토큰(원색 · 의미 · 타이포 묶음 + Figma 변수 · 텍스트 스타일 동기화), 기본 폰트(Noto Sans KR), Button 명세 · 코드 · 테스트, Storybook Docs 페이지 템플릿, CI, npm 패키지 첫 배포(1.0.0), Button Figma 제작과 비교, 다크 모드
-- 남은 순서: 가이드 사이트 → 새 공개 저장소로 이전 → 1.1.0 배포 → pilot. 자세한 일정은 [status.md](status.md)에 있다.
-- **첫 목표: Button으로 한 바퀴를 완성한다.** 배포 → Figma 제작과 비교 → pilot에서 설치 · 사용 → pilot에서 IconButton을 설치형으로 제작 → 역기여 이슈 → 검토하고 다시 만들어 버전 올림 → pilot에서 업데이트하고 복사본 삭제
-- 그다음: 상태가 있는 첫 컴포넌트인 아코디언(순수 TypeScript 코어 + React 연결부)
+- 완료: 첫 한 바퀴(배포 → Figma 제작과 비교 → pilot에서 사용 → IconButton 역기여 → 1.1.0 → 복사본 삭제), 저장소 구조, React + TypeScript 개발 환경, 토큰(원색 · 의미 · 타이포 묶음 + Figma 변수 · 텍스트 스타일 동기화), 기본 폰트(Noto Sans KR), Button 명세 · 코드 · 테스트, Storybook Docs 페이지 템플릿, CI, npm 패키지 첫 배포(1.0.0), Button Figma 제작과 비교, 다크 모드, 가이드 사이트와 공개 저장소
+- 남은 순서: 컴포넌트 추가(Label부터 폼 컴포넌트, 그다음 Accordion · Dialog · Tooltip) → 1.2.0 배포 → pilot에서 써 보기 → 사이트 디자인 정리. 자세한 일정은 [status.md](status.md)에 있다.
 - 할 일 목록과 정해야 할 것은 [status.md](status.md)에 있다.

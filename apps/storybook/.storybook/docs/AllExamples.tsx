@@ -9,10 +9,10 @@ import type { PropSpec } from './source';
 import styles from './docs.module.css';
 
 const PSEUDO: Record<string, string> = {
-  hover: 'pseudo-hover',
+  hover: 'pseudo-hover pseudo-hover-all',
   pressed: 'pseudo-active',
   active: 'pseudo-active',
-  focus: 'pseudo-focus-visible',
+  focus: 'pseudo-focus-visible pseudo-focus-visible-all',
 };
 const PSEUDO_NOTE: Record<string, string> = {
   hover: '마우스를 올린 상태(:hover)',

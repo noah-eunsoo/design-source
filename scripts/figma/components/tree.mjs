@@ -147,7 +147,7 @@ export const compact = (n) =>
   n.s === 'body/sm' && n.c === 'text/default' && n.w === 'fill'
     ? n.x
     : n.both
-      ? { both: compact(n.both) }
+      ? { ...n, both: compact(n.both) }
       : n.k
         ? { ...n, k: n.k.map(compact) }
         : n;

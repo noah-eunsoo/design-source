@@ -170,8 +170,8 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 
 - [x] **4번 전:** design-source 설정 → Actions → General에서 "Allow GitHub Actions to create and approve pull requests" 켜기
 - [x] **5번 전:** Claude에서 Figma 다시 로그인
-- [ ] **7번 전:** GitHub **classic** 토큰을 `read:packages` 권한만으로 만들어 Mac의 `~/.npmrc`에 넣기
-- [ ] **첫 배포 뒤:** 패키지마다 설정의 "Manage Actions access"에 pilot 저장소를 읽기로 추가. 그러면 pilot의 CI는 별도 토큰 없이 설치한다
+- [x] **7번 전:** GitHub **classic** 토큰을 `read:packages` 권한만으로 만들어 Mac의 `~/.npmrc`에 넣기
+- [ ] **pilot의 CI를 만들 때:** 패키지마다 설정의 "Manage Actions access"에 pilot 저장소를 읽기로 추가. 그러면 pilot의 CI는 별도 토큰 없이 설치한다
 
 ## 다시 시작할 때
 

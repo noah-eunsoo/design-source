@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/props.schema.json",
+  "$comment": "Label 속성 데이터. 규칙은 docs/vision.md의 \"props.json 규칙\".",
+  "component": "label",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "이메일",
+      "targets": "both",
+      "required": true,
+      "description": "입력칸의 이름(필수). 화면에 보이고 스크린리더도 읽는다"
+    },
+    {
+      "name": "for",
+      "type": "string",
+      "targets": "code",
+      "required": true,
+      "description": "이름을 붙일 입력칸의 id(필수). 이름을 누르면 그 칸으로 포커스가 간다"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "targets": "both",
+      "description": "글자 크기. 함께 쓰는 입력칸의 size와 같게 둔다"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "targets": "both",
+      "description": "꼭 입력해야 하는 칸인지 글자로 알린다. 입력칸에도 required를 넣는다"
+    },
+    {
+      "name": "requiredLabel",
+      "type": "string",
+      "default": "(필수)",
+      "targets": "code",
+      "description": "required일 때 이름 뒤에 붙는 문구. 언어가 한국어가 아니면 바꾼다"
+    }
+  ]
+}
