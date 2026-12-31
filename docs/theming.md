@@ -139,6 +139,7 @@ npm update @noah-eunsoo/react-ui
 | 변수                    | 기본값 (참조)                  | 용도                   |
 | ----------------------- | ------------------------------ | ---------------------- |
 | `--ds-radius-control`   | `var(--ds-radius-md)` 8px      | 입력창 등 컨트롤       |
+| `--ds-radius-mark`      | `var(--ds-radius-sm)` 4px      | 체크박스처럼 작은 표시 |
 | `--ds-radius-container` | `var(--ds-radius-lg)` 12px     | 카드, 패널             |
 | `--ds-radius-pill`      | `var(--ds-radius-full)` 9999px | 버튼, 배지 (알약 모양) |
 

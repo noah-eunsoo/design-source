@@ -147,6 +147,7 @@
   --ds-color-status-success: var(--ds-color-green-700);
   --ds-color-status-warning: var(--ds-color-yellow-700);
   --ds-radius-control: var(--ds-radius-md); /** 입력창 등 컨트롤 */
+  --ds-radius-mark: var(--ds-radius-sm); /** 체크박스처럼 작은 표시 */
   --ds-radius-container: var(--ds-radius-lg); /** 카드, 패널 */
   --ds-radius-pill: var(--ds-radius-full); /** 버튼, 배지 (알약 모양) */
   --ds-spacing-inset-xs: var(--ds-spacing-1);

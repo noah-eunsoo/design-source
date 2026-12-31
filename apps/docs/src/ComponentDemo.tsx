@@ -1,9 +1,8 @@
 // 컴포넌트 페이지 맨 위의 실제 컴포넌트. variant 와 size 의 값은 props.json 에서 읽는다
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentType, type ReactNode } from 'react';
 import { Button, IconButton, type ButtonVariant, type ButtonSize } from '@noah-eunsoo/react-ui';
 import { ArrowRight, Pin, Plus, Trash, X } from 'lucide-react';
 import { propsOf } from '../../storybook/.storybook/docs/source';
-import { DEMOS as SIMPLE } from './demos';
 import styles from './docs.module.css';
 
 type State = { disabled?: boolean; 'aria-disabled'?: boolean; loading?: boolean };
@@ -32,6 +31,9 @@ function PinToggle() {
     />
   );
 }
+
+// variant 표가 없는 컴포넌트의 미리보기는 demos/<이름>.tsx 에 하나씩 둔다
+const SIMPLE = import.meta.glob<ComponentType>('./demos/*.tsx', { eager: true, import: 'default' });
 
 const DEMOS: Record<string, Demo> = {
   button: {
@@ -64,7 +66,7 @@ const DEMOS: Record<string, Demo> = {
 };
 
 export function ComponentDemo({ name }: { name: string }) {
-  const Simple = SIMPLE[name];
+  const Simple = SIMPLE[`./demos/${name}.tsx`];
   if (Simple)
     return (
       <section aria-labelledby="demo">

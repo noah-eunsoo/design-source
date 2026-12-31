@@ -60,7 +60,7 @@ const draw = async (o, parent) => {
     if (typeof o.w === 'number') n.resize(o.w, n.height);
   } else if (o.ic) {
     n = lucide(o.ic).createInstance(); parent.appendChild(n);
-    bind(n, { width: 'size/' + (o.z ?? 'icon/md'), height: 'size/' + (o.z ?? 'icon/md') });
+    if (typeof o.z === 'number') n.resize(o.z, o.z); else bind(n, { width: 'size/' + (o.z ?? 'icon/md'), height: 'size/' + (o.z ?? 'icon/md') });
     for (const c of n.findAll((x) => x.name === 'shape')) c.fills = [paint(o.c)];
   } else if (o.x !== undefined) {
     n = figma.createText(); parent.appendChild(n);
@@ -139,7 +139,7 @@ const ink = (p) => (p?.length ? byId.get(p[0].boundVariables?.color?.id)?.name ?
 const col = (c) => (c ? 'color/' + c : null);
 const same = (n, o, w) => {
   if (o.x !== undefined) { eq(w + ' 글자', [n.characters, styles.get('font/' + o.s).id === n.textStyleId, ink(n.fills)], [o.x, true, col(o.c)]); return; }
-  if (o.ic) { eq(w + ' 아이콘', [n.name, ink(n.findOne((x) => x.name === 'shape').fills), bound(n, 'width'), n.width], [o.n ?? o.ic, col(o.c), 'size/' + (o.z ?? 'icon/md'), num('size/' + (o.z ?? 'icon/md'))]); return; }
+  if (o.ic) { const z = typeof o.z === 'number' ? [null, o.z] : ['size/' + (o.z ?? 'icon/md'), num('size/' + (o.z ?? 'icon/md'))]; eq(w + ' 아이콘', [n.name, ink(n.findOne((x) => x.name === 'shape').fills), bound(n, 'width'), n.width], [o.n ?? o.ic, col(o.c), ...z]); return; }
   eq(w + ' 색', [ink(n.fills), ink(n.strokes), n.opacity], [col(o.bg), col(o.bd), o.op ?? 1]);
   if (o.bd) eq(w + ' 테두리', n.strokeTopWeight ?? n.strokeWeight, num('border-width/' + (o.bw ?? 'default')));
   if (o.r) eq(w + ' 모서리', [bound(n, 'topLeftRadius'), n.topLeftRadius], ['radius/' + o.r, num('radius/' + o.r)]);

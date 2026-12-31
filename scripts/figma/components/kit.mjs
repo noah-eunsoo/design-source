@@ -2,7 +2,7 @@
 // Button과 IconButton은 button.mjs · icon-button.mjs의 방법을 그대로 쓴다.
 //
 // 그림의 표시는 tree.mjs와 같고, 컴포넌트 안에서만 쓰는 것이 더 있다:
-// px · py 좌우 · 위아래 여백 · bw 테두리 두께(bd와 함께) · z 아이콘 크기 · ring 라인(r: 모서리) · op 투명도
+// px · py 좌우 · 위아래 여백 · bw 테두리 두께(bd와 함께) · z 아이콘 크기(변수 이름 또는 숫자) · ring 라인(r: 모서리) · op 투명도
 // t 글자를 바꾸는 속성 이름 · v 보이기를 켜고 끄는 속성 이름 · hh 높이 변수(size/…) · ww 너비 변수
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
@@ -210,7 +210,7 @@ export function kit({ id, name, axes, draw, cell, row = 72, read, bools = {}, pa
 }
 
 // ── usage.md의 코드 예시 → "사용 예시" 화면 ─────────────────────────────────
-const LAYOUT = { form: 1, div: 1, fieldset: 1, ul: 1, li: 1 };
+const LAYOUT = { form: 1, div: 1, fieldset: 1 };
 function convert(node, code) {
   if (ts.isJsxText(node)) {
     const x = node.text.replace(/\s+/g, ' ').trim();
@@ -228,7 +228,7 @@ function convert(node, code) {
   const open = node.openingElement ?? node;
   const tag = open.tagName.getText();
   if (READERS[tag]) return [READERS[tag](attributes(open), kids())].flat();
-  if (tag === 'p' || tag === 'span') {
+  if (tag === 'p' || tag === 'span' || tag === 'legend') {
     const subtle = /subtle|hint/.test(open.getText());
     return kids().map((k) => ({ ...k, ...(subtle && { c: 'text/subtle' }) }));
   }

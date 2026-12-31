@@ -13,7 +13,7 @@ import { COMPONENT, ICONS, SCREENS, SPECS, VERIFY } from './components/runtime.m
 
 const OUT = 'scripts/figma/out';
 // docs/icons.md의 표와 같게 둔다
-const ICON_NAMES = ['loader-circle', 'plus', 'arrow-right', 'check', 'x', 'trash', 'pin'];
+const ICON_NAMES = ['loader-circle', 'plus', 'arrow-right', 'check', 'x', 'trash', 'pin', 'minus'];
 const FILLED = ['pin']; // 코드에서 채워서도 쓰는 아이콘 → icon/<이름>-filled
 const LICENSE =
   'Icons: Lucide (ISC), some derived from Feather (MIT)\nhttps://github.com/lucide-icons/lucide/blob/main/LICENSE';

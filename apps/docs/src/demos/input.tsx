@@ -1,0 +1,17 @@
+import { Input, Label } from '@noah-eunsoo/react-ui';
+
+export default function Demo() {
+  return (
+    <>
+      <Label htmlFor="demo-name" label="이름" />
+      <Input id="demo-name" placeholder="홍길동" />
+      <Label htmlFor="demo-mail" label="이메일" />
+      <Input id="demo-mail" defaultValue="mina@" invalid aria-describedby="demo-mail-error" />
+      <p id="demo-mail-error">@ 뒤에 주소를 입력해 주세요</p>
+      <Label htmlFor="demo-id" label="회원 번호 (읽기 전용)" />
+      <Input id="demo-id" defaultValue="A-1024" readOnly />
+      <Label htmlFor="demo-code" label="초대 코드 (비활성)" />
+      <Input id="demo-code" defaultValue="가입 후에 쓸 수 있어요" disabled />
+    </>
+  );
+}
