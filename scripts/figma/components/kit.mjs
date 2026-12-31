@@ -150,6 +150,7 @@ export const HELPERS = () =>
       `const FIELD = ${JSON.stringify(FIELD)};`,
       `${listOf}`,
       `${comparisonOf}`,
+      `${usageScreenOf}`,
     )
     .join('\n')
     // 줄바꿈과 들여쓰기만 줄인다(한 번에 보낼 수 있는 글자 수가 정해져 있다)
