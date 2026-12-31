@@ -30,7 +30,11 @@
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
+  "bin": {
+    "react-ui": "bin/react-ui.mjs"
+  },
   "files": [
+    "bin",
     "dist",
     "docs",
     "src",

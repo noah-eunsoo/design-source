@@ -23,7 +23,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "registry:check": "node scripts/registry/check.mjs && node --test scripts/registry/check.test.mjs && npx -y shadcn@4.23.0 build -o node_modules/.cache/registry-check",
-    "packages:check": "node scripts/packages/check.mjs && node --test scripts/packages/check.test.mjs scripts/owner/rename.test.mjs",
+    "packages:check": "node scripts/packages/check.mjs && node --test scripts/packages/check.test.mjs scripts/packages/copy.test.mjs scripts/owner/rename.test.mjs",
     "changeset:check": "node scripts/release/changeset-check.mjs && node --test scripts/release/changeset-check.test.mjs",
     "check": "npm run tokens:check && npm run props:check && npm run build && npm run packages:check && npm run changeset:check && npm run lint && npm run format:check && npm run registry:check && npm run test",
     "figma:variables": "node scripts/figma/build-variables.mjs",

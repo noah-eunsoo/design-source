@@ -98,6 +98,7 @@ try {
 import '${scope}/react-ui/fonts.css';
 import '${scope}/react-ui/tokens.css';
 import './theme.css';
+import './copied';
 import * as ui from '${scope}/react-ui';
 import { Button as OldButton, type ButtonProps } from '${scope}/react-button'; // 옛 이름도 같은 Button이다
 const { Button, IconButton } = ui;
@@ -117,6 +118,13 @@ createRoot(document.getElementById('root')!).render(
     join(app, 'node_modules', scope, 'react-ui/dist/theme.example.css'),
     join(app, 'src/theme.css'),
   );
+  // 이름을 바꿔 복사하는 명령도 서비스처럼 npx 로 실행하고, 결과를 함께 검사하고 빌드한다
+  const copy = ['copy', 'accordion', 'ServiceAccordion', '--reason', '설치 시험'];
+  run('npx', [`${scope}/react-ui`, ...copy, '--issue', 'https://example.com/issues/1']);
+  write(
+    'src/copied.ts',
+    `import { ServiceAccordion } from './design-system/local/service-accordion';\nconsole.log(ServiceAccordion);`,
+  );
   run('npx', ['tsc', '--noEmit']);
   run('npx', ['vite', 'build', '--logLevel', 'warn']);
 
@@ -129,6 +137,7 @@ createRoot(document.getElementById('root')!).render(
     '--ds-color-primary',
     ...listComponents().map((name) => `.ds-${name}-root`),
     'data-ds-state',
+    'data-ds-local',
     'Noto Sans KR Variable',
   ])
     if (!built.includes(text)) throw new Error(`빌드 결과에 없습니다: ${text}`);
