@@ -37,6 +37,6 @@ status: draft # draft | review | stable | deprecated
 - [ ] 상태 로직이 화면 코드와 파일로 분리되어 있다
 - [ ] a11y.md의 체크리스트를 통과한다
 - [ ] Storybook과 Figma를 나란히 비교해 차이가 없다
-- [ ] usage.md를 작성했다 (코드 완성 후)
-- [ ] Storybook Docs 페이지(`tags: ['autodocs']`, `parameters.dsComponent`)에 md 4종 · Playground · 전체 예시가 보인다
-- [ ] Figma 비교(4단계)와 접근성 확인이 끝나면 md 4종의 frontmatter `status`를 `stable`로 바꾼다
+- [ ] usage.md, development.md, publishing.md를 작성했다 (코드 완성 후)
+- [ ] Storybook Docs 페이지(`tags: ['autodocs']`, `parameters.dsComponent`)에 md 6종 · Playground · 전체 예시가 보인다
+- [ ] Figma 비교(4단계)와 접근성 확인이 끝나면 md 6종의 frontmatter `status`를 `stable`로 바꾼다

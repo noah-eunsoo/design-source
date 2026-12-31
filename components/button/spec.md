@@ -103,7 +103,7 @@ status: review # draft | review | stable | deprecated
 - [ ] a11y.md의 체크리스트를 통과한다
 - [x] Storybook과 Figma를 나란히 비교해 차이가 없다 (너비만 1px 미만 차이: Figma가 글자 폭을 정수로 올린다)
 - [x] usage.md를 작성했다 (코드 완성 후)
-- [x] Storybook Docs 페이지(`tags: ['autodocs']`, `parameters.dsComponent`)에 md 4종 · Playground · 전체 예시가 보인다
+- [x] Storybook Docs 페이지(`tags: ['autodocs']`, `parameters.dsComponent`)에 md 6종 · Playground · 전체 예시가 보인다
 
 Button
 
@@ -125,5 +125,5 @@ Button
 - [x] 루트의 `data-ds` · `data-variant` · `data-size` · `data-ds-state`가 prop에 맞고, 서비스가 넘긴 `data-state`는 유지된다
 - [x] 상태 로직(`button.state.ts`)이 화면 코드와 분리되어 있고 React를 import하지 않는다
 - [x] 설치형 항목 `button`이 소스를 빠짐없이 `src/design-system/local/`에 복사하고, `@noah-eunsoo/react-ui`(토큰 포함)와 `lucide-react`를 npm 의존성으로 선언한다
-- [ ] Figma 비교(4단계)와 접근성 확인이 끝나면 md 4종(spec · design · usage · a11y)의 frontmatter `status`를 `stable`로 바꾼다 (Storybook Docs 머리말 배지가 "안정"으로 바뀜)
+- [ ] Figma 비교(4단계)와 접근성 확인이 끝나면 md 6종(spec · design · usage · a11y)의 frontmatter `status`를 `stable`로 바꾼다 (Storybook Docs 머리말 배지가 "안정"으로 바뀜)
 - [x] Figma 아이콘 컴포넌트(`icon/loader-circle`, `icon/plus`, `icon/arrow-right`)가 Lucide SVG로 라이브러리에 있고, iconStart · iconEnd는 instance swap으로 바꿀 수 있다

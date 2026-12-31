@@ -37,7 +37,7 @@ status: review # draft | review | stable | deprecated
 | 화면 끝과의 여백 | 좌우 `spacing.inset.lg` · 위아래 `spacing.layout.sm`                 |
 
 - 그림자는 쓰지 않는다. 막과 테두리로 구분한다.
-- 버튼은 왼쪽에 `secondary`(취소), 오른쪽에 `primary`(주요 동작)를 둔다.
+- 버튼은 왼쪽에 `secondary`(취소), 오른쪽에 주요 동작을 둔다. 보통 `primary`이고, 되돌리기 어려운 동작이면 `danger`다([Button](../button/design.md#상태-표)).
 
 ## 색
 

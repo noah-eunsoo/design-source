@@ -5,6 +5,7 @@
 ## 작업 전
 
 - 작업 전에 항상 [docs/vision.md](docs/vision.md)를 먼저 읽는다.
+- **컴포넌트를 고치기 전에 그 컴포넌트의 문서를 읽는다.** `spec.md` → `development.md`, 마크업이나 스타일이면 `publishing.md`까지. 공통 문서는 [docs/guidelines/](docs/guidelines/)에 있다. 짝이 되는 컴포넌트가 적혀 있으면 함께 고친다.
 
 ## 저장소의 성격
 
@@ -38,11 +39,13 @@
 
 ## 컴포넌트
 
-- 컴포넌트마다 `components/<name>/` 아래에 속성 데이터 1개와 문서 4종을 유지한다.
+- 컴포넌트마다 `components/<name>/` 아래에 속성 데이터 1개와 문서 6종을 유지한다.
   - `<name>.props.json` 컴포넌트 속성(prop) 데이터. 규칙은 [docs/vision.md](docs/vision.md)의 "props.json 규칙"을 따른다.
   - `spec.md` 기능 명세 · `design.md` 디자인 가이드 · `usage.md` 사용법 · `a11y.md` 접근성
+  - `development.md` 개발 · `publishing.md` 퍼블리싱: 항목마다 **규칙 → 이유 → 구현 방법**으로 쓴다. 실제 코드에 있는 것만 쓴다. 이유를 모르면 지어내지 않고 사람에게 묻고, 답이 없으면 "기록 없음"으로 적는다. 코드를 바꾸면 함께 고친다.
+  - 다른 문서나 공통 규칙과 겹치면 복사하지 않고 링크한다.
 - 새 컴포넌트는 `docs/templates/`의 템플릿으로 시작하고, 템플릿의 필수 섹션을 지운 채 두지 않는다.
-- 모든 컴포넌트에 공통인 규칙(포커스, 비활성과 처리 중 등)의 원본은 [docs/guidelines/common.md](docs/guidelines/common.md)다. 컴포넌트 문서와 어긋나면 이 문서를 기준으로 맞춘다.
+- 모든 컴포넌트에 공통인 규칙(포커스, 비활성과 처리 중 등)의 원본은 [docs/guidelines/common.md](docs/guidelines/common.md)다. 개발은 [development.md](docs/guidelines/development.md), 퍼블리싱은 [publishing.md](docs/guidelines/publishing.md)다. 컴포넌트 문서와 어긋나면 이 문서를 기준으로 맞춘다.
 - 각 문서의 frontmatter(component, doc, figma, owner, status)를 채우고 최신으로 유지한다.
 - Figma 컴포넌트 속성, 코드 타입, 문서의 prop 표는 `props.json`에서 생성한다. 생성된 결과물을 손으로 고치지 않는다.
 
@@ -72,13 +75,13 @@
 ### 작업 순서
 
 1. **명세:** `props.json` + `spec.md` + `design.md` + `a11y.md` (`usage.md`는 코드 완성 후)
-2. **코드:** React 컴포넌트 + Storybook 스토리 + 동작 테스트 + `registry.json`의 설치형 항목 (npm 패키지에는 자동으로 들어간다)
+2. **코드:** React 컴포넌트 + Storybook 스토리 + 동작 테스트 + `registry.json`의 설치형 항목 + `development.md` · `publishing.md` (npm 패키지에는 자동으로 들어간다)
 3. **Figma:** 같은 `props.json`과 `design.md`로 Figma 컴포넌트 생성
-4. **비교:** Storybook과 Figma를 나란히 비교하고 차이를 고친다. 접근성 확인(a11y.md 체크리스트)까지 마치면 md 4종의 frontmatter `status`를 `stable`로 바꾼다. NVDA처럼 지금 환경에서 할 수 없는 항목은 "확인 전"으로 적어 두고 넘어갈 수 있다
+4. **비교:** Storybook과 Figma를 나란히 비교하고 차이를 고친다. 접근성 확인(a11y.md 체크리스트)까지 마치면 md 6종의 frontmatter `status`를 `stable`로 바꾼다. NVDA처럼 지금 환경에서 할 수 없는 항목은 "확인 전"으로 적어 두고 넘어갈 수 있다
 
 ### Storybook 문서
 
-- md 4종은 Storybook Docs 페이지에 **그대로** 표시된다(`apps/storybook/.storybook/docs/ComponentDocsPage.tsx`). Storybook용 문서를 따로 쓰지 않는다. md를 고치면 Docs도 바뀐다.
+- md 6종은 Storybook Docs 페이지에 **그대로** 표시된다(`apps/storybook/.storybook/docs/ComponentDocsPage.tsx`). Storybook용 문서를 따로 쓰지 않는다. md를 고치면 Docs도 바뀐다.
 - 스토리 파일은 [docs/templates/component.stories.tsx](docs/templates/component.stories.tsx)로 시작한다: `tags: ['autodocs']`, `parameters.dsComponent: '<name>'`, 첫 번째 스토리는 `Playground`.
 - 스토리와 테스트는 `components/<이름>/react/stories/`에 둔다(패키지에 넣지 않음). 동작 테스트는 `<Name>.test.stories.tsx`(`Components/<Name>/Tests`, `tags: ['!autodocs']`).
 - Figma 링크는 md frontmatter의 `figma`에 넣는다(Docs 머리말에 표시).
@@ -90,7 +93,7 @@
 - 저장소는 하나이고, **같은 원본을 두 가지로 포장해** 내보낸다. 구조와 이유는 [docs/vision.md](docs/vision.md) "5. 배포 구조".
 - **기본은 npm 패키지(GitHub Packages, 비공개)다.** 서비스는 그대로 쓰거나 감싸서 쓴다.
   - **React 컴포넌트는 모두 `@noah-eunsoo/react-ui` 하나에 넣는다.** 컴포넌트마다 패키지를 만들지 않는다. 원본은 `components/<이름>/`에 두고 `packages/react-ui`가 모아서 빌드한다. 이유와 단점은 [docs/vision.md](docs/vision.md) "왜 패키지 하나인가".
-  - 들어가는 것: 컴포넌트마다 `src`(읽기 전용), `dist`(CSS Modules를 미리 처리한 일반 CSS 포함), `props.json`, md 4종. `CHANGELOG`는 패키지에 하나. `exports`로 정해진 입구만 연다.
+  - 들어가는 것: 컴포넌트마다 `src`(읽기 전용), `dist`(CSS Modules를 미리 처리한 일반 CSS 포함), `props.json`, md 6종. `CHANGELOG`는 패키지에 하나. `exports`로 정해진 입구만 연다.
   - `@noah-eunsoo/tokens`는 별도 패키지이고 `react-ui`의 `dependencies`라서 함께 설치된다. 서비스는 토큰 CSS · 폰트 · 테마 템플릿을 `@noah-eunsoo/react-ui/…`로 불러온다.
   - `@noah-eunsoo/react-button`은 더 이상 쓰지 않는다. 1.2.0이 마지막이고 `react-ui`의 Button을 그대로 내보낸다. 코드를 넣지 않는다.
   - **소유자는 개인 계정 `@noah-eunsoo`다. 이름에 프레임워크를 표시한다**(예: `@noah-eunsoo/react-ui`). 토큰 패키지처럼 프레임워크와 무관한 것은 표시하지 않는다.

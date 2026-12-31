@@ -1,6 +1,17 @@
 // 패키지 규칙. 파일을 읽지 않는 순수 함수라 일부러 틀린 예시로 확인할 수 있다 (check.test.mjs)
 import { posix } from 'node:path';
 
+/** 컴포넌트마다 패키지에 들어가야 하는 문서 (docs/<이름>/) */
+export const COMPONENT_DOCS = [
+  'spec.md',
+  'design.md',
+  'a11y.md',
+  'usage.md',
+  'development.md',
+  'publishing.md',
+  'props.json',
+];
+
 export const SCOPE = '@noah-eunsoo';
 const REGISTRY = 'https://npm.pkg.github.com';
 const DEP_FIELDS = ['dependencies', 'peerDependencies', 'optionalDependencies'];
@@ -87,7 +98,7 @@ export function checkPackage({ name, manifest, files, read, components = [], tok
           at(`dist/${file} 가 내보내지 않습니다`),
         );
       need(has(`dist/${component}/index.d.ts`), at('타입이 없습니다'));
-      for (const doc of ['spec.md', 'design.md', 'a11y.md', 'usage.md', 'props.json'])
+      for (const doc of COMPONENT_DOCS)
         need(has(`docs/${component}/${doc}`), at(`문서가 없습니다: ${doc}`));
       need(
         files.some((f) => f.startsWith(`src/${component}/`)),

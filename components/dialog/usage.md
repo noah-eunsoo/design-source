@@ -44,7 +44,7 @@ npm install @noah-eunsoo/react-ui
   actions={
     <>
       <Button variant="secondary" label="취소" onClick={close} />
-      <Button label="삭제" onClick={remove} />
+      <Button variant="danger" label="삭제" onClick={remove} />
     </>
   }
 >
@@ -89,6 +89,24 @@ focusWithRing(emailRef.current, { showRing: true });
 - Dialog는 여닫을 때 이 함수를 스스로 쓴다. 키보드로 열고 닫으면 라인이 보이고, 마우스면 보이지 않는다.
 - 규칙은 [공통 규칙](../../docs/guidelines/common.md)의 "코드로 포커스를 옮길 때"에 있다.
 
+## 연 버튼이 사라질 때
+
+메모를 지우면 그 메모의 "삭제" 버튼도 함께 사라진다. 돌아갈 곳이 없으므로 서비스가 다음 요소로 포커스를 옮긴다. 옮기지 않으면 키보드 사용자는 페이지 맨 위에서 다시 시작한다.
+
+```tsx
+// 지운 뒤 다음 메모로 포커스를 옮긴다. 키보드로 눌렀을 때만 라인을 보인다(detail이 0)
+const next = useRef<{ id: string; showRing: boolean } | null>(null);
+const remove = (event: MouseEvent) => {
+  next.current = { id: nextMemoId, showRing: event.detail === 0 };
+  setMemos(memos.filter((memo) => memo.id !== deletingId));
+  close();
+};
+useEffect(() => {
+  if (next.current) focusWithRing(document.getElementById(next.current.id), next.current);
+  next.current = null;
+}, [memos]);
+```
+
 ## 언제 쓰지 않나
 
 - 되돌릴 수 있는 일에는 묻지 않는다. 바로 하고 "되돌리기"를 준다.
@@ -107,5 +125,5 @@ focusWithRing(emailRef.current, { showRing: true });
 ## 문구 규칙
 
 - 제목은 무엇을 하는지 묻는다: "메모를 삭제할까요?". "확인"이나 "알림"처럼 쓰지 않는다.
-- 왼쪽은 `secondary`(취소), 오른쪽은 `primary`(주요 동작) 버튼이다.
+- 왼쪽은 `secondary`(취소), 오른쪽은 주요 동작 버튼이다. 보통 `primary`를 쓰고, 삭제처럼 되돌리기 어려운 동작이면 `danger`를 쓴다.
 - 버튼은 할 일을 그대로 쓴다: "삭제" · "취소". "예" · "아니오"로 쓰지 않는다.
