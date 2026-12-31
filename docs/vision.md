@@ -137,7 +137,7 @@ apps/storybook/        Storybook과 테스트 (배포하지 않음)
 - **복사하는 것:** 연결부 패키지의 소스 전부. 화면 코드와 CSS뿐 아니라 상태 로직(`button.state.ts`)과 생성된 타입(`button.props.gen.ts`)도 포함한다. 하나라도 빠지면 동작하지 않는다.
 - **복사하지 않는 것:** 코어 패키지. npm 패키지를 그대로 쓴다. 그래서 복사한 뒤에도 동작과 접근성 수정은 `npm update`로 받는다. 코어의 동작을 바꿔야 하면 복사하지 않고 역기여로 올린다.
 - 복사본은 서비스의 `src/design-system/local/`에 두고, 패키지 컴포넌트와 **다른 이름**을 쓴다(예: `Button`을 복사해 만든 `IconButton`).
-- 복사 명령이 새 이름 · 이유 · 이슈를 받아 파일 머리에 아래 내용을 채우고, `data-ds`를 `data-ds-local`로 바꾼다.
+- 새 이름을 붙이고, 파일 머리에 아래 내용을 채우고, `data-ds`를 `data-ds-local`로 바꾼다. 지금은 [copy-install.md](copy-install.md)를 보고 직접 하고, 자동으로 해 주는 복사 명령은 다음 과제다.
 
   ```ts
   /**

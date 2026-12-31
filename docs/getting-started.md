@@ -33,11 +33,18 @@ npm install @noah-eunsoo/tokens @noah-eunsoo/react-button
 
 ## 3. 테마 파일 만들기 (처음 한 번)
 
-템플릿을 복사해 서비스의 테마 파일을 만듭니다. 이 파일은 서비스의 것이라 업데이트해도 바뀌지 않습니다.
+테마 템플릿 `theme.example.css`는 `@noah-eunsoo/tokens` 패키지에 들어 있습니다. 따로 내려받지 않고, 설치한 패키지에서 `src/theme.css`로 복사합니다.
 
 ```bash
 cp node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css
 ```
+
+- `src/theme.css`는 서비스의 파일이라 패키지를 업데이트해도 바뀌지 않습니다. 브랜드 색은 이 파일에서 바꿉니다.
+- 업데이트한 뒤 템플릿에 새 변수가 생겼는지는 두 파일을 비교해서 봅니다.
+
+  ```bash
+  diff node_modules/@noah-eunsoo/tokens/dist/theme.example.css src/theme.css
+  ```
 
 ## 4. 앱에서 불러오기
 
@@ -64,6 +71,7 @@ import { Button } from '@noah-eunsoo/react-button';
 - **브랜드 색 입히기, 다크 모드:** [테마](theming.md)
 - **버튼 고르기와 사용 예시:** [Button 사용법](../components/button/usage.md)
 - **모든 컴포넌트가 지키는 규칙:** [공통 규칙](guidelines/common.md)
+- **패키지로 해결되지 않는 UI가 있을 때:** [설치형 복사](copy-install.md)
 
 ## 업데이트
 

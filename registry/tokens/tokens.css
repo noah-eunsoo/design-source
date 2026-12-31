@@ -100,7 +100,7 @@
   --ds-spacing-10: 40px;
   --ds-spacing-12: 48px;
   --ds-spacing-16: 64px;
-  --ds-font-family-base: 'Noto Sans KR', 'Noto Sans KR Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif; /** 첫 번째 이름이 Figma 변수 값이 된다. "Noto Sans KR Variable"은 레지스트리 항목 fonts(registry/fonts/fonts.css)가 배포하는 웹폰트 이름. */
+  --ds-font-family-base: 'Noto Sans KR', 'Noto Sans KR Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif; /** 첫 번째 이름이 Figma 변수 값이 된다. "Noto Sans KR Variable"은 토큰 패키지의 fonts.css가 불러오는 웹폰트 이름. */
   --ds-font-size-xs: 12px;
   --ds-font-size-sm: 14px;
   --ds-font-size-md: 16px;
