@@ -31,5 +31,7 @@ const project = (name: string, theme: 'light' | 'dark') => ({
 
 // 같은 스토리를 라이트와 다크로 한 번씩 실행한다. 모드를 정해 둔 스토리(globals.theme)는 그 모드로만 돈다
 export default defineConfig({
+  // 테스트 도중에 발견하면 화면을 다시 불러와 실패한다. 미리 준비한다 (.storybook/brand.ts)
+  optimizeDeps: { include: ['storybook/theming/create'] },
   test: { projects: [project('storybook', 'light'), project('storybook-dark', 'dark')] },
 });

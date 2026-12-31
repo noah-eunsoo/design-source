@@ -1,49 +1,68 @@
 // 사이트의 페이지 목록과 md 다루기. 화면(React)과 빌드의 링크 검사(vite.config.ts)가 함께 쓴다.
 // 문서는 저장소의 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다.
 
-/** component: 컴포넌트 페이지면 components/ 의 폴더 이름. 문서 위에 실제 컴포넌트를 보여준다 */
-export type Page = { id: string; title: string; path: string; files: string[]; component?: string };
+/** 컴포넌트의 분류. 메뉴, 목록, Storybook 사이드바가 이 순서를 쓴다 */
+export const GROUPS = ['버튼', '입력', '보여주기'] as const;
+type Group = (typeof GROUPS)[number];
 
-const componentPage = (name: string, title: string): Page => ({
+/**
+ * section: 위쪽 메뉴의 어디에 속하는지. 왼쪽 메뉴에는 같은 section 의 페이지만 나온다
+ * component: 컴포넌트 페이지면 components/ 의 폴더 이름. 문서 위에 실제 컴포넌트를 보여준다
+ */
+export type Page = {
+  id: string;
+  title: string;
+  path: string;
+  files: string[];
+  section: 'home' | 'guide' | 'rules' | 'components';
+  component?: string;
+  group?: Group;
+};
+
+const componentPage = (name: string, title: string, group: Group): Page => ({
   id: name,
   title,
   path: `${name}/`,
   files: ['usage', 'design', 'a11y', 'spec', 'development', 'publishing'].map(
     (doc) => `components/${name}/${doc}.md`,
   ),
+  section: 'components',
   component: name,
+  group,
+});
+
+const page = (id: string, title: string, section: Page['section'], files: string[]): Page => ({
+  id,
+  title,
+  path: `${id}/`,
+  files,
+  section,
 });
 
 /** 페이지를 더하려면 여기에 적고, 같은 이름의 폴더에 index.html 을 둔다 */
 export const PAGES: Page[] = [
-  { id: 'start', title: '시작하기', path: '', files: ['docs/getting-started.md'] },
-  { id: 'theme', title: '테마', path: 'theme/', files: ['docs/theming.md'] },
-  { id: 'common', title: '공통 규칙', path: 'common/', files: ['docs/guidelines/common.md'] },
-  {
-    id: 'development',
-    title: '개발 규칙',
-    path: 'development/',
-    files: ['docs/guidelines/development.md'],
-  },
-  {
-    id: 'publishing',
-    title: '퍼블리싱 규칙',
-    path: 'publishing/',
-    files: ['docs/guidelines/publishing.md'],
-  },
-  componentPage('button', 'Button'),
-  componentPage('icon-button', 'IconButton'),
-  componentPage('label', 'Label'),
-  componentPage('input', 'Input'),
-  componentPage('textarea', 'Textarea'),
-  componentPage('checkbox', 'Checkbox'),
-  componentPage('radio', 'Radio'),
-  componentPage('select', 'Select'),
-  componentPage('accordion', 'Accordion'),
-  componentPage('dialog', 'Dialog'),
-  componentPage('tooltip', 'Tooltip'),
-  { id: 'contribute', title: '기여하기', path: 'contribute/', files: ['docs/contributing.md'] },
+  { ...page('home', '소개', 'home', []), path: '' },
+  page('start', '시작하기', 'guide', ['docs/getting-started.md']),
+  page('theme', '테마', 'guide', ['docs/theming.md']),
+  page('contribute', '기여하기', 'guide', ['docs/contributing.md']),
+  page('common', '공통 규칙', 'rules', ['docs/guidelines/common.md']),
+  page('development', '개발 규칙', 'rules', ['docs/guidelines/development.md']),
+  page('publishing', '퍼블리싱 규칙', 'rules', ['docs/guidelines/publishing.md']),
+  page('components', '모든 컴포넌트', 'components', []),
+  componentPage('button', 'Button', '버튼'),
+  componentPage('icon-button', 'IconButton', '버튼'),
+  componentPage('label', 'Label', '입력'),
+  componentPage('input', 'Input', '입력'),
+  componentPage('textarea', 'Textarea', '입력'),
+  componentPage('checkbox', 'Checkbox', '입력'),
+  componentPage('radio', 'Radio', '입력'),
+  componentPage('select', 'Select', '입력'),
+  componentPage('accordion', 'Accordion', '보여주기'),
+  componentPage('dialog', 'Dialog', '보여주기'),
+  componentPage('tooltip', 'Tooltip', '보여주기'),
 ];
+
+export const componentsIn = (group: Group) => PAGES.filter((item) => item.group === group);
 
 /**
  * Storybook 주소. 배포할 때는 사이트 루트를 기준으로 한 경로(storybook/)를 환경 변수로 넘긴다
@@ -77,7 +96,8 @@ export const slug = (text: string) =>
     .replace(/\s/g, '-');
 
 const withoutCode = (md: string) => md.replace(/^( *)```[\s\S]*?^\1```/gm, '');
-const plain = (text: string) => text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '');
+export const plain = (text: string) =>
+  text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '');
 
 export const headingsOf = (md: string) =>
   [...withoutCode(md).matchAll(/^(#{1,6}) (.+)$/gm)].map(([, marks = '', text = '']) => ({
