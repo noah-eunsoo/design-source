@@ -25,6 +25,19 @@ const item = (extra) => ({
 
 test('올바른 항목은 통과한다', () => assert.deepEqual(checkRegistry([item()], components, ui), []));
 
+test('코어가 있으면 react/src/ 와 core/ 를 나란히 복사한다', () => {
+  const withCore = { chip: { 'Chip.tsx': '', 'core/index.ts': '' } };
+  const copy = (path) => ({
+    path: `components/chip/${path}`,
+    target: `~/src/design-system/local/chip/${path}`,
+  });
+  const base = item({ dependencies: ['@x/react-ui@^1.1.0'] });
+  const check = (files) => checkRegistry([{ ...base, files }], withCore, ui);
+  assert.deepEqual(check([copy('react/src/Chip.tsx'), copy('core/index.ts')]), []);
+  assert.match(check([copy('react/src/Chip.tsx')])[0], /빠진 파일/);
+  assert.match(check([file('Chip.tsx'), copy('core/index.ts')])[0], /설치 위치/);
+});
+
 for (const [name, extra, reason] of [
   ['파일이 빠짐', { files: [file('Chip.tsx')] }, '빠진 파일'],
   [

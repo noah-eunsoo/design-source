@@ -23,7 +23,7 @@
 npx shadcn@4.23.0 add noah-eunsoo/design-source/button
 ```
 
-`src/design-system/local/button/`에 파일 5개가 생깁니다. 화면 코드, CSS, 상태 로직, 타입이 모두 있어야 동작하므로 하나만 골라 복사하지 않습니다. 색과 간격은 복사하지 않고 `@noah-eunsoo/react-ui`와 함께 설치된 토큰을 그대로 써서, 브랜드 색과 토큰 업데이트가 복사본에도 적용됩니다.
+`src/design-system/local/button/`에 파일 5개가 생깁니다. 화면 코드, CSS, 상태 로직, 타입이 모두 있어야 동작하므로 하나만 골라 복사하지 않습니다. Accordion처럼 상태를 기억하는 컴포넌트는 `react/src/`와 `core/` 두 폴더로 나뉘어 들어옵니다. 색과 간격은 복사하지 않고 `@noah-eunsoo/react-ui`와 함께 설치된 토큰을 그대로 써서, 브랜드 색과 토큰 업데이트가 복사본에도 적용됩니다.
 
 ## 2. 새 컴포넌트로 바꾸기
 

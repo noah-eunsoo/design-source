@@ -7,9 +7,10 @@ import textarea from './kits/textarea.mjs';
 import checkbox from './kits/checkbox.mjs';
 import radio from './kits/radio.mjs';
 import select from './kits/select.mjs';
+import accordion from './kits/accordion.mjs';
 
-export const KITS = [label, input, textarea, checkbox, radio, select].map((k) => ({
+export const KITS = [label, input, textarea, checkbox, radio, select, accordion].map((k) => ({
   id: k.id,
-  page: k.name,
+  page: k.page ?? k.name,
   sets: [k],
 }));

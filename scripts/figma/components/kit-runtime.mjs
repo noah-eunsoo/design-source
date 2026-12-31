@@ -32,6 +32,7 @@ const style = (n, o) => {
   const px = o.px ?? o.p, py = o.py ?? o.p;
   if (px) bind(n, { paddingLeft: 'spacing/inset/' + px, paddingRight: 'spacing/inset/' + px });
   if (py) bind(n, { paddingTop: 'spacing/inset/' + py, paddingBottom: 'spacing/inset/' + py });
+  if (o.pt) bind(n, { paddingTop: 'spacing/inset/' + o.pt, paddingBottom: 'spacing/inset/' + o.pb });
   if (o.bd) { n.strokes = [paint(o.bd)]; n.strokeAlign = 'INSIDE'; bind(n, { strokeWeight: 'border-width/' + (o.bw ?? 'default') }); } else n.strokes = [];
   if (o.r) bind(n, corners('radius/' + o.r));
   if (o.op !== undefined) n.opacity = o.op;
@@ -62,6 +63,7 @@ const draw = async (o, parent) => {
     n = lucide(o.ic).createInstance(); parent.appendChild(n);
     if (typeof o.z === 'number') n.resize(o.z, o.z); else bind(n, { width: 'size/' + (o.z ?? 'icon/md'), height: 'size/' + (o.z ?? 'icon/md') });
     for (const c of n.findAll((x) => x.name === 'shape')) c.fills = [paint(o.c)];
+    if (o.up) { const w = figma.createFrame(); w.fills = []; w.clipsContent = false; parent.appendChild(w); w.resize(n.width, n.height); w.appendChild(n); n.rotation = 180; n.x = n.width; n.y = n.height; w.name = o.n ?? o.ic; n = w; }
   } else if (o.x !== undefined) {
     n = figma.createText(); parent.appendChild(n);
     await n.setTextStyleIdAsync(styles.get('font/' + o.s).id);
@@ -139,7 +141,7 @@ const ink = (p) => (p?.length ? byId.get(p[0].boundVariables?.color?.id)?.name ?
 const col = (c) => (c ? 'color/' + c : null);
 const same = (n, o, w) => {
   if (o.x !== undefined) { eq(w + ' 글자', [n.characters, styles.get('font/' + o.s).id === n.textStyleId, ink(n.fills)], [o.x, true, col(o.c)]); return; }
-  if (o.ic) { const z = typeof o.z === 'number' ? [null, o.z] : ['size/' + (o.z ?? 'icon/md'), num('size/' + (o.z ?? 'icon/md'))]; eq(w + ' 아이콘', [n.name, ink(n.findOne((x) => x.name === 'shape').fills), bound(n, 'width'), n.width], [o.n ?? o.ic, col(o.c), ...z]); return; }
+  if (o.ic) { if (o.up) { eq(w + ' 방향', Math.abs(Math.round(n.children[0].rotation)), 180); n = n.children[0]; } const z = typeof o.z === 'number' ? [null, o.z] : ['size/' + (o.z ?? 'icon/md'), num('size/' + (o.z ?? 'icon/md'))]; eq(w + ' 아이콘', [ink(n.findOne((x) => x.name === 'shape').fills), bound(n, 'width'), n.width], [ col(o.c), ...z]); return; }
   eq(w + ' 색', [ink(n.fills), ink(n.strokes), n.opacity], [col(o.bg), col(o.bd), o.op ?? 1]);
   if (o.bd) eq(w + ' 테두리', n.strokeTopWeight ?? n.strokeWeight, num('border-width/' + (o.bw ?? 'default')));
   if (o.r) eq(w + ' 모서리', [bound(n, 'topLeftRadius'), n.topLeftRadius], ['radius/' + o.r, num('radius/' + o.r)]);
@@ -147,6 +149,7 @@ const same = (n, o, w) => {
   if (o.ww) eq(w + ' 너비', [bound(n, 'width'), n.width], ['size/' + o.ww, num('size/' + o.ww)]);
   if (o.g) eq(w + ' 간격', bound(n, 'itemSpacing'), 'spacing/gap/' + o.g);
   const px = o.px ?? o.p; if (px) eq(w + ' 여백', [bound(n, 'paddingLeft'), bound(n, 'paddingRight')], ['spacing/inset/' + px, 'spacing/inset/' + px]);
+  if (o.pt) eq(w + ' 위아래 여백', [bound(n, 'paddingTop'), bound(n, 'paddingBottom')], ['spacing/inset/' + o.pt, 'spacing/inset/' + o.pb]);
   const kids = (o.k ?? []).filter((k) => !k.ring), got = n.children.filter((c) => c.name !== 'focus-ring');
   eq(w + ' 자식', got.length, kids.length); kids.forEach((k, i) => got[i] && same(got[i], k, w + '/' + (k.n ?? k.ic ?? i)));
   const r = (o.k ?? []).find((k) => k.ring), f = n.children.find((c) => c.name === 'focus-ring');

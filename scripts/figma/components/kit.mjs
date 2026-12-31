@@ -2,7 +2,7 @@
 // Button과 IconButton은 button.mjs · icon-button.mjs의 방법을 그대로 쓴다.
 //
 // 그림의 표시는 tree.mjs와 같고, 컴포넌트 안에서만 쓰는 것이 더 있다:
-// px · py 좌우 · 위아래 여백 · bw 테두리 두께(bd와 함께) · z 아이콘 크기(변수 이름 또는 숫자) · ring 라인(r: 모서리) · op 투명도
+// px · py 좌우 · 위아래 여백 · pt · pb 위 · 아래 여백이 다를 때 · up 위아래로 뒤집은 아이콘 · bw 테두리 두께(bd와 함께) · z 아이콘 크기(변수 이름 또는 숫자) · ring 라인(r: 모서리) · op 투명도
 // t 글자를 바꾸는 속성 이름 · v 보이기를 켜고 끄는 속성 이름 · hh 높이 변수(size/…) · ww 너비 변수
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
@@ -169,6 +169,17 @@ const READERS = {
       { ...(a.variant && { variant: a.variant }), ...(a.size && { size: a.size }) },
       kebab(a.icon.match(/^<(\w+)/)[1]),
     ),
+  Accordion: (a, kids) => {
+    const open = [...(a.defaultOpen ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    return box(
+      { d: 'v', n: 'Accordion' },
+      kids.map(({ item, ...k }) =>
+        open.includes(item.value)
+          ? { ...k, b: { ...k.b, expanded: 'expanded' }, t: { ...k.t, content: item.content } }
+          : k,
+      ),
+    );
+  },
 };
 
 /**
@@ -205,7 +216,10 @@ export function kit({ id, name, axes, draw, cell, row = 72, read, bools = {}, pa
   const instance = (b, t, w) => ({ b, m: name, ...(t && { t }), ...(w && { w }) });
   READERS[name] = (a, kids) => {
     const r = read(a, kids);
-    return r.b ? instance(r.b, r.t, r.w) : r;
+    if (!r.b) return r;
+    const made = instance(r.b, r.t, r.w);
+    // 접힌 항목에는 내용의 글자가 없다. 펼칠지는 Accordion이 정하므로 그때까지 들고 있는다
+    return r.content ? { ...made, item: { value: r.value, content: r.content } } : made;
   };
   return { id, name, draw, values, cell, row, variants, axes, texts, flags };
 }
@@ -265,4 +279,4 @@ export const usageOf = (id) =>
 /** 라인: 바깥 띠 → 선 → 안쪽 띠. r은 두르는 것의 모서리 */
 export const ring = (r) => ({ ring: r });
 export const icon = (name, z, c, o) => ({ ic: name, z, c, ...o });
-export { box, text };
+export { box, line, text };

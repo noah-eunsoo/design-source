@@ -1,0 +1,125 @@
+/*
+ * Accordion — 명세: components/accordion/design.md
+ * 의미 토큰 CSS 변수(--ds-*)만 쓴다.
+ * 값을 직접 쓰는 예외(CLAUDE.md "스타일"): 전환 시간, 화살표를 뒤집는 각도, 고대비 모드의 시스템 색
+ */
+
+.root {
+  color: var(--ds-color-text-default);
+}
+
+.item {
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-default);
+}
+
+/*
+ * 제목 단계(h2~h6)는 구조만 나타낸다. 모양은 버튼이 정한다.
+ * .item 을 함께 적어 서비스의 `.글 h3 { margin }` 같은 스타일보다 앞서게 한다
+ */
+.item .heading {
+  margin: 0;
+  font: inherit;
+}
+
+.button {
+  position: relative;
+  display: flex;
+  gap: var(--ds-spacing-gap-sm);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--ds-spacing-inset-md);
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background-color: transparent;
+  color: inherit;
+  font-family: var(--ds-font-label-lg-family);
+  font-size: var(--ds-font-label-lg-size);
+  font-weight: var(--ds-font-label-lg-weight);
+  line-height: var(--ds-font-label-lg-line-height);
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* 포커스 라인: 바깥으로 띠 → 선 → 띠, 모두 4px. 자리를 차지하지 않는다 */
+  outline: var(--ds-border-width-focus) solid transparent;
+  outline-offset: var(--ds-border-width-focus-offset);
+  box-shadow: 0 0 0
+    calc(
+      var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+        var(--ds-border-width-focus-outer)
+    )
+    transparent;
+  /* 예외: 전환 시간. Figma에 시간 변수가 없어 토큰으로 만들지 않는다 */
+  transition:
+    outline-color 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  flex: none;
+  width: var(--ds-size-icon-md);
+  height: var(--ds-size-icon-md);
+  transition: transform 0.2s ease;
+}
+.button[aria-expanded='true'] .icon {
+  transform: rotate(180deg);
+}
+
+.panel {
+  padding: var(--ds-spacing-inset-xs) var(--ds-spacing-inset-md) var(--ds-spacing-inset-lg);
+  font-family: var(--ds-font-body-md-family);
+  font-size: var(--ds-font-body-md-size);
+  font-weight: var(--ds-font-body-md-weight);
+  line-height: var(--ds-font-body-md-line-height);
+}
+
+/* ── 상태 ─────────────────────────────────────────────────────────────── */
+
+@media (hover: hover) {
+  .button:enabled:hover {
+    background-color: var(--ds-color-background-hover);
+  }
+}
+
+.button:disabled {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  z-index: 1; /* 라인이 옆 항목에 가리지 않게 한다 */
+  outline-color: var(--ds-color-border-focus);
+  box-shadow: 0 0 0
+    calc(
+      var(--ds-border-width-focus-offset) + var(--ds-border-width-focus) +
+        var(--ds-border-width-focus-outer)
+    )
+    var(--ds-color-border-focus-gap);
+}
+
+/* 고대비 모드: 투명한 outline 도 보이므로 포커스 때만 켠다 */
+@media (forced-colors: active) {
+  .button {
+    outline-style: none;
+  }
+  .button:focus-visible {
+    outline-style: solid;
+  }
+  .button:disabled {
+    color: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon {
+    transition: none;
+  }
+}

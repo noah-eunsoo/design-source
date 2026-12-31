@@ -23,7 +23,7 @@ design-source의 아이콘은 **[Lucide](https://lucide.dev)**를 씁니다. 코
 | `arrow-right`   | Button 아이콘 예시                                 | ISC + MIT (Feather 유래) | `ArrowRight`           | `icon/arrow-right`                      |
 | `check`         | Checkbox의 선택 표시, Figma 사용 예시의 "좋은 예"  | ISC + MIT (Feather 유래) | `Check`                | `icon/check`                            |
 | `minus`         | Checkbox의 일부 선택 표시                          | ISC + MIT (Feather 유래) | `Minus`                | `icon/minus`                            |
-| `chevron-down`  | Select의 펼침 표시                                 | ISC + MIT (Feather 유래) | `ChevronDown`          | `icon/chevron-down`                     |
+| `chevron-down`  | Select · Accordion의 펼침 표시                     | ISC + MIT (Feather 유래) | `ChevronDown`          | `icon/chevron-down`                     |
 | `x`             | IconButton 예시(닫기), Figma 사용 예시의 "나쁜 예" | ISC + MIT (Feather 유래) | `X`                    | `icon/x`                                |
 | `trash`         | IconButton 예시(삭제)                              | ISC + MIT (Feather 유래) | `Trash`                | `icon/trash`                            |
 | `pin`           | IconButton 예시(고정)                              | ISC                      | `Pin`                  | `icon/pin`, 채운 것은 `icon/pin-filled` |
