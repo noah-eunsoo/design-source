@@ -14,7 +14,7 @@ npm install @noah-eunsoo/tokens @noah-eunsoo/react-button
 
 - **브랜드 색 입히기:** [docs/theming.md](docs/theming.md)
 - **Button 사용법:** [components/button/usage.md](components/button/usage.md). 설치한 뒤에는 `node_modules/@noah-eunsoo/react-button/docs/`에도 있습니다.
-- **가이드 사이트로 보기:** `npm run dev:docs` (http://localhost:5180)
+- **가이드 사이트로 보기:** https://noah-eunsoo.github.io/design-source/ (Storybook: https://noah-eunsoo.github.io/design-source/storybook/)
 
 > 저장소에 남아 있는 `registry.json`은 패키지로 해결되지 않는 UI를 복사하는 **설치형**으로 바꾸는 중입니다. 지금은 쓰지 마세요. ([docs/status.md](docs/status.md))
 

@@ -74,6 +74,7 @@ npm run rename-owner -- --owner <소유자> --repo <소유자>/<저장소> --wri
 
 - 저장소 주소는 루트 `package.json`에서 읽으므로 따로 바꾸지 않습니다.
 - 배포한 사이트의 Storybook 주소는 사이트 루트 기준의 상대 경로라서 바꾸지 않습니다. 다른 곳에 올린다면 환경 변수 `VITE_STORYBOOK_URL`로 넘깁니다(루트 `package.json`의 `pages:build`)
+- [ ] 사이트 주소는 `<소유자>.github.io/<저장소>`라서 함께 바뀝니다. README와 `docs/status.md`에 적힌 주소 고치기
 - [ ] 새 저장소의 Settings → Pages → Source에서 GitHub Actions 고르기
 
 **패키지를 쓰는 서비스**
