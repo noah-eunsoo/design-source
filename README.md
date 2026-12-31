@@ -60,8 +60,7 @@ design-source/
 ├── scripts/               # 생성 · 빌드 · 검사 스크립트 (props, packages, registry, figma, release, owner)
 ├── packages/
 │   ├── tokens/            # npm 패키지 @noah-eunsoo/tokens (Style Dictionary로 생성)
-│   ├── react-ui/          # npm 패키지 @noah-eunsoo/react-ui: components/ 를 모아 하나로 빌드
-│   └── react-button/      # 더 이상 쓰지 않음. react-ui 의 Button을 그대로 내보낸다
+│   └── react-ui/          # npm 패키지 @noah-eunsoo/react-ui: components/ 를 모아 하나로 빌드
 └── apps/
     ├── docs/              # 가이드 사이트. md 원본을 그대로 보여준다 (npm에 배포 안 함)
     └── storybook/         # Storybook과 컴포넌트 테스트 (배포 안 함)

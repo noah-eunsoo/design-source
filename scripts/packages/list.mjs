@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 export const ROOT = join(import.meta.dirname, '..', '..');
 // 뒤의 것이 앞의 것을 쓰므로 이 순서로 빌드한다. 목록에 없는 패키지는 마지막이다
-const ORDER = ['tokens', 'react-ui', 'react-button'];
+const ORDER = ['tokens', 'react-ui'];
 const rank = (name) => (ORDER.includes(name) ? ORDER.indexOf(name) : ORDER.length);
 
 const dirs = (path) =>

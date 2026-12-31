@@ -66,7 +66,6 @@ try {
       ...(local && {
         overrides: {
           [`${scope}/tokens`]: tokens,
-          [`${scope}/react-ui`]: `$${scope}/react-ui`,
         },
       }),
       devDependencies: {
@@ -100,11 +99,10 @@ import '${scope}/react-ui/tokens.css';
 import './theme.css';
 import './copied';
 import * as ui from '${scope}/react-ui';
-import { Button as OldButton, type ButtonProps } from '${scope}/react-button'; // 옛 이름도 같은 Button이다
+import type { ButtonProps } from '${scope}/react-ui';
 const { Button, IconButton } = ui;
 console.log(Object.keys(ui)); // 모든 컴포넌트가 빌드에 들어가게 한다
 const props: ButtonProps = { label: '저장', loading: true };
-if (OldButton !== Button) throw new Error('react-button 이 다른 Button입니다');
 createRoot(document.getElementById('root')!).render(
   <>
     <Button {...props} />

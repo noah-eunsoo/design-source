@@ -82,7 +82,7 @@ IconButton을 넣은 `react-ui` 1.1.0까지 배포했다. 2026-12-31에 커밋 �
 - **이유:** `value` · `type` · `title` · `open` · `required` · `onClose`가 HTML이나 다른 컴포넌트와 다른 뜻으로 쓰였다. 바뀐 이름은 [속성 규칙](guidelines/props.md)에 있다
 - **방법:** 옛 이름을 남기지 않고 한 번에 바꾼다(사람이 결정)
 - **Figma와 코드의 비교:** 토큰 207개가 라이트와 다크에서 같다. 컴포넌트 모양 315개의 크기와 색을 재서 28개의 차이를 고치고, 다시 재서 차이가 없는 것을 확인했다. 글자 너비는 그리는 방식이 달라 1~2px 다를 수 있다. 이 비교는 자동 검사에 들어 있지 않다
-- [ ] 버전 PR을 머지하기 전에 `packages/react-button` 지우기([releasing.md](releasing.md)의 "알아 둘 것")
+- [x] `packages/react-button` 지우기([releasing.md](releasing.md)의 "알아 둘 것")
 - [ ] 2.0.0 배포
 - [ ] pilot을 2.0.0으로 올리고 새 이름으로 바꾸기
 

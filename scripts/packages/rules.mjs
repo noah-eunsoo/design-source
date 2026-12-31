@@ -15,7 +15,6 @@ export const COMPONENT_DOCS = [
 export const SCOPE = '@noah-eunsoo';
 const REGISTRY = 'https://npm.pkg.github.com';
 const DEP_FIELDS = ['dependencies', 'peerDependencies', 'optionalDependencies'];
-const REACT_UI = `${SCOPE}/react-ui`;
 const TOKENS = `${SCOPE}/tokens`;
 
 /** 코어가 가져다 쓰면 안 되는 것: 프레임워크, 프레임워크용 아이콘, 연결부 패키지 */
@@ -118,14 +117,6 @@ export function checkPackage({ name, manifest, files, read, components = [], tok
     }
   }
 
-  if (name === 'react-button') {
-    // 더 이상 쓰지 않는 패키지: 안내가 있고, 코드를 따로 갖지 않는다
-    need(manifest.deprecated?.includes(REACT_UI), `deprecated 에 ${REACT_UI} 안내가 없습니다`);
-    need(
-      [...imports].join() === REACT_UI,
-      `${REACT_UI} 만 내보내야 합니다 (실제: ${[...imports].join(', ')})`,
-    );
-  }
   return problems;
 }
 

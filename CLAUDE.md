@@ -99,7 +99,7 @@
   - **React 컴포넌트는 모두 `@noah-eunsoo/react-ui` 하나에 넣는다.** 컴포넌트마다 패키지를 만들지 않는다. 원본은 `components/<이름>/`에 두고 `packages/react-ui`가 모아서 빌드한다. 이유와 단점은 [docs/vision.md](docs/vision.md) "왜 패키지 하나인가".
   - 들어가는 것: 컴포넌트마다 `src`(읽기 전용), `dist`(CSS Modules를 미리 처리한 일반 CSS 포함), `props.json`, md 6종. `CHANGELOG`는 패키지에 하나. `exports`로 정해진 입구만 연다.
   - `@noah-eunsoo/tokens`는 별도 패키지이고 `react-ui`의 `dependencies`라서 함께 설치된다. 서비스는 토큰 CSS · 폰트 · 테마 템플릿을 `@noah-eunsoo/react-ui/…`로 불러온다.
-  - `@noah-eunsoo/react-button`은 더 이상 쓰지 않는다. 1.2.0이 마지막이고 `react-ui`의 Button을 그대로 내보낸다. 코드를 넣지 않는다.
+  - `@noah-eunsoo/react-button`은 더 이상 쓰지 않는다. 1.2.0이 마지막이고, 저장소에서는 지웠다.
   - **소유자는 개인 계정 `@noah-eunsoo`다. 이름에 프레임워크를 표시한다**(예: `@noah-eunsoo/react-ui`). 토큰 패키지처럼 프레임워크와 무관한 것은 표시하지 않는다.
   - 소유자나 저장소 이름은 손으로 바꾸지 않는다. `npm run rename-owner`를 쓴다([docs/moving.md](docs/moving.md)). 지금 이름의 기준은 루트 `package.json`의 `repository`다.
   - 패키지 목록과 폴더 구조는 [docs/vision.md](docs/vision.md) "패키지와 폴더 구조"를 따른다.
@@ -168,7 +168,7 @@
 - `npm run test`: Storybook 스토리를 테스트로 라이트 · 다크로 한 번씩 실행(play 함수 + axe 접근성 검사). 로컬은 설치된 Google Chrome, CI는 Playwright Chromium
 - `npm run dev`: 토큰 생성 후 Storybook 실행 (http://localhost:6006)
 - `npm run dev:docs`: 가이드 사이트 실행 (http://localhost:5180). 문서는 md 원본을 그대로 읽는다. 사이트용 사본을 만들지 않는다
-- `npm run build`: 토큰 생성 + 패키지 빌드(`react-ui` → `react-button`) + Storybook과 가이드 사이트 타입 검사 + Code 탭의 코드 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
+- `npm run build`: 토큰 생성 + 패키지 빌드(`react-ui`) + Storybook과 가이드 사이트 타입 검사 + Code 탭의 코드 검사 + 가이드 사이트 빌드(깨진 링크가 있으면 실패)
 - `npm run code:check`: Storybook의 Code 탭에 나오는 코드를 서비스처럼 패키지를 불러와 타입 검사. 예시는 화면에 있는 컴포넌트와 개수도 비교한다. `npm run build`에 들어 있다
 - `npm run pages:build`: GitHub Pages에 올릴 가이드 사이트(루트)와 Storybook(`/storybook`) 빌드. 결과는 `apps/docs/dist/`
 - `npm run packages:check`: 배포될 파일 기준으로 패키지 검사(이름, `exports`, 빠진 컴포넌트, 문서, 의존성, 토큰 이름), 코어의 React 금지, hover와 포커스 CSS 규칙 검사, 일부러 틀린 예시가 실패하는지 확인. 먼저 `npm run build`
