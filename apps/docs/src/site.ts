@@ -8,7 +8,9 @@ const componentPage = (name: string, title: string): Page => ({
   id: name,
   title,
   path: `${name}/`,
-  files: ['usage', 'design', 'a11y', 'spec'].map((doc) => `components/${name}/${doc}.md`),
+  files: ['usage', 'design', 'a11y', 'spec', 'development', 'publishing'].map(
+    (doc) => `components/${name}/${doc}.md`,
+  ),
   component: name,
 });
 
@@ -17,6 +19,18 @@ export const PAGES: Page[] = [
   { id: 'start', title: '시작하기', path: '', files: ['docs/getting-started.md'] },
   { id: 'theme', title: '테마', path: 'theme/', files: ['docs/theming.md'] },
   { id: 'common', title: '공통 규칙', path: 'common/', files: ['docs/guidelines/common.md'] },
+  {
+    id: 'development',
+    title: '개발 규칙',
+    path: 'development/',
+    files: ['docs/guidelines/development.md'],
+  },
+  {
+    id: 'publishing',
+    title: '퍼블리싱 규칙',
+    path: 'publishing/',
+    files: ['docs/guidelines/publishing.md'],
+  },
   componentPage('button', 'Button'),
   componentPage('icon-button', 'IconButton'),
   componentPage('label', 'Label'),

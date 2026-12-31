@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import dts from 'vite-plugin-dts';
 
 const REPO_BLOB = 'https://github.com/noah-eunsoo/design-source/blob/main';
-const DOCS = ['spec', 'design', 'a11y', 'usage'];
+const DOCS = ['spec', 'design', 'a11y', 'usage', 'development', 'publishing'];
 
 /** 원본 문서와 소스를 패키지의 docs/<이름>/ · src/<이름>/ 으로 복사한다. 원본은 고치지 않는다. */
 export function copySources(repo, pkg, name) {

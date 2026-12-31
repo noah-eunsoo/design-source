@@ -4,11 +4,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ESLint } from 'eslint';
 import { ROOT } from './list.mjs';
-import { checkFrameworkFree, checkInteraction, checkPackage, externalImports } from './rules.mjs';
+import {
+  COMPONENT_DOCS,
+  checkFrameworkFree,
+  checkInteraction,
+  checkPackage,
+  externalImports,
+} from './rules.mjs';
 
-const docs = Object.fromEntries(
-  ['spec.md', 'design.md', 'a11y.md', 'usage.md', 'props.json'].map((f) => [`docs/chip/${f}`, '']),
-);
+const docs = Object.fromEntries(COMPONENT_DOCS.map((f) => [`docs/chip/${f}`, '']));
 const make = (name, manifest, contents) => ({
   name,
   components: ['chip'],
@@ -116,6 +120,12 @@ const cases = [
   ],
   ['타입 빠짐', ui, (p) => delete p.contents['dist/chip/index.d.ts'], 'chip: 타입이 없습니다'],
   ['문서 빠짐', ui, (p) => delete p.contents['docs/chip/usage.md'], '문서가 없습니다: usage.md'],
+  [
+    '개발 문서 빠짐',
+    ui,
+    (p) => delete p.contents['docs/chip/development.md'],
+    '문서가 없습니다: development.md',
+  ],
   ['소스 빠짐', ui, (p) => delete p.contents['src/chip/index.ts'], '원본 소스(src)가 없습니다'],
   [
     '토큰이 함께 설치되지 않음',

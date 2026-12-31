@@ -208,28 +208,32 @@ const spec = (file, x) => {
   const want = normalize(content);
   return { name: file.split('/').at(-1), x, length: want.length, hash: hash(want), content };
 };
+const DOC_KINDS = ['spec', 'design', 'a11y', 'usage', 'development', 'publishing'];
 const SPEC_DOCS = [
   ...COMPONENTS.map(({ id, B }) => [
     id,
     B.name,
-    ['spec', 'design', 'a11y', 'usage'].map((d, i) =>
-      spec(`components/${id}/${d}.md`, screenX(3) + i * 950),
-    ),
+    DOC_KINDS.map((d, i) => spec(`components/${id}/${d}.md`, screenX(3) + i * 950)),
   ]),
   ...KITS.map(({ id, page }) => [
     id,
     page,
-    ['spec', 'design', 'a11y', 'usage'].map((d, i) =>
-      spec(`components/${id}/${d}.md`, screenX(3) + i * 950),
-    ),
+    DOC_KINDS.map((d, i) => spec(`components/${id}/${d}.md`, screenX(3) + i * 950)),
   ]),
-  ['common', GUIDE_PAGE, [spec('docs/guidelines/common.md', screenX(1))]],
+  [
+    'common',
+    GUIDE_PAGE,
+    ['common', 'development', 'publishing'].map((d, i) =>
+      spec(`docs/guidelines/${d}.md`, screenX(1) + i * 950),
+    ),
+  ],
 ];
 const specRuntime = `const normalize = ${normalize};\n${SPECS}`;
 for (const [id, PAGE, docs] of SPEC_DOCS) {
-  // 새 컴포넌트의 문서는 짧아서 한 파일에 넣는다
+  // 새 컴포넌트의 문서는 짧아서 네 개와 두 개로 나눠 넣는다
   if (KITS.some((k) => k.id === id)) {
-    files[`11-spec-${id}.js`] = [{ PAGE, DOCS: docs }, specRuntime];
+    files[`11-spec-${id}.js`] = [{ PAGE, DOCS: docs.slice(0, 4) }, specRuntime];
+    files[`11-spec-${id}-dev.js`] = [{ PAGE, DOCS: docs.slice(4) }, specRuntime];
     continue;
   }
   for (const doc of docs) {

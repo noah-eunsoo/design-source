@@ -19,7 +19,7 @@ function WithButton(props: DialogProps) {
         actions={
           <>
             <Button label="취소" variant="secondary" onClick={close} />
-            <Button label="삭제" onClick={close} />
+            <Button label="삭제" variant="danger" onClick={close} />
           </>
         }
       />

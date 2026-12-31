@@ -35,7 +35,7 @@ design-source/
 ├── components/            # [원본] 컴포넌트별 속성 데이터, 문서, 코드
 │   └── button/ · icon-button/ · label/ …   # 폴더마다 구성이 같다
 │       ├── button.props.json  # 속성 데이터 (프레임워크 무관)
-│       ├── spec.md · design.md · usage.md · a11y.md
+│       ├── spec.md · design.md · usage.md · a11y.md · development.md · publishing.md
 │       └── react/         # React 코드 (src/)와 스토리 · 테스트 (stories/)
 │                          # 상태를 기억하는 컴포넌트는 core/ (React를 쓰지 않는 코드)가 더 있다
 ├── schemas/               # props.json 형식 (JSON Schema)
@@ -46,7 +46,7 @@ design-source/
 ├── docs/
 │   ├── vision.md          # 프로젝트 방향
 │   ├── status.md          # 진행 상황, 할 일, 결정한 것
-│   ├── guidelines/        # 모든 컴포넌트의 공통 규칙 (common.md)
+│   ├── guidelines/        # 모든 컴포넌트의 공통 규칙 (common.md · development.md · publishing.md)
 │   ├── getting-started.md # 서비스에서 설치하고 첫 버튼 띄우기
 │   ├── copy-install.md    # 설치형 복사로 새 컴포넌트 만들기
 │   ├── contributing.md    # 서비스의 변형을 원본에 넣는 과정 (단계, 담당, 결정 기준)
@@ -56,7 +56,7 @@ design-source/
 │   ├── research/          # 아직 확인하지 못한 조사 내용
 │   ├── moving.md          # 소유자와 저장소 바꾸기 (스크립트, 사람이 할 일)
 │   ├── releasing.md       # 버전과 배포
-│   └── templates/         # 컴포넌트 문서 4종과 스토리의 템플릿
+│   └── templates/         # 컴포넌트 문서 6종과 스토리의 템플릿
 ├── scripts/               # 생성 · 빌드 · 검사 스크립트 (props, packages, registry, figma, release, owner)
 ├── packages/
 │   ├── tokens/            # npm 패키지 @noah-eunsoo/tokens (Style Dictionary로 생성)
@@ -112,15 +112,15 @@ npm install
 
 작업 순서는 **명세 → 코드 → Figma → 비교**입니다([docs/vision.md](docs/vision.md)).
 
-1. `components/<name>/` 폴더를 만들고 `docs/templates/`의 문서 4종을 복사한다.
+1. `components/<name>/` 폴더를 만들고 `docs/templates/`의 문서 6종을 복사한다.
 2. 명세: `<name>.props.json`, `spec.md`, `design.md`, `a11y.md`를 쓴다. 각 문서의 frontmatter를 채운다.
-3. 코드: React 컴포넌트 + Storybook 스토리 + `registry.json`의 설치형 항목을 만든다. `usage.md`를 쓴다.
+3. 코드: React 컴포넌트 + Storybook 스토리 + `registry.json`의 설치형 항목을 만든다. `usage.md`, `development.md`, `publishing.md`를 쓴다.
    - `components/<name>/react/src/index.ts`가 있으면 `@noah-eunsoo/react-ui`에 자동으로 들어간다. 패키지를 따로 만들지 않는다. 새 npm 의존성은 `packages/react-ui/package.json`에 적는다.
    - 코드는 `components/<name>/react/src/`, 스토리와 테스트는 `components/<name>/react/stories/`에 둔다.
-   - 스토리는 [docs/templates/component.stories.tsx](docs/templates/component.stories.tsx)로 시작한다. `tags: ['autodocs']`와 `parameters.dsComponent`만 있으면 **Docs 페이지**(머리말 · Playground와 실시간 코드 · md 문서 4종 · 전체 예시)가 자동으로 만들어진다.
+   - 스토리는 [docs/templates/component.stories.tsx](docs/templates/component.stories.tsx)로 시작한다. `tags: ['autodocs']`와 `parameters.dsComponent`만 있으면 **Docs 페이지**(머리말 · Playground와 실시간 코드 · md 문서 6종 · 전체 예시)가 자동으로 만들어진다.
    - 동작 테스트는 `<Name>.test.stories.tsx`(사이드바 `Components/<Name>/Tests`)에 play 함수로 쓴다.
 4. Figma: 같은 `props.json`과 `design.md`로 Figma 컴포넌트를 만든다.
-5. 비교: Storybook과 Figma를 나란히 놓고 차이를 고친다. 접근성 확인(a11y.md 체크리스트)까지 마치면 md 4종의 frontmatter `status`를 `stable`로 바꾼다. NVDA처럼 지금 환경에서 할 수 없는 항목은 "확인 전"으로 적어 두고 넘어갈 수 있다(Docs 머리말 배지).
+5. 비교: Storybook과 Figma를 나란히 놓고 차이를 고친다. 접근성 확인(a11y.md 체크리스트)까지 마치면 md 6종의 frontmatter `status`를 `stable`로 바꾼다. NVDA처럼 지금 환경에서 할 수 없는 항목은 "확인 전"으로 적어 두고 넘어갈 수 있다(Docs 머리말 배지).
 
 ## 문서 frontmatter
 

@@ -11,7 +11,7 @@ const sources = import.meta.glob<string>(
     '../../../docs/getting-started.md',
     '../../../docs/theming.md',
     '../../../docs/contributing.md',
-    '../../../docs/guidelines/common.md',
+    '../../../docs/guidelines/*.md',
     '../../../components/*/*.md',
   ],
   { query: '?raw', import: 'default', eager: true },

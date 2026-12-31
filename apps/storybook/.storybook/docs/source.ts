@@ -14,13 +14,15 @@ export type PropSpec = {
 };
 export type PropsJson = { component: string; props: PropSpec[] };
 
-export const DOC_KINDS = ['usage', 'design', 'a11y', 'spec'] as const;
+export const DOC_KINDS = ['usage', 'design', 'a11y', 'spec', 'development', 'publishing'] as const;
 export type DocKind = (typeof DOC_KINDS)[number];
 export const DOC_TITLES: Record<DocKind, string> = {
   usage: '사용법',
   design: '디자인',
   a11y: '접근성',
   spec: '명세',
+  development: '개발',
+  publishing: '퍼블리싱',
 };
 
 const mdFiles = import.meta.glob<string>('../../../../components/*/*.md', {
@@ -92,7 +94,7 @@ export function prepareMarkdown(md: string, name: string): string {
         const resolved = decodeURI(
           new URL(path ?? '', `https://x/components/${name}/`).pathname.slice(1),
         );
-        // 같은 컴포넌트의 다른 문서(usage · design · a11y · spec)는 이 페이지 안의 위치로
+        // 같은 컴포넌트의 다른 문서(usage · design · a11y · spec · development · publishing)는 이 페이지 안의 위치로
         const sibling = resolved.match(new RegExp(`^components/${name}/(\\w+)\\.md$`))?.[1];
         if (sibling && (DOC_KINDS as readonly string[]).includes(sibling))
           return `](#${hash ? slug(sibling, decodeURI(hash)) : sibling})`;
