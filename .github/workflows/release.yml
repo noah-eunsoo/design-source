@@ -85,3 +85,12 @@ jobs:
         env:
           PUBLISHED: ${{ needs.release.outputs.packages }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # 설치까지 확인한 버전을 설명하는 가이드 사이트와 Storybook을 올린다
+  pages:
+    needs: verify
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

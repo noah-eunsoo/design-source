@@ -69,7 +69,7 @@ export function App({ page }: { page: Page }) {
           design-source
         </a>
         <div className={styles.links}>
-          <a href={storybookUrl()}>Storybook</a>
+          <a href={storybookUrl(root)}>Storybook</a>
           {libraryFigma ? <a href={libraryFigma}>Figma</a> : null}
           <a href={REPO_URL}>GitHub</a>
           <ThemeToggle />
@@ -89,7 +89,7 @@ export function App({ page }: { page: Page }) {
               <h1>Button</h1>
               <p>
                 <a href={buttonFigma}>Figma에서 보기</a> ·{' '}
-                <a href={`${storybookUrl()}?path=/docs/components-button--docs`}>
+                <a href={`${storybookUrl(root)}?path=/docs/components-button--docs`}>
                   Storybook에서 보기
                 </a>
               </p>

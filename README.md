@@ -91,6 +91,7 @@ npm install
 | `npm run dev`              | 토큰을 생성한 뒤 Storybook 실행 (http://localhost:6006)                                                                                                           |
 | `npm run dev:docs`         | 가이드 사이트 실행 (http://localhost:5180). Storybook 링크는 `npm run dev`를 함께 켜야 열림                                                                       |
 | `npm run build`            | 토큰 생성 + 컴포넌트 패키지 빌드 + 가이드 사이트 빌드(문서의 깨진 링크 검사)                                                                                      |
+| `npm run pages:build`      | GitHub Pages에 올릴 가이드 사이트와 Storybook 빌드 (결과: `apps/docs/dist/`, [docs/releasing.md](docs/releasing.md))                                              |
 | `npm run figma:variables`  | `tokens/` → Figma 변수 동기화 코드 생성 ([scripts/figma/README.md](scripts/figma/README.md))                                                                      |
 | `npm run figma:components` | 컴포넌트 문서와 props.json → Figma 컴포넌트 · 화면 · Specs를 만드는 코드 생성 ([scripts/figma/README.md](scripts/figma/README.md))                                |
 | `npm run rename-owner`     | 패키지 소유자와 저장소 이름 바꾸기 ([docs/moving.md](docs/moving.md))                                                                                             |
@@ -130,10 +131,4 @@ npm install
 
 변경은 브랜치를 만들어 PR로 올립니다. PR마다 GitHub Actions(`CI`)가 `npm run check`와 같은 검사를 실행하고, CI가 통과한 뒤 사람이 머지합니다. 자세한 규칙은 [CLAUDE.md](CLAUDE.md)를 참고하세요.
 
-지금은 비공개 저장소(Free 요금제)라 GitHub 브랜치 보호를 쓸 수 없어서, "CI 통과 후 머지"를 규칙으로 지킵니다.
-
-### Public으로 전환할 때 할 일
-
-- [ ] 전환 전에 민감 정보(토큰, 개인 정보, 내부 주소 등)를 점검합니다.
-- [ ] 전환 직후 `main` 브랜치 보호를 켭니다: PR 필수(직접 push 금지), CI `check` 통과 필수.
-- [ ] docs/getting-started.md의 비공개 패키지 안내(읽기 토큰, `.npmrc`)를 공개 범위에 맞게 고칩니다.
+`main`은 GitHub 브랜치 보호가 켜져 있어서, PR로만 바꿀 수 있고 CI `check`가 통과해야 머지됩니다.
